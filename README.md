@@ -24,7 +24,7 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 2. *SQL Editor*: Inhalt von `supabase/schema.sql` ausführen.
 3. *Authentication › Users › Add user*: vier Logins mit E-Mail und Passwort anlegen. Danach den Block am Ende von `schema.sql` mit den echten E-Mail-Adressen ausführen.
 4. *Authentication › URL Configuration*: Site URL auf die GitHub-Pages-Adresse setzen (für „Passwort vergessen“).
-5. `config.js`: Project URL und anon public key eintragen.
+5. `config.js`: Project URL und Publishable key eintragen (bereits erledigt).
 6. GitHub: *Settings › Pages › Deploy from branch › main / (root)*.
 7. KI (optional): Anthropic-API-Schlüssel mit Ausgabenlimit anlegen, dann
    ```

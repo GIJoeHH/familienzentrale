@@ -31,7 +31,9 @@ function parseJson(text: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
-    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    let key = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+    try { key = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}").default || key; } catch { /* alte Schlüssel */ }
+    const sb = createClient(Deno.env.get("SUPABASE_URL")!, key, {
       global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
     });
     const { data: { user } } = await sb.auth.getUser();
