@@ -189,7 +189,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haushalt</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="abm" data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v13</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v14</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
 <section id="t-home" hidden>
@@ -282,9 +282,11 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="row" style="margin-top:8px"><label class="btn" for="rgCam" style="font-size:15px;margin:0;color:var(--ink)">+ Nächste Seite fotografieren</label><button class="pri" id="rgFertig">Fertig – Rechnung auslesen</button><button id="rgVerw">Verwerfen</button></div></div>
 <div class="sub" id="rgStat" aria-live="polite">Absender, Betrag, Fälligkeit, Bankdaten, Person und Diagnosen werden automatisch ausgelesen. Bitte danach kurz prüfen.</div>
 </div>
+<div class="row" style="margin-top:12px"><input id="rgSuche" type="search" placeholder="Suchen: Absender, Rechnungsnr., Betrag – z. B. bei einer Mahnung" style="max-width:520px"></div>
+<div id="rgTreffer"></div>
 <h2>Zu bezahlen <span class="chip" id="nRg">0</span></h2>
 <div id="rgOffen"></div>
-<details><summary>Bezahlt <span class="chip" id="nRgB">0</span></summary><div id="rgBez"></div></details>
+<details id="rgBezD"><summary>Zahlungshistorie (bezahlt) <span class="chip" id="nRgB">0</span></summary><div id="rgBez"></div></details>
 </section>
 
 <section id="t-akte" hidden>
@@ -345,8 +347,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=13"></script>
-<script src="store.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="store.js?v=14"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -462,7 +464,13 @@ const QRsvg=t=>{try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];cons
 const ibanOk=s=>{s=(s||'').replace(/\s/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s))return false;const r=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let m=0;for(const ch of r)m=(m*10+ +ch)%97;return m===1};
 const epc=r=>['BCD','002','1','SCT',(r.bic||'').replace(/\s/g,''),(r.absender||'').slice(0,70),(r.iban||'').replace(/\s/g,'').toUpperCase(),'EUR'+(Number(r.betrag)||0).toFixed(2),'','',(r.zweck||'').slice(0,140)].join('\n');
 const stufe=r=>r.bezahlt?'ok':!r.faellig?'':r.faellig<today?'ueber':(new Date(r.faellig)-new Date(today))/864e5<=7?'bald':'';
-let edit=null;
+let edit=null,bezWahl=null;
+const KONTEN=['Comdirect','Haspa','Postbank'];
+const normNr=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const normAbs=v=>String(v||'').toLowerCase().replace(/[^a-zäöüß0-9]/g,'').slice(0,12);
+function dupVon(n){const nr=normNr(n.rnr);
+  const t=R.find(r=>r.id!==n.id&&((nr.length>=4&&normNr(r.rnr||'')===nr)||(nr.length>=4&&normNr(r.zweck||'').includes(nr))||(n.betrag>0&&Math.abs((+r.betrag||0)-n.betrag)<0.005&&normAbs(r.absender)&&normAbs(r.absender)===normAbs(n.absender)&&(!n.rdatum||!r.rdatum||r.rdatum===n.rdatum))));
+  return t?t.id:''}
 function rgCard(r){
   const s=stufe(r),ok=ibanOk(r.iban)&&Number(r.betrag)>0;
   if(edit===r.id){return `<div class="card rg ${s}" data-r="${esc(r.id)}"><div class="grid">
@@ -472,21 +480,29 @@ function rgCard(r){
    <label style="margin-top:8px">Diagnosen (eine pro Zeile, Format: Text | Körperbereich)</label><textarea data-f="diag">${esc((r.diagnosen||[]).map(d=>d.text+' | '+(ZONES[d.region]||d.region)).join('\n'))}</textarea>
    <div class="sub">Körperbereiche: ${Object.values(ZONES).join(', ')}</div>
    <div class="row" style="margin-top:8px"><button class="pri" data-act="save">Speichern</button><button data-act="cancel">Abbrechen</button><button data-act="del">Rechnung löschen</button></div></div>`}
-  return `<div class="card rg ${s}" data-r="${esc(r.id)}"><div class="ev"><div style="flex:1"><h3>${esc(r.absender||'Unbekannt')}</h3><div class="meta">${r.faellig?(r.bezahlt?'war fällig ':'fällig ')+esc(dKurz(r.faellig)):'ohne Fälligkeit'}${s==='ueber'?' · <b style="color:var(--red)">überfällig</b>':''}${!r.bezahlt&&r.faellig===today?' · <b style="color:var(--amb)">heute überweisen</b>':''} · Rechnung vom ${esc(dKurz(r.rdatum))}</div><div class="meta">${r.person?pchip(r.person):''} ${r.art==='arzt'?'<span class="chip">Arzt</span>':''} ${esc(r.zweck||'')}</div>${(r.diagnosen||[]).length?`<div class="meta">${(r.diagnosen||[]).map(d=>esc(d.text)).join(' · ')}</div>`:''}</div><div class="betr">${eur(r.betrag)}</div></div>
+  return `<div class="card rg ${s}" data-r="${esc(r.id)}"><div class="ev"><div style="flex:1"><h3>${esc(r.absender||'Unbekannt')}</h3><div class="meta">${r.faellig?(r.bezahlt?'war fällig ':'fällig ')+esc(dKurz(r.faellig)):'ohne Fälligkeit'}${s==='ueber'?' · <b style="color:var(--red)">überfällig</b>':''}${!r.bezahlt&&r.faellig===today?' · <b style="color:var(--amb)">heute überweisen</b>':''} · Rechnung vom ${esc(dKurz(r.rdatum))}</div><div class="meta">${r.person?pchip(r.person):''} ${r.art==='arzt'?'<span class="chip">Arzt</span>':''}${r.mahnung?' <span class="chip" style="color:var(--red)">Mahnung</span>':''} ${esc(r.zweck||'')}${r.rnr&&!(r.zweck||'').includes(r.rnr)?' · Nr. '+esc(r.rnr):''}</div>${r.bezahlt?`<div class="meta" style="color:var(--grn)">✓ bezahlt am ${esc(dKurz(r.bezahltDatum||(r.bezahltAm?ymd(r.bezahltAm):'')))}${r.konto?' über <b>'+esc(r.konto)+'</b>':''}</div>`:''}${r.dublette&&R.some(o=>o.id===r.dublette)?(()=>{const o=R.find(o=>o.id===r.dublette);return `<div class="meta" style="color:var(--amb)">⚠ Möglicherweise doppelt: ${esc(o.absender||'')} vom ${esc(dKurz(o.rdatum))}, ${eur(o.betrag)}${o.bezahlt?' – schon bezahlt am '+esc(dKurz(o.bezahltDatum||ymd(o.bezahltAm)))+(o.konto?' über '+esc(o.konto):''):' – noch offen'}</div>`})():''}${(r.diagnosen||[]).length?`<div class="meta">${(r.diagnosen||[]).map(d=>esc(d.text)).join(' · ')}</div>`:''}</div><div class="betr">${eur(r.betrag)}</div></div>
    ${!r.bezahlt?(ok?`<details><summary>QR-Code für die Banking-App</summary><div class="qr">${QRsvg(epc(r))}</div><div class="sub">IBAN ${esc(r.iban)} · ${eur(r.betrag)} · ${esc(r.zweck||'')}<br>Vor dem Absenden in der Banking-App Empfänger, IBAN und Betrag prüfen.</div></details>`:`<div class="sub" style="color:var(--amb)">Kein QR-Code: ${!ibanOk(r.iban)?'IBAN fehlt oder ist ungültig':'Betrag fehlt'} – bitte unter „Bearbeiten“ ergänzen.</div>`):''}
-   <div class="row" style="margin-top:8px">${r.asset?`<button data-blob="${esc(r.asset)}">Original</button>`:''}<button data-act="bez">${r.bezahlt?'Doch offen':'Bezahlt'}</button><button data-act="edit">Bearbeiten</button></div></div>`;
+   <div class="row" style="margin-top:8px">${r.asset?`<button data-blob="${esc(r.asset)}">Original</button>`:''}${!r.bezahlt&&bezWahl===r.id?`<span class="row" style="gap:6px"><span class="sub">Bezahlt über:</span>${KONTEN.map(k=>`<button class="pri" data-act="konto" data-k="${k}">${k}</button>`).join('')}<button data-act="konto" data-k="">Anderes</button><button data-act="bezx">✕</button></span>`:`<button data-act="bez">${r.bezahlt?'Doch offen':'Bezahlt'}</button>`}${r.dublette?'<button data-act="dupok">Kein Duplikat</button>':''}<button data-act="edit">Bearbeiten</button></div></div>`;
 }
 function rRg(){
+  const q=($('rgSuche').value||'').trim().toLowerCase();
+  if(q){const qn=q.replace(',','.');const hits=R.filter(r=>[r.absender,r.zweck,r.rnr,r.konto,r.iban,(+r.betrag||0).toFixed(2),eur(r.betrag)].join(' ').toLowerCase().includes(q)||(+qn&&Math.abs((+r.betrag||0)-(+qn))<0.005)).sort((a,b)=>(b.rdatum||'').localeCompare(a.rdatum||''));
+    $('rgTreffer').innerHTML=`<h2>Suchergebnis <span class="chip">${hits.length}</span></h2>`+(hits.length?hits.slice(0,40).map(rgCard).join(''):'<div class="empty">Nichts gefunden – diese Rechnung ist noch nicht in der App.</div>')}
+  else $('rgTreffer').innerHTML='';
   const off=R.filter(r=>!r.bezahlt).sort((a,b)=>(a.faellig||'9999').localeCompare(b.faellig||'9999'));
-  const bez=R.filter(r=>r.bezahlt).sort((a,b)=>(b.bezahltAm||0)-(a.bezahltAm||0)).slice(0,60);
+  const bez=R.filter(r=>r.bezahlt).sort((a,b)=>(b.bezahltAm||0)-(a.bezahltAm||0)).slice(0,200);
   $('nRg').textContent=off.length+' · '+eur(off.reduce((s,r)=>s+(+r.betrag||0),0));$('nRgB').textContent=bez.length;
   $('rgOffen').innerHTML=off.length?off.map(rgCard).join(''):'<div class="empty">Keine offenen Rechnungen.</div>';
   $('rgBez').innerHTML=bez.map(rgCard).join('')||'<p class="sub">Noch keine.</p>';
 }
 const zoneKey=t=>{t=(t||'').trim().toLowerCase();for(const[k,v]of Object.entries(ZONES))if(v.toLowerCase()===t||k===t||v.toLowerCase().startsWith(t))return k;return'allgemein'};
+$('rgSuche').oninput=()=>rRg();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-r] button[data-act]');if(!b||!db)return;const card=b.closest('[data-r]');const id=card.dataset.r;const r=R.find(x=>x.id===id);if(!r)return;const a=b.dataset.act;
   if(a==='edit'){edit=id;rAll();return} if(a==='cancel'){edit=null;rAll();return}
-  if(a==='bez'){try{await db.doc('rechnungen/'+id).update({bezahlt:!r.bezahlt,bezahltAm:r.bezahlt?null:Date.now()})}catch(err){msg('stat','Fehler: '+(err.code||err))}return}
+  if(a==='bez'){if(!r.bezahlt){bezWahl=id;rRg();return}try{await db.doc('rechnungen/'+id).update({bezahlt:false,bezahltAm:null,bezahltDatum:'',konto:''})}catch(err){msg('stat','Fehler: '+(err.code||err))}return}
+  if(a==='bezx'){bezWahl=null;rRg();return}
+  if(a==='dupok'){try{await db.doc('rechnungen/'+id).update({dublette:''})}catch(err){}return}
+  if(a==='konto'){bezWahl=null;try{await db.doc('rechnungen/'+id).update({bezahlt:true,bezahltAm:Date.now(),bezahltDatum:today,konto:b.dataset.k})}catch(err){msg('stat','Fehler: '+(err.code||err))}return}
   if(a==='del'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}try{await db.doc('rechnungen/'+id).delete();if(r.asset&&assets)assets.delete(r.asset).catch(()=>{})}catch(err){msg('stat','Fehler: '+(err.code||err))}edit=null;return}
   if(a==='save'){const v={};card.querySelectorAll('[data-f]').forEach(i=>v[i.dataset.f]=i.value.trim());
     const d={absender:v.absender,betrag:parseFloat(String(v.betrag).replace(/\./g,'').replace(',','.'))||parseFloat(v.betrag)||0,faellig:v.faellig,rdatum:v.rdatum,iban:v.iban.replace(/\s/g,'').toUpperCase(),bic:v.bic.replace(/\s/g,'').toUpperCase(),zweck:v.zweck,person:v.person,art:v.art,
@@ -503,13 +519,13 @@ async function pdfInfo(file){ const buf=await file.arrayBuffer(); let text='',im
   }catch(e){}
   return {buf,text:text.slice(0,15000),img,imgs} }
 const extractPrompt=extra=>`Lies diese Rechnung (Deutschland) aus. Familienmitglieder: Daniel, Swantje, Finn, Kjell (Nachname Häusler). Antworte NUR mit JSON:
-{"absender":"Zahlungsempfänger (Praxis/Firma)","betrag":0.00,"faellig":"YYYY-MM-DD oder leer","rdatum":"YYYY-MM-DD oder leer","iban":"","bic":"","zweck":"Verwendungszweck, z. B. Rechnungsnummer","patient":"Vorname der behandelten Person oder leer","art":"arzt oder sonst","diagnosen":[{"text":"Diagnose im Klartext, kurz","region":"${Object.keys(ZONES).join('|')}"}]}
-Regeln: betrag = zu zahlender Endbetrag. Steht nur ein Zahlungsziel in Tagen, faellig = rdatum + Tage. art=arzt bei Arzt, Zahnarzt, Labor, Apotheke, Therapie, Krankenhaus. diagnosen nur, wenn auf der Rechnung Diagnosen stehen (Klartext oder ICD); region = betroffener Körperbereich (Vorsorge/Labor ohne Bereich = allgemein). Nichts erfinden: Unbekanntes leer lassen.${extra}`;
+{"absender":"Zahlungsempfänger (Praxis/Firma)","betrag":0.00,"faellig":"YYYY-MM-DD oder leer","rdatum":"YYYY-MM-DD oder leer","iban":"","bic":"","zweck":"Verwendungszweck, z. B. Rechnungsnummer","rnr":"Rechnungsnummer oder leer","mahnung":false,"patient":"Vorname der behandelten Person oder leer","art":"arzt oder sonst","diagnosen":[{"text":"Diagnose im Klartext, kurz","region":"${Object.keys(ZONES).join('|')}"}]}
+Regeln: betrag = zu zahlender Endbetrag. Steht nur ein Zahlungsziel in Tagen, faellig = rdatum + Tage. art=arzt bei Arzt, Zahnarzt, Labor, Apotheke, Therapie, Krankenhaus. diagnosen nur, wenn auf der Rechnung Diagnosen stehen (Klartext oder ICD); region = betroffener Körperbereich (Vorsorge/Labor ohne Bereich = allgemein). mahnung=true, wenn es eine Mahnung oder Zahlungserinnerung ist. Nichts erfinden: Unbekanntes leer lassen.${extra}`;
 // Eine Rechnung = eine oder mehrere Dateien (Seiten). Mehrere Fotos werden zu einem PDF.
 async function bilderZuPdf(jpgs){const{PDFDocument}=PDFLib;const doc=await PDFDocument.create();
   for(const b of jpgs){const im=await doc.embedJpg(await b.arrayBuffer());const pg=doc.addPage([595,842]);const sc=Math.min(575/im.width,822/im.height);pg.drawImage(im,{x:(595-im.width*sc)/2,y:(842-im.height*sc)/2,width:im.width*sc,height:im.height*sc})}
   return new Blob([await doc.save()],{type:'application/pdf'})}
-const rgUp=async jobs=>{ const fehler=[]; if(!jobs.length)return;
+const rgUp=async jobs=>{ const fehler=[],dupHinweis=[]; if(!jobs.length)return;
   if(!assets){msg('rgStat','Hochladen ist für dich hier nicht freigeschaltet.');return}
   for(const [i,teile] of jobs.entries()){ const name=teile[0].name||'Foto';const nr=jobs.length>1?` ${i+1}/${jobs.length}`:'';msg('rgStat',`Rechnung${nr}${teile.length>1?' ('+teile.length+' Seiten)':''}: lade hoch …`);
     try{ let blob,type,text='',imgs=[];
@@ -526,9 +542,11 @@ const rgUp=async jobs=>{ const fehler=[]; if(!jobs.length)return;
         try{ x=await sample.json(extractPrompt((teile.length>1||imgs.length>1?'\n\nDie Rechnung hat mehrere Seiten, alle gehören zu EINER Rechnung. Betrag und Zahlungsdaten stehen oft auf der letzten Seite.':'')+(text?'\n\nText der Rechnung:\n'+text:'')),imgs.length?{images:imgs,modelTier:'default'}:{modelTier:'default'})||{} }catch(err){ x={}; fehler.push(name+': '+(err.message||err.code||'Fehler')) } }
       const pn=String(x.patient||'').toLowerCase(); const person=(P.find(p=>pn.includes(p.k))||{}).k||'';
       const dg=Array.isArray(x.diagnosen)?x.diagnosen.slice(0,12).map(d=>({text:String(d.text||'').slice(0,200),region:ZONES[d.region]?d.region:'allgemein'})).filter(d=>d.text):[];
-      await db.doc('rechnungen/'+id).update({absender:String(x.absender||'').slice(0,120),betrag:Number(x.betrag)||0,faellig:/^\d{4}-\d\d-\d\d$/.test(x.faellig||'')?x.faellig:'',rdatum:/^\d{4}-\d\d-\d\d$/.test(x.rdatum||'')?x.rdatum:'',iban:String(x.iban||'').replace(/\s/g,'').toUpperCase().slice(0,34),bic:String(x.bic||'').replace(/\s/g,'').toUpperCase().slice(0,11),zweck:String(x.zweck||'').slice(0,140),person,art:x.art==='arzt'?'arzt':'sonst',diagnosen:dg,status:'ok'});
+      await db.doc('rechnungen/'+id).update({absender:String(x.absender||'').slice(0,120),betrag:Number(x.betrag)||0,faellig:/^\d{4}-\d\d-\d\d$/.test(x.faellig||'')?x.faellig:'',rdatum:/^\d{4}-\d\d-\d\d$/.test(x.rdatum||'')?x.rdatum:'',iban:String(x.iban||'').replace(/\s/g,'').toUpperCase().slice(0,34),bic:String(x.bic||'').replace(/\s/g,'').toUpperCase().slice(0,11),zweck:String(x.zweck||'').slice(0,140),rnr:String(x.rnr||'').slice(0,60),mahnung:!!x.mahnung,person,art:x.art==='arzt'?'arzt':'sonst',diagnosen:dg,status:'ok',dublette:dupVon({id,rnr:String(x.rnr||''),absender:String(x.absender||''),betrag:Number(x.betrag)||0,rdatum:x.rdatum||''})});
+      {const d=dupVon({id,rnr:String(x.rnr||''),absender:String(x.absender||''),betrag:Number(x.betrag)||0,rdatum:x.rdatum||''});if(d){const o=R.find(r=>r.id===d);dupHinweis.push(`${x.absender||name}: ${x.mahnung?'Mahnung zu einer Rechnung, die':'Rechnung'} schon vorhanden${o?.bezahlt?' – bezahlt am '+dKurz(o.bezahltDatum||ymd(o.bezahltAm))+(o.konto?' über '+o.konto:''):' (noch offen)'}`)}}
     }catch(err){ msg('rgStat','Fehler bei '+name+': '+(err.message||err.code||err)); continue }
   }
+  if(dupHinweis.length){msg('rgStat','⚠ Möglicherweise doppelt: '+dupHinweis.join(' · ')+'. Bitte prüfen und ggf. löschen.');return}
   msg('rgStat',fehler.length?'Hochgeladen, aber Auslesen hat nicht geklappt: '+fehler.join(' · ')+' – bitte von Hand ergänzen.':'Fertig. Bitte Angaben kurz prüfen – vor allem Betrag, IBAN und Person.'); };
 $('rgFile').onchange=()=>{const f=[...$('rgFile').files];$('rgFile').value='';if(!f.length)return;rgUp($('rgEine').checked&&f.length>1?[f]:f.map(x=>[x]))};
 // Kamera: Seiten sammeln, dann gemeinsam auslesen
@@ -815,5 +833,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=13').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=14').catch(()=>{})</script>
 </body></html>
