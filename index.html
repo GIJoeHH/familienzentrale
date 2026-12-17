@@ -189,13 +189,12 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haushalt</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="abm" data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v11</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v12</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
 <section id="t-home" hidden>
 <h1 class="hallo" id="hallo">Moin!</h1><div class="sub" id="hDatum"></div>
 <div class="pers" id="hPers"></div>
-<div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Haushalt</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div>
 <div class="card hcard" id="meinTag" style="margin-top:14px;border:2px solid color-mix(in srgb,var(--pri2) 35%,var(--line))"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span><span id="mtTitel">Mein Tag</span></h2><div class="sub" style="margin-bottom:4px">Aufgaben heute</div><div id="mtHaus"></div><div class="sub" style="margin:12px 0 4px">Termine heute</div><div id="mtKal"></div></div>
 <div class="hgrid" style="margin-top:14px">
 <div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Heute im Kalender<button data-tab="kal">Alle Termine</button></h2><div id="hKal"></div></div>
@@ -343,8 +342,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=11"></script>
-<script src="store.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="store.js?v=12"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -799,5 +798,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=11').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=12').catch(()=>{})</script>
 </body></html>
