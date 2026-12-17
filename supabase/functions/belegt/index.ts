@@ -1,7 +1,7 @@
 // Supabase Edge Function "belegt": liest veröffentlichte Kalender (z. B. Outlook,
 // Freigabe "Kann sehen, wann ich beschäftigt bin") und gibt NUR Zeitblöcke zurück:
 // Datum, von, bis. Keine Titel, Orte oder Teilnehmer.
-// Secret BELEGT_ICS = {"daniel":"https://outlook.office365.com/owa/calendar/.../calendar.ics"}
+// Secret BELEGT_ICS = {"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://pXX-caldav.icloud.com/published/2/..."]}
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors: Record<string, string> = {
@@ -88,10 +88,12 @@ Deno.serve(async (req) => {
     const { data: m } = await sb.from("mitglieder").select("person").eq("user_id", user.id).maybeSingle();
     if (!m) return out({ error: "Kein Familienmitglied" }, 403);
 
-    const quellen: Record<string, string> = JSON.parse(Deno.env.get("BELEGT_ICS") ?? "{}");
+    // pro Person ein Link oder eine Liste von Links (Outlook, iCloud, ...)
+    const roh: Record<string, string | string[]> = JSON.parse(Deno.env.get("BELEGT_ICS") ?? "{}");
+    const quellen: [string, string][] = Object.entries(roh).flatMap(([p, v]) => (Array.isArray(v) ? v : [v]).map((u) => [p, String(u).replace(/^webcals?:\/\//i, "https://")] as [string, string]));
     const von = Date.now() - 864e5, bis = Date.now() + TAGE * 864e5;
     const bloecke: { person: string; datum: string; von: string; bis: string }[] = [];
-    for (const [person, url] of Object.entries(quellen)) {
+    for (const [person, url] of quellen) {
       try {
         const r = await fetch(url, { headers: { "User-Agent": "Familienzentrale" } });
         if (!r.ok) continue;
