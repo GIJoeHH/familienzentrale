@@ -189,7 +189,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haushalt</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="abm" data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v12</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v13</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
 <section id="t-home" hidden>
@@ -277,6 +277,9 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="card" id="upBox">
 <label for="rgFile">Rechnung hinzufügen (Foto oder PDF)</label>
 <input type="file" id="rgFile" accept="image/*,application/pdf" multiple><input type="file" id="rgCam" accept="image/*" capture="environment" hidden>
+<label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--ink)"><input type="checkbox" id="rgEine" style="width:20px;min-height:20px"><span>Mehrere gewählte Bilder sind <b>eine</b> Rechnung (mehrere Seiten)</span></label>
+<div id="rgSeiten" hidden style="margin-top:10px;padding:10px;border-radius:14px;background:var(--bg)"><div class="row" id="rgThumbs" style="gap:6px"></div>
+<div class="row" style="margin-top:8px"><label class="btn" for="rgCam" style="font-size:15px;margin:0;color:var(--ink)">+ Nächste Seite fotografieren</label><button class="pri" id="rgFertig">Fertig – Rechnung auslesen</button><button id="rgVerw">Verwerfen</button></div></div>
 <div class="sub" id="rgStat" aria-live="polite">Absender, Betrag, Fälligkeit, Bankdaten, Person und Diagnosen werden automatisch ausgelesen. Bitte danach kurz prüfen.</div>
 </div>
 <h2>Zu bezahlen <span class="chip" id="nRg">0</span></h2>
@@ -342,8 +345,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=12"></script>
-<script src="store.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="store.js?v=13"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -492,34 +495,48 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-r] b
     try{await db.doc('rechnungen/'+id).update(d);edit=null}catch(err){msg('stat','Fehler: '+(err.code||err))}}
 });
 async function toJpeg(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const s=Math.min(1,2200/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}finally{URL.revokeObjectURL(url)}}
-async function pdfInfo(file){ const buf=await file.arrayBuffer(); let text='',img=null;
+async function pdfInfo(file){ const buf=await file.arrayBuffer(); let text='',img=null,imgs=null;
   try{ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;
     for(let i=1;i<=Math.min(pdf.numPages,4);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();text+=tc.items.map(x=>x.str).join(' ')+'\n'}
-    if(text.replace(/\s/g,'').length<80){const pg=await pdf.getPage(1);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;img=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}
+    if(text.replace(/\s/g,'').length<80){imgs=[];for(let i=1;i<=Math.min(pdf.numPages,4);i++){const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;imgs.push(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85)))}img=imgs[0]}
   }catch(e){}
-  return {buf,text:text.slice(0,15000),img} }
+  return {buf,text:text.slice(0,15000),img,imgs} }
 const extractPrompt=extra=>`Lies diese Rechnung (Deutschland) aus. Familienmitglieder: Daniel, Swantje, Finn, Kjell (Nachname Häusler). Antworte NUR mit JSON:
 {"absender":"Zahlungsempfänger (Praxis/Firma)","betrag":0.00,"faellig":"YYYY-MM-DD oder leer","rdatum":"YYYY-MM-DD oder leer","iban":"","bic":"","zweck":"Verwendungszweck, z. B. Rechnungsnummer","patient":"Vorname der behandelten Person oder leer","art":"arzt oder sonst","diagnosen":[{"text":"Diagnose im Klartext, kurz","region":"${Object.keys(ZONES).join('|')}"}]}
 Regeln: betrag = zu zahlender Endbetrag. Steht nur ein Zahlungsziel in Tagen, faellig = rdatum + Tage. art=arzt bei Arzt, Zahnarzt, Labor, Apotheke, Therapie, Krankenhaus. diagnosen nur, wenn auf der Rechnung Diagnosen stehen (Klartext oder ICD); region = betroffener Körperbereich (Vorsorge/Labor ohne Bereich = allgemein). Nichts erfinden: Unbekanntes leer lassen.${extra}`;
-const rgUp=async inp=>{ const files=[...inp.files];inp.value='';const fehler=[]; if(!files.length)return;
+// Eine Rechnung = eine oder mehrere Dateien (Seiten). Mehrere Fotos werden zu einem PDF.
+async function bilderZuPdf(jpgs){const{PDFDocument}=PDFLib;const doc=await PDFDocument.create();
+  for(const b of jpgs){const im=await doc.embedJpg(await b.arrayBuffer());const pg=doc.addPage([595,842]);const sc=Math.min(575/im.width,822/im.height);pg.drawImage(im,{x:(595-im.width*sc)/2,y:(842-im.height*sc)/2,width:im.width*sc,height:im.height*sc})}
+  return new Blob([await doc.save()],{type:'application/pdf'})}
+const rgUp=async jobs=>{ const fehler=[]; if(!jobs.length)return;
   if(!assets){msg('rgStat','Hochladen ist für dich hier nicht freigeschaltet.');return}
-  for(const [i,f] of files.entries()){ msg('rgStat',`Rechnung ${i+1}/${files.length}: lade hoch …`);
-    try{ let blob,type,info={},imgs=[];
-      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){info=await pdfInfo(f);blob=new Blob([info.buf],{type:'application/pdf'});type='application/pdf';if(info.img)imgs=[info.img]}
-      else{blob=await toJpeg(f);type='image/jpeg';imgs=[blob]}
+  for(const [i,teile] of jobs.entries()){ const name=teile[0].name||'Foto';const nr=jobs.length>1?` ${i+1}/${jobs.length}`:'';msg('rgStat',`Rechnung${nr}${teile.length>1?' ('+teile.length+' Seiten)':''}: lade hoch …`);
+    try{ let blob,type,text='',imgs=[];
+      if(teile.length===1&&(teile[0].type==='application/pdf'||/\.pdf$/i.test(name))){const info=await pdfInfo(teile[0]);blob=new Blob([info.buf],{type:'application/pdf'});type='application/pdf';text=info.text;imgs=info.imgs||(info.img?[info.img]:[])}
+      else{const pdfs=teile.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
+        for(const f of pdfs){const info=await pdfInfo(f);text+=info.text;imgs.push(...(info.imgs||(info.img?[info.img]:[])))}
+        const jpgs=[];for(const f of teile.filter(f=>!pdfs.includes(f)))jpgs.push(await toJpeg(f));imgs.push(...jpgs);
+        if(teile.length===1){blob=jpgs[0];type='image/jpeg'}else{blob=await bilderZuPdf(jpgs);type='application/pdf'}}
+      imgs=imgs.slice(0,6);
       const up=await assets.upload(blob,{type});
-      const id=(await db.collection('rechnungen').add({asset:up.id,typ:type,datei:f.name.slice(0,120),absender:'',betrag:0,bezahlt:false,art:'sonst',diagnosen:[],erstellt:Date.now(),status:'lese'})).id;
+      const id=(await db.collection('rechnungen').add({asset:up.id,typ:type,datei:String(name).slice(0,120),seiten:teile.length,absender:'',betrag:0,bezahlt:false,art:'sonst',diagnosen:[],erstellt:Date.now(),status:'lese'})).id;
       let x={};
-      if(sample){ msg('rgStat',`Rechnung ${i+1}/${files.length}: lese aus …`);
-        try{ x=await sample.json(extractPrompt(info.text?'\n\nText der Rechnung:\n'+info.text:''),imgs.length?{images:imgs,modelTier:'default'}:{modelTier:'default'})||{} }catch(err){ x={}; fehler.push(f.name+': '+(err.message||err.code||'Fehler')) } }
+      if(sample){ msg('rgStat',`Rechnung${nr}: lese aus …`);
+        try{ x=await sample.json(extractPrompt((teile.length>1||imgs.length>1?'\n\nDie Rechnung hat mehrere Seiten, alle gehören zu EINER Rechnung. Betrag und Zahlungsdaten stehen oft auf der letzten Seite.':'')+(text?'\n\nText der Rechnung:\n'+text:'')),imgs.length?{images:imgs,modelTier:'default'}:{modelTier:'default'})||{} }catch(err){ x={}; fehler.push(name+': '+(err.message||err.code||'Fehler')) } }
       const pn=String(x.patient||'').toLowerCase(); const person=(P.find(p=>pn.includes(p.k))||{}).k||'';
       const dg=Array.isArray(x.diagnosen)?x.diagnosen.slice(0,12).map(d=>({text:String(d.text||'').slice(0,200),region:ZONES[d.region]?d.region:'allgemein'})).filter(d=>d.text):[];
       await db.doc('rechnungen/'+id).update({absender:String(x.absender||'').slice(0,120),betrag:Number(x.betrag)||0,faellig:/^\d{4}-\d\d-\d\d$/.test(x.faellig||'')?x.faellig:'',rdatum:/^\d{4}-\d\d-\d\d$/.test(x.rdatum||'')?x.rdatum:'',iban:String(x.iban||'').replace(/\s/g,'').toUpperCase().slice(0,34),bic:String(x.bic||'').replace(/\s/g,'').toUpperCase().slice(0,11),zweck:String(x.zweck||'').slice(0,140),person,art:x.art==='arzt'?'arzt':'sonst',diagnosen:dg,status:'ok'});
-    }catch(err){ msg('rgStat','Fehler bei '+f.name+': '+(err.message||err.code||err)); continue }
+    }catch(err){ msg('rgStat','Fehler bei '+name+': '+(err.message||err.code||err)); continue }
   }
   msg('rgStat',fehler.length?'Hochgeladen, aber Auslesen hat nicht geklappt: '+fehler.join(' · ')+' – bitte von Hand ergänzen.':'Fertig. Bitte Angaben kurz prüfen – vor allem Betrag, IBAN und Person.'); };
-$('rgFile').onchange=()=>rgUp($('rgFile'));$('rgCam').onchange=()=>rgUp($('rgCam'));
+$('rgFile').onchange=()=>{const f=[...$('rgFile').files];$('rgFile').value='';if(!f.length)return;rgUp($('rgEine').checked&&f.length>1?[f]:f.map(x=>[x]))};
+// Kamera: Seiten sammeln, dann gemeinsam auslesen
+let SEITEN=[];
+const rSeiten=()=>{$('rgSeiten').hidden=!SEITEN.length;$('rgThumbs').innerHTML=SEITEN.map((f,i)=>`<span class="chip">Seite ${i+1}</span>`).join('')+(SEITEN.length?`<span class="sub">${SEITEN.length===1?'Hat die Rechnung weitere Seiten? Sonst auf „Fertig“.':'Alle Seiten drauf? Dann „Fertig“.'}</span>`:'')};
+$('rgCam').onchange=()=>{const f=[...$('rgCam').files];$('rgCam').value='';if(!f.length)return;SEITEN.push(...f);rSeiten();$('rgSeiten').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('rgFertig').onclick=()=>{const t=SEITEN;SEITEN=[];rSeiten();rgUp([t])};
+$('rgVerw').onclick=()=>{SEITEN=[];rSeiten();msg('rgStat','Verworfen.')};
 
 /* ---------- Krankenakte ---------- */
 let akteP='finn',zone='';
@@ -798,5 +815,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=12').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=13').catch(()=>{})</script>
 </body></html>
