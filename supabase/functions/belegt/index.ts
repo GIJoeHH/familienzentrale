@@ -1,6 +1,6 @@
 // Supabase Edge Function "belegt": liest veröffentlichte Kalender (z. B. Outlook,
 // Freigabe "Kann sehen, wann ich beschäftigt bin") und gibt NUR Zeitblöcke zurück:
-// Datum, von, bis. Keine Titel, Orte oder Teilnehmer.
+// Datum, von, bis. Titel und Ort nur bei Quellen mit "details": true (z. B. SpielerPlus).
 // Secret BELEGT_ICS = {"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://pXX-caldav.icloud.com/published/2/..."]}
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -35,7 +35,8 @@ const DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
 function events(ics: string, von: number, bis: number) {
   ics = ics.replace(/\r?\n[ \t]/g, "");
-  const res: { s: number; e: number; allDay: boolean }[] = [];
+  const res: { s: number; e: number; allDay: boolean; t: string; o: string }[] = [];
+  const un = (v?: string) => (v ?? "").replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").trim();
   const overrides = new Map<string, Set<number>>(); // UID -> RECURRENCE-ID
   const blocks = ics.split("BEGIN:VEVENT").slice(1).map((b) => b.split("END:VEVENT")[0]);
   const get = (b: string, k: string) => { const m = b.match(new RegExp("^" + k + "((?:;[^:\\n]*)?):(.*)$", "m")); return m ? { p: m[1] || "", v: m[2].trim() } : null; };
@@ -47,9 +48,10 @@ function events(ics: string, von: number, bis: number) {
     const en = get(b, "DTEND"); const e0 = en ? parseDt(en.v, en.p) : null;
     const dur = e0 ? e0.ms - s0.ms : s0.allDay ? 864e5 : 36e5;
     const rr = get(b, "RRULE"), uid = get(b, "UID")?.v ?? "";
+    const t = un(get(b, "SUMMARY")?.v).slice(0, 160), o = un(get(b, "LOCATION")?.v).slice(0, 160);
     const ex = new Set<number>([...b.matchAll(/^EXDATE([^:\n]*):(.*)$/gm)].flatMap((m) => m[2].split(",").map((v) => parseDt(v.trim(), m[1])?.ms ?? 0)));
     (overrides.get(uid) ?? []).forEach((x) => { if (!get(b, "RECURRENCE-ID")) ex.add(x); });
-    const push = (s: number) => { if (!ex.has(s) && s < bis && s + dur > von) res.push({ s, e: s + dur, allDay: s0.allDay }); };
+    const push = (s: number) => { if (!ex.has(s) && s < bis && s + dur > von) res.push({ s, e: s + dur, allDay: s0.allDay, t, o }); };
     if (!rr) { push(s0.ms); continue; }
     const R = Object.fromEntries(rr.v.split(";").map((x) => x.split("=")));
     const iv = +(R.INTERVAL || 1), count = R.COUNT ? +R.COUNT : Infinity;
@@ -89,11 +91,17 @@ Deno.serve(async (req) => {
     if (!m) return out({ error: "Kein Familienmitglied" }, 403);
 
     // pro Person ein Link oder eine Liste von Links (Outlook, iCloud, ...)
-    const roh: Record<string, string | string[]> = JSON.parse(Deno.env.get("BELEGT_ICS") ?? "{}");
-    const quellen: [string, string][] = Object.entries(roh).flatMap(([p, v]) => (Array.isArray(v) ? v : [v]).map((u) => [p, String(u).replace(/^webcals?:\/\//i, "https://")] as [string, string]));
+    // Eintrag: "link" (nur belegt) oder {"url":"link","details":true,"art":"Handball"}
+    type Q = { url: string; details?: boolean; art?: string };
+    const roh: Record<string, string | Q | (string | Q)[]> = JSON.parse(Deno.env.get("BELEGT_ICS") ?? "{}");
+    const quellen: [string, Q][] = Object.entries(roh).flatMap(([p, v]) => (Array.isArray(v) ? v : [v]).map((x) => {
+      const q: Q = typeof x === "string" ? { url: x } : x;
+      return [p, { ...q, url: String(q.url).replace(/^webcals?:\/\//i, "https://") }] as [string, Q];
+    }));
     const von = Date.now() - 864e5, bis = Date.now() + TAGE * 864e5;
-    const bloecke: { person: string; datum: string; von: string; bis: string }[] = [];
-    for (const [person, url] of quellen) {
+    const bloecke: { person: string; datum: string; von: string; bis: string; titel?: string; ort?: string; art?: string }[] = [];
+    for (const [person, q] of quellen) {
+      const url = q.url;
       try {
         const r = await fetch(url, { headers: { "User-Agent": "Familienzentrale" } });
         if (!r.ok) continue;
@@ -103,7 +111,8 @@ Deno.serve(async (req) => {
             const a = toBerlin(s); const [y, mo, d] = a.datum.split("-").map(Number);
             const tagEnde = berlin(y, mo, d + 1, 0, 0); const ende = Math.min(e.e, tagEnde);
             const ganz = e.allDay || (a.zeit === "00:00" && ende === tagEnde);
-            bloecke.push({ person, datum: a.datum, von: ganz ? "" : a.zeit, bis: ganz ? "" : (ende === tagEnde ? "24:00" : toBerlin(ende).zeit) });
+            bloecke.push({ person, datum: a.datum, von: ganz ? "" : a.zeit, bis: ganz ? "" : (ende === tagEnde ? "24:00" : toBerlin(ende).zeit),
+              ...(q.details ? { titel: e.t, ort: e.o, art: q.art || "Sonstiges" } : {}) });
             s = ende;
           }
         }
