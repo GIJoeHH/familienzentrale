@@ -63,21 +63,29 @@ Deno.serve(async (req) => {
     } else return out({ error: "Unbekannte Aufgabe", code: "bad_request" }, 400);
 
     const client = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY")! });
-    const msg = await client.beta.messages.create({
+    const params: any = {
       model: MODEL,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       output_config: { effort: "medium" },
       ...(system ? { system } : {}),
       ...(web ? { tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 5 }] } : {}),
       messages: [{ role: "user", content: [...imgBlocks, { type: "text", text: prompt }] }],
-    } as any);
+    };
+    let msg: any;
+    try {
+      msg = await client.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
+    } catch (e: any) {
+      if (e?.status !== 400) throw e;
+      console.warn("Ohne Fallback erneut:", e?.message);
+      msg = await client.messages.create(params);
+    }
     if (msg.stop_reason === "refusal") return out({ error: "Anfrage abgelehnt", code: "refusal" }, 422);
     const text = msg.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("\n");
     return out({ json: parseJson(text) });
   } catch (e) {
     console.error(e);
-    return out({ error: (e as Error).message || "Fehler", code: "fehler" }, 500);
+    const st = (e as any)?.status;
+    const hint = st === 401 ? "API-Schlüssel ungültig (Secret ANTHROPIC_API_KEY prüfen)" : st === 402 || /credit|billing/i.test(String((e as any)?.message)) ? "Kein Guthaben im Anthropic-Konto" : st === 429 ? "Zu viele Anfragen, kurz warten" : "";
+    return out({ error: (hint ? hint + " – " : "") + ((e as Error).message || "Fehler"), code: "fehler_" + (st ?? "x") }, 500);
   }
 });
