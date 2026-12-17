@@ -189,7 +189,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haushalt</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="abm" data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v6</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v7</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
 <section id="t-home" hidden>
@@ -200,7 +200,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Heute im Kalender<button data-tab="kal">Alle Termine</button></h2><div id="hKal"></div></div>
 <div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen<button data-tab="essen">Wochenplan</button></h2><div id="hEssen"></div></div>
 <div class="card hcard par" style="flex-direction:column"><h2><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Zu bezahlen<button data-tab="rg">Rechnungen</button></h2><div id="hRg"></div></div>
-<div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Fristen &amp; Geburtstage<button data-tab="haus">Haushalt</button></h2><div id="hFr"></div></div>
+<div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Heute &amp; demnächst<button data-tab="haus">Haushalt</button></h2><div id="hFr"></div></div>
 </div>
 </section>
 <section id="t-kal" hidden>
@@ -317,7 +317,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <details><summary>+ Frist eintragen</summary><div class="card"><div class="grid"><div><label>Was</label><input id="frWas" placeholder="z. B. TÜV Bulli, Pass Finn, Handyvertrag"></div><div><label>Bis wann</label><input id="frDat" type="date"></div><div><label>Wer kümmert sich</label><select id="frWer"></select></div><div><label>Notiz</label><input id="frNot" placeholder="z. B. Kündigungsfrist 3 Monate"></div></div><div class="row" style="margin-top:8px"><button class="pri" id="frSave">Speichern</button></div></div></details>
 <h2>Ämter</h2>
 <details><summary>+ Aufgabe / Amt anlegen</summary>
-<div class="card"><div class="grid"><div><label>Aufgabe</label><input id="hName" placeholder="z. B. Spülmaschine ausräumen"></div><div><label>Wie oft</label><select id="hRh"><option value="w">wöchentlich</option><option value="t">täglich</option></select></div><div><label>Zuständig</label><select id="hWer"></select></div><div><label>Reihum wechseln</label><select id="hRot"><option value="0">nein</option><option value="1">ja, jede Woche nächste Person</option></select></div></div>
+<div class="card"><div class="grid"><div><label>Aufgabe</label><input id="hName" placeholder="z. B. Spülmaschine ausräumen"></div><div><label>Wie oft</label><select id="hRh"><option value="w">wöchentlich</option><option value="t">täglich</option></select></div><div><label>Zuständig</label><select id="hWer"></select></div><div><label>Wochentag (optional)</label><select id="hTag"><option value="">egal</option><option value="0">Montag</option><option value="1">Dienstag</option><option value="2">Mittwoch</option><option value="3">Donnerstag</option><option value="4">Freitag</option><option value="5">Samstag</option><option value="6">Sonntag</option></select></div><div><label>Reihum wechseln</label><select id="hRot"><option value="0">nein</option><option value="1">ja, jede Woche nächste Person</option></select></div></div>
 <div class="row" style="margin-top:8px"><button class="pri" id="hSave">Speichern</button><span class="sub" id="hMsg"></span></div></div>
 </details>
 </section>
@@ -337,8 +337,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=6"></script>
-<script src="store.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="store.js?v=7"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -591,15 +591,18 @@ let H=[],HD={},hOff=0;
 const kw=d=>{d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return d.getUTCFullYear()+'-W'+String(Math.ceil(((d-y)/864e5+1)/7)).padStart(2,'0')};
 const wkIdx=d=>Math.floor((new Date(d).getTime()/864e5+3)/7);
 $('hWer').innerHTML=P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');
+const WT=['montags','dienstags','mittwochs','donnerstags','freitags','samstags','sonntags'];
+const hWer=(h,d)=>{if(h.rot!=='1')return h.wer;const idx=wkIdx(d);const i=P.findIndex(p=>p.k===h.wer);return P[((i+idx-(h.start||idx))%P.length+P.length)%P.length].k};
 function rHaus(){const d=new Date();d.setDate(d.getDate()+7*hOff);const w=kw(d);const idx=wkIdx(d);$('hLabel').textContent='KW '+w.slice(-2)+(hOff===0?' (diese Woche)':'');
   const wer=h=>{if(h.rot!=='1')return h.wer;const i=P.findIndex(p=>p.k===h.wer);return P[((i+idx-(h.start||idx))%P.length+P.length)%P.length].k};
-  const by={};H.forEach(h=>{const k=wer(h);(by[k]=by[k]||[]).push(h)});
-  $('hList').innerHTML=H.length?P.map(p=>`<div class="card" style="border-left:6px solid var(--p-${p.k})"><h3>${p.n}</h3>${(by[p.k]||[]).map(h=>{const done=!!HD[w+'_'+h.id];return `<div class="row" style="justify-content:space-between;margin-top:6px"><span>${done?'✓ ':''}${esc(h.name)} <span class="meta">${h.rh==='t'?'täglich':'wöchentlich'}${h.rot==='1'?' · reihum':''}</span></span><span class="row"><button data-hd="${esc(h.id)}" data-w="${w}" aria-pressed="${done}">${done?'Erledigt':'Abhaken'}</button><button data-hdel="${esc(h.id)}" aria-label="Aufgabe löschen">✕</button></span></div>`}).join('')||'<div class="sub">nichts</div>'}</div>`).join(''):'<div class="empty">Noch keine Aufgaben. Unten Ämter anlegen, z. B. Müll rausbringen, Spülmaschine, Wäsche.</div>'}
+  const by={};[...H].sort((a,b)=>(a.tag===''||a.tag==null?9:+a.tag)-(b.tag===''||b.tag==null?9:+b.tag)).forEach(h=>{const k=wer(h);(by[k]=by[k]||[]).push(h)});
+  $('hList').innerHTML=H.length?P.map(p=>`<div class="card" style="border-left:6px solid var(--p-${p.k})"><h3>${p.n}</h3>${(by[p.k]||[]).map(h=>{const done=!!HD[w+'_'+h.id];return `<div class="row" style="justify-content:space-between;margin-top:6px"><span>${done?'✓ ':''}${esc(h.name)} <span class="meta">${h.rh==='t'?'täglich':h.tag!==''&&h.tag!=null?WT[+h.tag]:'wöchentlich'}${h.rot==='1'?' · reihum':''}${hOff===0&&h.tag!==''&&h.tag!=null&&+h.tag===(new Date().getDay()+6)%7?' · <b style="color:var(--amb)">heute</b>':''}</span></span><span class="row"><button data-hd="${esc(h.id)}" data-w="${w}" aria-pressed="${done}">${done?'Erledigt':'Abhaken'}</button><select data-htag="${esc(h.id)}" aria-label="Wochentag" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px"><option value="">Tag: egal</option>${['Mo','Di','Mi','Do','Fr','Sa','So'].map((t,i)=>`<option value="${i}" ${h.tag!==''&&h.tag!=null&&+h.tag===i?'selected':''}>${t}</option>`).join('')}</select><button data-hdel="${esc(h.id)}" aria-label="Aufgabe löschen">✕</button></span></div>`}).join('')||'<div class="sub">nichts</div>'}</div>`).join(''):'<div class="empty">Noch keine Aufgaben. Unten Ämter anlegen, z. B. Müll rausbringen, Spülmaschine, Wäsche.</div>'}
+$('hList').onchange=async e=>{const s=e.target.closest('select[data-htag]');if(s&&db)try{await db.doc('haushalt/'+s.dataset.htag).update({tag:s.value})}catch(err){}};
 $('hPrev').onclick=()=>{hOff--;rHaus()};$('hNext').onclick=()=>{hOff++;rHaus()};
 $('hList').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;
   if(b.dataset.hd){const k=b.dataset.w+'_'+b.dataset.hd;try{HD[k]?await db.doc('erledigt/'+k).delete():await db.doc('erledigt/'+k).set({von:ich,zeit:Date.now()})}catch(err){}}
   if(b.dataset.hdel){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}try{await db.doc('haushalt/'+b.dataset.hdel).delete()}catch(err){}}};
-$('hSave').onclick=async()=>{const n=$('hName').value.trim();if(!n||!db)return;try{await db.collection('haushalt').add({name:n.slice(0,100),rh:$('hRh').value,wer:$('hWer').value,rot:$('hRot').value,start:wkIdx(new Date()),erstellt:Date.now()});$('hName').value='';msg('hMsg','Gespeichert.')}catch(err){msg('hMsg','Fehler: '+(err.code||err))}};
+$('hSave').onclick=async()=>{const n=$('hName').value.trim();if(!n||!db)return;try{await db.collection('haushalt').add({name:n.slice(0,100),rh:$('hRh').value,wer:$('hWer').value,rot:$('hRot').value,tag:$('hTag').value,start:wkIdx(new Date()),erstellt:Date.now()});$('hName').value='';$('hTag').value='';msg('hMsg','Gespeichert.')}catch(err){msg('hMsg','Fehler: '+(err.code||err))}};
 
 /* ---------- Fixkosten (nur Bearbeiter) ---------- */
 let FX=[],canFix=false;const RH={1:'monatlich',3:'vierteljährlich',6:'halbjährlich',12:'jährlich'};
@@ -714,7 +717,8 @@ function rHome(){
   $('hRg').innerHTML=`<div class="big">${eur(off.reduce((s,r)=>s+(+r.betrag||0),0))}</div><div class="sub">${off.length} offen${ue?` · <b style="color:var(--red)">${ue} überfällig</b>`:''}</div>`;
   const fr=FR.map(f=>({...f,t:Math.round((new Date(f.datum+'T12:00')-new Date(today+'T12:00'))/864e5)})).filter(f=>f.t<=30).sort((a,b)=>a.t-b.t).slice(0,3);
   const gb=B.map(b=>({...b,n:nextBd(b.tag)})).filter(b=>b.n&&b.n.tage<=14).sort((a,b)=>a.n.tage-b.n.tage).slice(0,3);
-  $('hFr').innerHTML=(fr.length||gb.length)?fr.map(f=>`<div class="hev"><span class="t" style="color:${f.t<0?'var(--red)':'var(--amb)'}">${f.t<0?'abgelaufen':f.t===0?'heute':'in '+f.t+' Tagen'}</span><b style="flex:1">${esc(f.was)}</b>${pchip(f.wer)}</div>`).join('')+gb.map(b=>`<div class="hev"><span class="t" style="color:var(--red)">${b.n.tage===0?'heute':'in '+b.n.tage+' Tagen'}</span><b style="flex:1">${esc(b.name)}</b><span class="sub">Geburtstag</span></div>`).join(''):'<div class="sub">In den nächsten 30 Tagen läuft nichts ab, keine Geburtstage in den nächsten 14 Tagen.</div>';
+  const wd=(new Date().getDay()+6)%7,hw=kw(new Date());const ha=H.filter(h=>h.tag!==''&&h.tag!=null&&+h.tag===wd&&!HD[hw+'_'+h.id]).map(h=>({...h,w:hWer(h,new Date())})).filter(h=>ich==='alle'||h.w===ich);
+  $('hFr').innerHTML=ha.map(h=>`<div class="hev"><span class="t" style="color:var(--amb)">heute</span><b style="flex:1">${esc(h.name)}</b>${pchip(h.w)}</div>`).join('')+((fr.length||gb.length||ha.length)?fr.map(f=>`<div class="hev"><span class="t" style="color:${f.t<0?'var(--red)':'var(--amb)'}">${f.t<0?'abgelaufen':f.t===0?'heute':'in '+f.t+' Tagen'}</span><b style="flex:1">${esc(f.was)}</b>${pchip(f.wer)}</div>`).join('')+gb.map(b=>`<div class="hev"><span class="t" style="color:var(--red)">${b.n.tage===0?'heute':'in '+b.n.tage+' Tagen'}</span><b style="flex:1">${esc(b.name)}</b><span class="sub">Geburtstag</span></div>`).join(''):'<div class="sub">In den nächsten 30 Tagen läuft nichts ab, keine Geburtstage in den nächsten 14 Tagen.</div>');
 }
 const setIch=k=>{$('ich').value=k;$('ich').dispatchEvent(new Event('change'))};
 $('hPers').onclick=e=>{const b=e.target.closest('[data-ich]');if(b)setIch(b.dataset.ich)};
@@ -758,11 +762,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
   sub('einkauf',v=>EK=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
-  db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=1);rHaus()},()=>{});sub('gerichte',v=>G=v);if(canFix)sub('rechnungen',v=>R=v);
+  db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=1);rHaus();rHome()},()=>{});sub('gerichte',v=>G=v);if(canFix)sub('rechnungen',v=>R=v);
   db.collection('plan').onSnapshot(s=>{PL={};s.docs.forEach(d=>PL[d.id]=d.data());rEssen()},()=>{});
 })();
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=7').catch(()=>{})</script>
 </body></html>
