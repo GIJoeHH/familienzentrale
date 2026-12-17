@@ -94,10 +94,17 @@ Deno.serve(async (req) => {
     // Eintrag: "link" (nur belegt) oder {"url":"link","details":true,"art":"Handball"}
     type Q = { url: string; details?: boolean; art?: string };
     const roh: Record<string, string | Q | (string | Q)[]> = JSON.parse(Deno.env.get("BELEGT_ICS") ?? "{}");
-    const quellen: [string, Q][] = Object.entries(roh).flatMap(([p, v]) => (Array.isArray(v) ? v : [v]).map((x) => {
-      const q: Q = typeof x === "string" ? { url: x } : x;
-      return [p, { ...q, url: String(q.url).replace(/^webcals?:\/\//i, "https://") }] as [string, Q];
-    }));
+    const liste: [string, Q][] = Object.entries(roh).flatMap(([p, v]) => (Array.isArray(v) ? v : [v]).map((x) => [p, typeof x === "string" ? { url: x } : x] as [string, Q]));
+    // In der App eingetragene Links (Tabelle kalender_quellen) mit Admin-Schlüssel lesen,
+    // damit jeder die Zeiten aller sieht, die Links selbst aber geschützt bleiben.
+    let admin = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    try { admin = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}").default || admin; } catch { /* alte Schlüssel */ }
+    if (admin) {
+      const sa = createClient(Deno.env.get("SUPABASE_URL")!, admin);
+      const { data } = await sa.from("kalender_quellen").select("person,url,details");
+      for (const r of data ?? []) liste.push([r.person, { url: r.url, details: r.details }]);
+    }
+    const quellen = liste.map(([p, q]) => [p, { ...q, url: String(q.url).replace(/^webcals?:\/\//i, "https://") }] as [string, Q]);
     const von = Date.now() - 864e5, bis = Date.now() + TAGE * 864e5;
     const bloecke: { person: string; datum: string; von: string; bis: string; titel?: string; ort?: string; art?: string }[] = [];
     for (const [person, q] of quellen) {
