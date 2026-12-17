@@ -1,0 +1,36 @@
+# Familienzentrale
+
+Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und Einkaufsliste, Lernkarten, Geburtstage, Haushalt; für die Eltern zusätzlich Rechnungen, Krankenakte und Fixkosten.
+
+**In diesem Repo liegt nur Code, keine Familiendaten.** Alle Daten liegen in Supabase (Server in Frankfurt), geschützt durch Login und Zugriffsregeln.
+
+## Aufbau
+- `index.html`: die App (läuft über GitHub Pages)
+- `store.js`: Login, Live-Abgleich, Ablage, KI-Aufruf über Supabase
+- `config.js`: Adresse und öffentlicher Schlüssel des Supabase-Projekts
+- `supabase/schema.sql`: Datenbank und Zugriffsregeln
+- `supabase/functions/ki/`: Server-Funktion für die KI (Anthropic-Schlüssel liegt nur dort)
+
+## Wer sieht was
+| Bereich | Daniel, Swantje | Finn, Kjell |
+|---|---|---|
+| Kalender, Essen, Einkauf, Haushalt, Fristen, Geburtstage | sehen und bearbeiten | sehen und bearbeiten |
+| Lernkarten | alle | nur die eigenen |
+| Rechnungen, Krankenakte, Fixkosten | ja | nein (auch serverseitig gesperrt) |
+| KI | alle Funktionen | nur Lernkarten, Prompt baut der Server |
+
+## Einrichtung (einmalig)
+1. **Supabase-Projekt** anlegen, Region Frankfurt. Unter *Authentication › Sign In / Providers › Email* „Allow new users to sign up“ **ausschalten** (nur eingeladene Familienmitglieder).
+2. *SQL Editor*: Inhalt von `supabase/schema.sql` ausführen.
+3. *Authentication › Users › Add user*: vier Logins mit E-Mail und Passwort anlegen. Danach den Block am Ende von `schema.sql` mit den echten E-Mail-Adressen ausführen.
+4. *Authentication › URL Configuration*: Site URL auf die GitHub-Pages-Adresse setzen (für „Passwort vergessen“).
+5. `config.js`: Project URL und anon public key eintragen.
+6. GitHub: *Settings › Pages › Deploy from branch › main / (root)*.
+7. KI (optional): Anthropic-API-Schlüssel mit Ausgabenlimit anlegen, dann
+   ```
+   supabase secrets set ANTHROPIC_API_KEY=...
+   supabase functions deploy ki
+   ```
+
+## Auf das iPad
+Safari öffnen, App-Adresse aufrufen, Teilen › „Zum Home-Bildschirm“. Einmal anmelden, die Anmeldung bleibt gespeichert.

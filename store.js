@@ -1,0 +1,111 @@
+// Familienzentrale: Anbindung an Supabase (Login, Daten live, Ablage, KI)
+// Bietet dieselbe Schnittstelle wie die frühere Claude-Seite (db, assets, sample, downloads),
+// damit alle Funktionen unverändert weiterlaufen.
+(() => {
+const cfg = window.FZ_CONFIG || {};
+const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 20);
+const fail = e => { const x = new Error(e?.message || String(e)); x.code = e?.code || 'fehler'; throw x; };
+
+/* ---------- Daten (wie früher db.collection / db.doc) ---------- */
+const cache = {};          // coll -> Map(id -> data)
+const subs = {};           // coll -> [callback]
+let channel = null, onStatus = () => {};
+const snap = c => ({ docs: [...(cache[c] || new Map()).entries()].map(([id, d]) => ({ id, data: () => d })) });
+const emit = c => (subs[c] || []).forEach(f => { try { f(snap(c)) } catch (e) { console.error(e) } });
+async function load(c) {
+  const { data, error } = await sb.from('docs').select('id,data').eq('coll', c).limit(10000);
+  if (error) throw error;
+  cache[c] = new Map(data.map(r => [r.id, r.data]));
+  emit(c);
+}
+const reloadAll = () => Promise.all(Object.keys(subs).map(c => load(c).catch(() => {})));
+function live() {
+  if (channel) return;
+  channel = sb.channel('fz-docs')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, p => {
+      const r = p.eventType === 'DELETE' ? p.old : p.new; const c = r?.coll; if (!c || !subs[c]) return;
+      const m = cache[c] || (cache[c] = new Map());
+      if (p.eventType === 'DELETE') m.delete(r.id); else m.set(r.id, r.data);
+      emit(c);
+    })
+    .subscribe(s => { onStatus(s === 'SUBSCRIBED'); if (s === 'SUBSCRIBED') reloadAll(); });
+}
+// iPad aus dem Standby: sicherheitshalber neu laden
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reloadAll() });
+window.addEventListener('online', reloadAll);
+
+// lokale Änderung sofort anzeigen, Server bestätigt per Live-Abgleich
+const local = (c, id, d) => { if (!subs[c]) return; const m = cache[c] || (cache[c] = new Map()); d === null ? m.delete(id) : m.set(id, d); emit(c); };
+const docRef = path => {
+  const i = path.indexOf('/'); const c = path.slice(0, i), id = path.slice(i + 1);
+  return {
+    id,
+    async set(d) { const { error } = await sb.from('docs').upsert({ coll: c, id, data: d, updated_at: new Date().toISOString() }); if (error) fail(error); local(c, id, d); },
+    async update(p) { const { error } = await sb.rpc('doc_update', { p_coll: c, p_id: id, p_patch: p }); if (error) fail(error); const alt = cache[c]?.get(id); if (alt) local(c, id, { ...alt, ...p }); },
+    async delete() { const { error } = await sb.from('docs').delete().eq('coll', c).eq('id', id); if (error) fail(error); local(c, id, null); }
+  };
+};
+const db = {
+  doc: docRef,
+  collection: c => ({
+    async add(d) { const ref = docRef(c + '/' + rid()); await ref.set(d); return ref; },
+    onSnapshot(cb, err) { (subs[c] = subs[c] || []).push(cb); load(c).catch(e => err && err(e)); live(); return () => { subs[c] = subs[c].filter(f => f !== cb) }; }
+  })
+};
+
+/* ---------- Ablage (Rechnungs-Originale, nur Eltern) ---------- */
+const assets = {
+  async upload(blob, { type } = {}) { const id = rid() + (type === 'application/pdf' ? '.pdf' : '.jpg'); const { error } = await sb.storage.from('belege').upload(id, blob, { contentType: type || blob.type }); if (error) fail(error); return { id }; },
+  async delete(id) { await sb.storage.from('belege').remove([id]); },
+  async url(id) { const { data, error } = await sb.storage.from('belege').createSignedUrl(id, 300); if (error) fail(error); return data.signedUrl; },
+  async bytes(id) { const { data, error } = await sb.storage.from('belege').download(id); if (error) fail(error); return await data.arrayBuffer(); }
+};
+
+/* ---------- KI über die Server-Funktion "ki" (Schlüssel liegt nur dort) ---------- */
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+async function callKi(body) {
+  const { data, error } = await sb.functions.invoke('ki', { body });
+  if (error) { let m = error.message; try { const j = await error.context.json(); if (j?.error) m = j.error; if (j?.code) { const x = new Error(m); x.code = j.code; throw x; } } catch (e) { if (e.code) throw e; } fail({ message: m, code: 'ki' }); }
+  return data;
+}
+const sample = {
+  async limits() { return { webSearch: true }; },
+  async json(prompt, opts = {}) {
+    const images = await Promise.all((opts.images || []).slice(0, 6).map(b64));
+    const r = await callKi({ task: 'prompt', prompt, images, webSearch: !!opts.webSearch });
+    return r?.json ?? null;
+  },
+  // Lernkarten: Prompt wird auf dem Server gebaut (Kinderschutz)
+  async lernkarten(p, imgs) {
+    const images = await Promise.all((imgs || []).slice(0, 6).map(b64));
+    const r = await callKi({ task: 'lernkarten', ...p, images });
+    return r?.json ?? null;
+  }
+};
+
+/* ---------- Downloads (PDFs) ---------- */
+const downloads = {
+  async save({ filename, data }) {
+    const url = URL.createObjectURL(data); const a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+};
+
+/* ---------- Login ---------- */
+async function mitglied() {
+  const { data: { user } } = await sb.auth.getUser(); if (!user) return null;
+  const { data } = await sb.from('mitglieder').select('person,rolle').eq('user_id', user.id).maybeSingle();
+  return data ? { ...data, email: user.email } : { person: null, rolle: null, email: user.email };
+}
+window.FZ = {
+  sb, db, assets, sample, downloads, mitglied,
+  onStatus(f) { onStatus = f },
+  async login(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) fail(error); return mitglied(); },
+  async logout() { await sb.auth.signOut(); try { localStorage.removeItem('fam_ich') } catch (e) {} location.reload(); },
+  async reset(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (error) fail(error); },
+  async newPassword(pw) { const { error } = await sb.auth.updateUser({ password: pw }); if (error) fail(error); },
+  configured: !!(cfg.url && !cfg.url.includes('DEIN-PROJEKT') && cfg.anonKey && !cfg.anonKey.includes('DEIN-'))
+};
+})();
