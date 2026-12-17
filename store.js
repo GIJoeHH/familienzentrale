@@ -101,6 +101,7 @@ async function mitglied() {
 }
 window.FZ = {
   sb, db, assets, sample, downloads, mitglied,
+  async belegt() { const { data, error } = await sb.functions.invoke('belegt', { body: {} }); return error ? null : (data?.bloecke || []); },
   onStatus(f) { onStatus = f },
   async login(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) fail(error); return mitglied(); },
   async logout() { await sb.auth.signOut(); try { localStorage.removeItem('fam_ich') } catch (e) {} location.reload(); },

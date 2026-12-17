@@ -75,7 +75,7 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
 :is(#kList,#ekList,#rgOffen,#aTab,#lSets,#gebList,#hList,#fixList)>.empty::before{content:"";display:block;width:140px;height:140px;margin:0 auto 10px;background:var(--il) center/contain no-repeat}
 #ekList>.empty::before{width:96px;height:96px}
 .tag-Handball,.tag-Schule,.tag-Klassenarbeit,.tag-Arzt,.tag-Familie,.tag-Sonstiges{border-left:5px solid var(--tc)}
-.tag-Handball{--tc:#DE8537}.tag-Schule{--tc:#3977D5}.tag-Klassenarbeit{--tc:var(--red)}.tag-Arzt{--tc:#399C74}.tag-Familie{--tc:#D4438D}.tag-Sonstiges{--tc:#9AA19D}
+.tag-Belegt{border-left:5px solid #9AA19D;opacity:.8}.tag-Handball{--tc:#DE8537}.tag-Schule{--tc:#3977D5}.tag-Klassenarbeit{--tc:var(--red)}.tag-Arzt{--tc:#399C74}.tag-Familie{--tc:#D4438D}.tag-Sonstiges{--tc:#9AA19D}
 .day{font-weight:800;margin:20px 0 6px;font-size:17px;letter-spacing:-.01em;scroll-margin-top:16px}
 .ev{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .ev .t{font-variant-numeric:tabular-nums;font-weight:600;min-width:96px;color:var(--mut);font-size:15px}
@@ -382,7 +382,7 @@ function rKal(){
   rMon(list);if(!list.length){$('kList').innerHTML='<div class="empty"><b>Keine Termine.</b><br>Spiele, Training, Klassenarbeiten, Elternabende oder Konferenzen unten eintragen.</div>';return}
   let h='',last='';
   for(const t of list){ if(t.datum!==last){h+=`<div class="day" id="d-${esc(t.datum)}">${esc(dLong(t.datum))}${t.datum===today?' · heute':''}</div>`;last=t.datum}
-    h+=`<div class="card tag-${esc(t.art)}"><div class="ev"><span class="t">${esc(t.von||'ganztags')}${t.bis?'–'+esc(t.bis):''}</span><div style="flex:1"><h3>${t.art==='Klassenarbeit'?'Klassenarbeit '+esc(t.fach||''):''}${t.art==='Klassenarbeit'&&t.titel?' · ':''}${esc(t.titel||'')}</h3><div class="meta">${esc(t.art)}${t.ort?' · '+esc(t.ort):''}${t.fahrt?' · fährt: '+esc(t.fahrt):''}</div>${t.notiz?`<div style="white-space:pre-wrap;margin-top:4px">${esc(t.notiz)}</div>`:''}</div><div class="row">${(t.wer||[]).map(pchip).join(' ')}<button data-del="${esc(t.id)}" aria-label="Termin löschen">✕</button></div></div></div>`}
+    h+=`<div class="card tag-${esc(t.art)}"><div class="ev"><span class="t">${esc(t.von||'ganztags')}${t.bis?'–'+esc(t.bis):''}</span><div style="flex:1"><h3>${t.art==='Klassenarbeit'?'Klassenarbeit '+esc(t.fach||''):''}${t.art==='Klassenarbeit'&&t.titel?' · ':''}${esc(t.titel||'')}</h3><div class="meta">${esc(t.art)}${t.ort?' · '+esc(t.ort):''}${t.fahrt?' · fährt: '+esc(t.fahrt):''}</div>${t.notiz?`<div style="white-space:pre-wrap;margin-top:4px">${esc(t.notiz)}</div>`:''}</div><div class="row">${(t.wer||[]).map(pchip).join(' ')}${t.belegt?'':`<button data-del="${esc(t.id)}" aria-label="Termin löschen">✕</button>`}</div></div></div>`}
   $('kList').innerHTML=h;
 }
 let kArtF='',kMon=(()=>{const d=new Date();d.setDate(1);d.setHours(12);return d})();
@@ -736,7 +736,10 @@ rAll();
   if(!canFix){$('lP').value=me.person;$('lP').disabled=true}
   if(!assets){$('rgFile').disabled=true;$('rgCam').disabled=true}
   const sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));rAll()},e=>msg('stat','Fehler: '+(e.message||e.code||e)));
-  sub('termine',v=>T=v);sub('einkauf',v=>EK=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);
+  let BEL=[];sub('termine',v=>T=v.concat(BEL));
+  const ladeBelegt=async()=>{const b=await FZ.belegt().catch(()=>null);if(!b)return;BEL=b.map((x,i)=>({id:'bel_'+x.person+'_'+x.datum+'_'+i,belegt:true,titel:'Belegt',art:'Belegt',wer:[x.person],datum:x.datum,von:x.von,bis:x.bis==='24:00'?'':x.bis}));T=T.filter(t=>!t.belegt).concat(BEL);rAll()};
+  ladeBelegt();setInterval(ladeBelegt,15*60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ladeBelegt()});
+  sub('einkauf',v=>EK=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
   db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=1);rHaus()},()=>{});sub('gerichte',v=>G=v);if(canFix)sub('rechnungen',v=>R=v);
