@@ -7,7 +7,7 @@ import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MODEL = "claude-opus-5-5";
-const cors = {
+const cors: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -29,6 +29,8 @@ function parseJson(text: string) {
 }
 
 Deno.serve(async (req) => {
+  // Browser fragt vorab, welche Header erlaubt sind: alle angefragten zulassen
+  cors["Access-Control-Allow-Headers"] = req.headers.get("access-control-request-headers") || cors["Access-Control-Allow-Headers"];
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
     let key = Deno.env.get("SUPABASE_ANON_KEY") ?? "";

@@ -4,7 +4,7 @@
 // Secret BELEGT_ICS = {"daniel":"https://outlook.office365.com/owa/calendar/.../calendar.ics"}
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const cors = {
+const cors: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -76,6 +76,8 @@ function events(ics: string, von: number, bis: number) {
 }
 
 Deno.serve(async (req) => {
+  // Browser fragt vorab, welche Header erlaubt sind: alle angefragten zulassen
+  cors["Access-Control-Allow-Headers"] = req.headers.get("access-control-request-headers") || cors["Access-Control-Allow-Headers"];
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
     let key = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
