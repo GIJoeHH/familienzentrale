@@ -251,11 +251,13 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 .fxr{padding:8px 0;border-bottom:1px solid var(--line);gap:8px}
 #rgFilter select{width:auto;max-width:48%;flex:1 1 140px}
 @media (max-width:600px){.estg{grid-template-columns:1fr}}
+.lnk{border:0;background:none;padding:0;min-height:0;color:var(--acc,inherit);text-decoration:underline;font:inherit;cursor:pointer}
+#dkFilter select{width:auto;flex:1 1 140px}#dkFilter{gap:6px}
 </style>
 <div class="app">
-<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
+<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Dokumente</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v24</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v25</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
@@ -437,9 +439,23 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 </details>
 </section>
 <section id="t-doks" hidden>
-<div class="sh"><h1><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</h1><div class="acts"><button class="pri" data-erf>+ Erfassen</button></div></div>
-<div class="sub" style="margin-top:8px">Gespeicherte Dokumente. Jedes Dokument liegt nur einmal hier und ist mit Terminen und Aufgaben verknüpft.</div>
-<div class="row" style="margin-top:8px"><input id="dkSuche" type="search" placeholder="Suchen …" style="max-width:320px"></div>
+<div class="sh"><h1><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Dokumente und Verträge</h1><div class="acts"><button class="pri" data-erf>+ Erfassen</button></div></div>
+<div class="sub" style="margin-top:8px">Jedes Dokument liegt nur einmal hier und ist mit Terminen, Aufgaben, Fixkosten und Rechnungen verknüpft. Wer etwas sehen darf, legt die Freigabe fest. Das gilt auch für die Datei.</div>
+<div id="dkBald"></div>
+<details id="dkNeuD"><summary>+ Neues Dokument oder Vertrag</summary><div class="card" id="dkForm"><h3 id="dkFormH" style="margin-top:0">Neues Dokument oder Neuer Vertrag</h3>
+<div class="grid"><div><label for="dkArt">Art</label><select id="dkArt"></select></div><div><label for="dkName">Name</label><input id="dkName" placeholder="z. B. Reisepass Finn, Hausratversicherung"></div><div><label for="dkPerson">Gehört zu</label><select id="dkPerson"></select></div>
+<div data-df="anb"><label for="dkAnb">Anbieter / Aussteller</label><input id="dkAnb"></div><div data-df="nr"><label for="dkNr" id="dkNrL">Nummer</label><input id="dkNr" autocomplete="off"></div>
+<div data-df="beg"><label for="dkBeg" id="dkBegL">Vertragsbeginn</label><input id="dkBeg" type="date"></div><div data-df="lz"><label for="dkLz">Laufzeit (Monate)</label><input id="dkLz" type="number" min="0" inputmode="numeric" placeholder="z. B. 12"></div>
+<div data-df="vl"><label for="dkVl">Verlängert sich um (Monate)</label><input id="dkVl" type="number" min="0" inputmode="numeric" placeholder="12"></div><div data-df="kf"><label for="dkKf">Kündigungsfrist</label><select id="dkKf"></select></div>
+<div data-df="abl"><label for="dkAbl" id="dkAblL">Ablaufdatum</label><input id="dkAbl" type="date"></div>
+<div data-df="kost"><label for="dkKost">Kosten (€)</label><input id="dkKost" inputmode="decimal"></div><div data-df="kost"><label for="dkRh">Rhythmus</label><select id="dkRh"><option value="0">einmalig</option><option value="1">monatlich</option><option value="3">vierteljährlich</option><option value="6">halbjährlich</option><option value="12">jährlich</option></select></div>
+<div data-df="fix"><label for="dkFix">Fixkosten-Posten</label><select id="dkFix"></select></div>
+<div data-df="rg"><label for="dkRgW">Rechnungen</label><select id="dkRgW"></select><div class="row" id="dkRgL" style="margin-top:4px;gap:4px"></div></div>
+<div><label for="dkSicht">Wer darf es sehen?</label><select id="dkSicht"></select></div><div id="dkPersW" hidden></div>
+<div><label for="dkFile">Datei (Foto oder PDF, optional)</label><input type="file" id="dkFile" accept="image/*,application/pdf"><div class="sub" id="dkDateiHint"></div></div></div>
+<label for="dkNotiz" style="margin-top:8px">Notiz</label><textarea id="dkNotiz" style="min-height:52px"></textarea>
+<div class="row" style="margin-top:8px"><button class="pri" id="dkSave">Speichern</button><button id="dkAbbr" hidden>Abbrechen</button><span class="sub" id="dkM" aria-live="polite"></span></div></div></details>
+<div class="row" style="margin-top:8px"><input id="dkSuche" type="search" placeholder="Suchen …" style="max-width:320px"><div class="row" id="dkFilter" style="width:100%"></div></div>
 <div id="dkList"></div>
 </section>
 <section id="t-schule" hidden>
@@ -470,7 +486,7 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 </section>
 </div></div>
 <nav class="tabbar" aria-label="Schnellzugriff"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mehr</button></nav>
-<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-lern.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Ablage</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
+<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-lern.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Dokumente</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
 <div id="menu" role="menu" hidden></div>
 <button class="fab" id="fab" data-erf aria-label="Erfassen: Foto, PDF, Text oder Diktat">+</button>
 <div class="sheet" id="erf" hidden role="dialog" aria-modal="true" aria-labelledby="erfH"><div class="erfbox">
@@ -492,8 +508,8 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=24"></script>
-<script src="store.js?v=24"></script>
+<script src="config.js?v=25"></script>
+<script src="store.js?v=25"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -527,7 +543,7 @@ const setHeute=()=>{$('heute').textContent=dateOf(today).toLocaleDateString('de-
 $('ich').innerHTML='<option value="alle">Alle</option>'+P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');$('ich').value=ich;
 $('ich').onchange=()=>{ich=$('ich').value;try{localStorage.setItem('fam_ich',ich)}catch(e){};kFilt=new Set(ich==='alle'?[]:[ich]);rKal();rHome()};
 // Tabs
-const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Ablage',woche:'Wochenbericht',schule:'Schule',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
+const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Dokumente',woche:'Wochenbericht',schule:'Schule',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
 let tab='home';try{tab=localStorage.getItem('fam_tab')||'home'}catch(e){}
 const showTab=t=>{if(!TABN[t])t='home';tab=t;document.querySelectorAll('[data-tab]').forEach(b=>{if(!b.classList.contains('logo'))b.setAttribute('aria-current',b.dataset.tab===t?'page':'false')});Object.keys(TABN).forEach(x=>$('t-'+x).hidden=x!==t);
   $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t==='woche'?'kal':t==='schule'?'lern':t}.png)`);if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();if(t==='woche'&&typeof rWoche==='function')rWoche();if(t==='schule'&&typeof rSchule==='function')rSchule();$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
@@ -1032,7 +1048,7 @@ function rFix(){ if(!canFix)return; rFix5(); const act=fxAktiv();
   $('fixSum').textContent=`· ${eur(act.reduce((s,f)=>s+mon(f),0))} pro Monat · ${eur(act.reduce((s,f)=>s+mon(f),0)*12)} im Jahr`;
   const kat={};act.forEach(f=>(kat[f.kategorie||'Sonstiges']=kat[f.kategorie||'Sonstiges']||[]).push(f));
   const ks=Object.entries(kat).sort((a,b)=>b[1].reduce((s,f)=>s+mon(f),0)-a[1].reduce((s,f)=>s+mon(f),0));
-  $('fixList').innerHTML=FX.length?ks.map(([k,l])=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(k)}</h3><b>${eur(l.reduce((s,f)=>s+mon(f),0))} / Monat</b></div><div class="tw"><table class="rt"><tbody>${l.sort((a,b)=>mon(b)-mon(a)).map(f=>`<tr data-fx="${esc(f.id)}"><td>${esc(f.empfaenger)}${f.hinweis?`<div class="meta">${esc(f.hinweis)}</div>`:''}<div class="meta">zuletzt ${esc(dKurz(f.letzte))}${fxNaechste(f)&&f.status!=='gekündigt'?' · nächste '+esc(dKurz(fxNaechste(f))):''}</div>${fxVorschlagHtml(f)}</td><td class="n" data-l="Betrag">${eur(f.betrag)} <span class="meta">${esc(RH[f.rhythmus]||'')}</span></td><td data-l="Status"><select data-fxs aria-label="Status">${['behalten','prüfen','kündigen','gekündigt'].map(o=>`<option ${f.status===o?'selected':''}>${o}</option>`).join('')}</select></td><td data-l=""><button data-fxed aria-label="Posten bearbeiten">✎</button><button data-fxdel aria-label="Posten löschen">✕</button></td></tr>`).join('')}</tbody></table></div></div>`).join('')+(FX.some(f=>f.status==='gekündigt')?`<p class="sub">Gekündigt: ${FX.filter(f=>f.status==='gekündigt').map(f=>esc(f.empfaenger)+' ('+eur(mon(f))+'/Monat gespart)').join(', ')}</p>`:''):'<div class="empty">Noch keine Fixkosten. Oben ein paar Kontoauszüge der letzten Monate einlesen.</div>'}
+  $('fixList').innerHTML=FX.length?ks.map(([k,l])=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(k)}</h3><b>${eur(l.reduce((s,f)=>s+mon(f),0))} / Monat</b></div><div class="tw"><table class="rt"><tbody>${l.sort((a,b)=>mon(b)-mon(a)).map(f=>`<tr data-fx="${esc(f.id)}"><td>${esc(f.empfaenger)}${f.hinweis?`<div class="meta">${esc(f.hinweis)}</div>`:''}<div class="meta">zuletzt ${esc(dKurz(f.letzte))}${fxNaechste(f)&&f.status!=='gekündigt'?' · nächste '+esc(dKurz(fxNaechste(f))):''}</div>${fxVorschlagHtml(f)}${dkZuFix(f)}</td><td class="n" data-l="Betrag">${eur(f.betrag)} <span class="meta">${esc(RH[f.rhythmus]||'')}</span></td><td data-l="Status"><select data-fxs aria-label="Status">${['behalten','prüfen','kündigen','gekündigt'].map(o=>`<option ${f.status===o?'selected':''}>${o}</option>`).join('')}</select></td><td data-l=""><button data-fxed aria-label="Posten bearbeiten">✎</button><button data-fxdel aria-label="Posten löschen">✕</button></td></tr>`).join('')}</tbody></table></div></div>`).join('')+(FX.some(f=>f.status==='gekündigt')?`<p class="sub">Gekündigt: ${FX.filter(f=>f.status==='gekündigt').map(f=>esc(f.empfaenger)+' ('+eur(mon(f))+'/Monat gespart)').join(', ')}</p>`:''):'<div class="empty">Noch keine Fixkosten. Oben ein paar Kontoauszüge der letzten Monate einlesen.</div>'}
 $('fixList').onchange=async e=>{const s=e.target.closest('select[data-fxs]');if(!s)return;try{await db.doc('fixkosten/'+s.closest('[data-fx]').dataset.fx).update({status:s.value})}catch(err){msg('fixMsg','Fehler: '+(err.code||err))}};
 $('fixList').onclick=async e=>{const b=e.target.closest('button[data-fxdel]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}try{await db.doc('fixkosten/'+b.closest('[data-fx]').dataset.fx).delete()}catch(err){fehler(err)}};
 const fxUpsert=async(x,quelle='hand')=>{const id='fx_'+(norm(x.empfaenger)||hash(JSON.stringify(x)));const alt=FX.find(f=>f.id===id);
@@ -1304,7 +1320,7 @@ function hinweise(){const out=[],mich=w=>ich==='alle'||!w||w===ich,mitMir=l=>ich
     out.push({key:'urlaub_'+URL_.von,prio:2,titel:'Urlaub '+inTagen(tageBis(URL_.von)),sub:da?'Packliste steht':'Packliste und Dokumentencheck vorbereiten',geh:['haus',da?'#aList':'#aUrlD'],
       akt:da||!LOGIN?[]:[{t:'Packliste anlegen',f:()=>autoAufgabe(id,{titel:'Packen für den Urlaub',kategorie:'reise',wer:LOGIN,start:plusTage(URL_.von,-1),teil:PACKLISTE,auto:{regel:'urlaub',quelle:'einstellungen/urlaub',datum:URL_.von,versatz:-1}})}]})}
   // 8) Wochenbericht am Wochenende
-  out.push(...hinweise5());
+  out.push(...hinweise5(),...hinweise6());
   if(wdIdx(today)>=5&&COCK().wochenbericht!==false)out.push({key:'wb_'+plusTage(today,7-wdIdx(today)),prio:2,titel:'Wochenbericht für nächste Woche',sub:'Termine, Fahrdienste, Fristen, Essen, gemeinsame Zeit',geh:['woche','#wbInhalt']});
   const weg=COCK().weg||{};return out.filter(h=>!(weg[h.key]&&weg[h.key]>=today)).sort((a,b)=>a.prio-b.prio)}
 let HW=[];
@@ -1399,7 +1415,7 @@ function rHome(){
   const g=gById(PL[today]?.gericht),ekOffen=EK.filter(e=>!e.ok).length;
   $('hEssen').innerHTML=`<div class="sub">Heute</div><div class="big" style="font-size:20px">${g?esc(g.name):(PL[today]?.frei?esc(PL[today].frei):'Noch nichts geplant')}</div><div class="sub" style="margin-top:8px">Einkaufsliste: ${ekOffen?ekOffen+' offen':'leer'}</div>`;
   const off=R.filter(r=>!zu(r)),ue=off.filter(r=>r.faellig&&r.faellig<today).length;
-  $('hRg').innerHTML=`<div class="big">${eur(off.reduce((s,r)=>s+(+r.betrag||0),0))}</div><div class="sub">${off.length} offen${ue?` · <b style="color:var(--red)">${ue} überfällig</b>`:''}</div>`;
+  $('hRg').innerHTML=`<div class="big">${eur(off.reduce((s,r)=>s+restBetrag(r),0))}</div><div class="sub">${off.length} offen${ue?` · <b style="color:var(--red)">${ue} überfällig</b>`:''}</div>`;
   // Aufgaben: heute fällig in "Mein Tag", Überfälliges und der Rest der Woche darunter, Erledigtes eingeklappt
   const so=sonntag(),fuerMich=o=>ich==='alle'||!o.wer||o.wer===ich,AL=AUF();
   const heute=[],rest=[],hFertig=[];
@@ -1445,7 +1461,7 @@ function menuFuer(art,id,d){
   if(art==='termin'){const t=T.find(x=>x.id===id);if(!t||t.belegt)return null;
     return[...(t.quelle==='ics'?[]:[{t:'Bearbeiten',f:()=>kFormOeffnen(t)}]),...((t.dok||[]).map(x=>({t:'Dokument öffnen',f:()=>dokOeffnen(x)}))),{t:'Löschen',gefahr:1,bestaetigen:'Wirklich löschen?',f:()=>db.doc('termine/'+id).delete()}]}
   if(art==='dok'){const x=DK.find(y=>y.id===id);if(!x)return null;
-    return[{t:'Öffnen',f:()=>dokOeffnen(id)},{t:'Löschen (Datei endgültig)',gefahr:1,bestaetigen:'Wirklich löschen?',f:async()=>{if(x.datei)await FZ.ablage.delete(x.datei).catch(()=>{});await db.doc('dokumente/'+id).delete()}}]}
+    return[...(x.datei?[{t:'Öffnen',f:()=>dokOeffnen(id)}]:[]),{t:'Bearbeiten',f:()=>dkBearbeiten(id)},{t:'Löschen (Datei endgültig)',gefahr:1,bestaetigen:'Wirklich löschen?',f:async()=>{if(x.datei)await FZ.ablage.delete(x.datei).catch(()=>{});await db.doc('dokumente/'+id).delete()}}]}
   return null}
 
 /* ---------- Termin bearbeiten ---------- */
@@ -1461,8 +1477,6 @@ const DKAT=['Schule','Gesundheit','Finanzen','Verträge','Versicherung','Sport',
 async function dokOeffnen(id){const x=DK.find(y=>y.id===id);if(!x||!x.datei){fehler('Dokument nicht mehr vorhanden oder für dich nicht freigegeben.');return}
   const w=window.open('','_blank');try{const u=await FZ.ablage.url(x.datei);if(w)w.location=u;else location.href=u}catch(err){if(w)w.close();fehler(err)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dok]');if(b)dokOeffnen(b.dataset.dok)});
-function rDok(){const q=($('dkSuche').value||'').toLowerCase().trim();const l=DK.filter(x=>!q||[x.name,x.kategorie,x.zusammenfassung,(x.typen||[]).join(' ')].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
-  $('dkList').innerHTML=l.length?l.map(x=>`<div class="card"><div class="ev" style="align-items:center"><div style="flex:1"><b>${esc(x.name||'Dokument')}</b><div class="meta">${esc(x.kategorie||'Allgemein')}${x.erstellt?' · '+esc(dKurz(berlinYmd(x.erstellt))):''}${(x.refs||[]).length?' · verknüpft mit '+x.refs.length+' Eintr'+(x.refs.length===1?'ag':'ägen'):''}${x._sicht==='eltern'?' · nur Eltern':x._sicht==='privat'?' · privat':''}</div>${x.zusammenfassung?`<div class="sub">${esc(x.zusammenfassung)}</div>`:''}</div>${x.person?pchip(x.person):''}<button data-dok="${esc(x.id)}">Öffnen</button><button class="mnu" data-menu="dok" data-id="${esc(x.id)}" aria-label="Aktionen">⋯</button></div></div>`).join(''):'<div class="empty">Noch keine Dokumente. Über „+ Erfassen“ ein Foto oder PDF ablegen.</div>'}
 $('dkSuche').oninput=rDok;
 
 /* ---------- Zentrale Erfassung (KI-Eingang) ---------- */
@@ -1504,7 +1518,7 @@ Aufgabe:
    - rechnung: {} – nur wenn eine zu zahlende Rechnung, Mahnung oder Arztrechnung vorliegt
    - erstattung: {} – nur bei einem Erstattungsbescheid der PKV oder Beihilfe (dann keine rechnung)
    - lernkarten: {"fach","titel","art":"vok|frage","person"} – bei Vokabellisten oder Lernstoff-Checklisten
-   - ablage: {"name":"kurzer Dokumentname","kategorie":"${DKAT.join('|')}","person":"daniel|swantje|finn|kjell|''"}
+   - ablage: {"name":"kurzer Dokumentname","kategorie":"${DKAT.join('|')}","person":"daniel|swantje|finn|kjell|''","art":"${Object.keys(DART).join('|')}","anbieter":"","nummer":"nur Vertrags-, Versicherungs- oder Mitgliedsnummer, nie eine Ausweisnummer","beginn":"YYYY-MM-DD","ablauf":"YYYY-MM-DD (gültig bis, Vertragsende oder Garantie bis)"}
 Antworte NUR mit JSON: {"typen":[{"typ":"","sicher":0.0}],"titel":"","zusammenfassung":"1–2 Sätze","person":"","vorschlaege":[{"aktion":"termin","grund":"kurz, warum","felder":{}}]}${text?'\n\n--- Eingabe ---\n'+text:''}`;
 const isoD=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'',isoT=v=>/^\d\d:\d\d$/.test(v||'')?v:'',pers=v=>PK.includes(String(v||'').toLowerCase())?String(v).toLowerCase():'';
 const AKT={termin:'Termin',aufgabe:'Aufgabe',frist:'Frist',einkauf:'Einkaufsliste',rechnung:'Rechnung',erstattung:'Erstattungsbescheid zuordnen',lernkarten:'Lernkarten',ablage:'Dokument ablegen'};
@@ -1513,7 +1527,7 @@ function erfNorm(r){const v=(Array.isArray(r?.vorschlaege)?r.vorschlaege:[]).fil
     if(x.aktion==='aufgabe'||x.aktion==='frist')return{aktion:x.aktion,grund:x.grund,f:{titel:String(f.titel||'').slice(0,140),start:isoD(f.start)||today,wer:pers(f.wer),kategorie:KAT[f.kategorie]?f.kategorie:(x.aktion==='frist'?'organisation':'sonstiges'),prio:f.prio==='hoch'?'hoch':'normal',teil:(Array.isArray(f.teil)?f.teil:[]).map(t=>String(t).slice(0,140)).slice(0,30),notiz:String(f.notiz||'').slice(0,2000)}};
     if(x.aktion==='einkauf')return{aktion:'einkauf',grund:x.grund,f:{artikel:(Array.isArray(f.artikel)?f.artikel:[]).map(t=>String(t).slice(0,100)).slice(0,40)}};
     if(x.aktion==='lernkarten')return{aktion:'lernkarten',grund:x.grund,f:{fach:String(f.fach||'').slice(0,40),titel:String(f.titel||'').slice(0,80),art:f.art==='vok'?'vok':'frage',person:pers(f.person)||'finn'}};
-    if(x.aktion==='ablage')return{aktion:'ablage',grund:x.grund,f:{name:String(f.name||r.titel||'Dokument').slice(0,120),kategorie:DKAT.includes(f.kategorie)?f.kategorie:'Allgemein',person:pers(f.person)}};
+    if(x.aktion==='ablage')return{aktion:'ablage',grund:x.grund,f:{name:String(f.name||r.titel||'Dokument').slice(0,120),kategorie:DKAT.includes(f.kategorie)?f.kategorie:'Allgemein',person:pers(f.person),art:DART[f.art]?f.art:'',anbieter:String(f.anbieter||'').slice(0,120),nummer:DART[f.art]?.[3]?'':String(f.nummer||'').slice(0,60),beginn:isoD(f.beginn),ablauf:isoD(f.ablauf)}};
     if(x.aktion==='erstattung')return{aktion:'erstattung',grund:x.grund,f:{}};
     return{aktion:'rechnung',grund:x.grund,f:{}}});
   if(ERF.files.length&&!v.some(x=>x.aktion==='ablage'||x.aktion==='rechnung'||x.aktion==='erstattung'))v.push({aktion:'ablage',grund:'Original aufbewahren',f:{name:String(r?.titel||'Dokument').slice(0,120),kategorie:'Allgemein',person:pers(r?.person)}});
@@ -1532,7 +1546,7 @@ function erfFelder(x,i){const f=x.f,a=k=>`data-vi="${i}" data-vk="${k}"`;const i
   if(x.aktion==='aufgabe'||x.aktion==='frist')return`<div class="grid">${inp('titel','Was')}${inp('start',x.aktion==='frist'?'Bis wann':'Fällig am','date')}<div><label>Zuständig</label>${sel(PO,f.wer,a('wer'))}</div>${x.aktion==='aufgabe'?`<div><label>Kategorie</label>${sel(Object.entries(KAT),f.kategorie,a('kategorie'))}</div>`:''}</div><label>${x.aktion==='aufgabe'?'Checkliste (eine pro Zeile)':'Notiz'}</label><textarea ${a(x.aktion==='aufgabe'?'teil':'notiz')} style="min-height:56px">${esc(x.aktion==='aufgabe'?f.teil.join('\n'):f.notiz)}</textarea>`;
   if(x.aktion==='einkauf')return`<label>Artikel (einer pro Zeile)</label><textarea ${a('artikel')} style="min-height:56px">${esc(f.artikel.join('\n'))}</textarea>`;
   if(x.aktion==='lernkarten')return`<div class="grid">${inp('fach','Fach')}${inp('titel','Thema')}<div><label>Für</label>${sel(P.map(p=>[p.k,p.n]),f.person,a('person'))}</div><div><label>Art</label>${sel([['vok','Vokabeln'],['frage','Fragen zum Lernstoff']],f.art,a('art'))}</div></div><div class="sub">Öffnet den Bereich Lernen mit der Vorlage.</div>`;
-  if(x.aktion==='ablage')return`<div class="grid">${inp('name','Name')}<div><label>Kategorie</label>${sel(DKAT.map(x=>[x,x]),f.kategorie,a('kategorie'))}</div><div><label>Person</label>${sel(PO,f.person,a('person'))}</div><div><label>Wer darf es sehen?</label>${sel([['familie','ganze Familie'],['eltern','nur Eltern'],['privat','nur ich']],f.kategorie==='Gesundheit'||f.kategorie==='Finanzen'||f.kategorie==='Ausweise'?'eltern':'familie',a('sicht'))}</div></div>`;
+  if(x.aktion==='ablage')return`<div class="grid">${inp('name','Name')}<div><label>Art</label>${sel([['','—'],...Object.entries(DART).map(([k,d])=>[k,d[0]])],f.art,a('art'))}</div>${inp('anbieter','Anbieter / Aussteller')}${inp('ablauf','Gültig bis / Ende','date')}<div><label>Kategorie</label>${sel(DKAT.map(x=>[x,x]),f.kategorie,a('kategorie'))}</div><div><label>Person</label>${sel(PO,f.person,a('person'))}</div><div><label>Wer darf es sehen?</label>${sel([['familie','ganze Familie'],['eltern','nur Eltern'],['privat','nur ich']],f.kategorie==='Gesundheit'||f.kategorie==='Finanzen'||f.kategorie==='Ausweise'?'eltern':'familie',a('sicht'))}</div></div>`;
   if(x.aktion==='erstattung')return'<div class="sub">Öffnet die Krankenakte. Die KI schlägt passende Arztrechnungen und Erstattungsbeträge vor, du bestätigst jede Zuordnung.</div>';
   return'<div class="sub">Wird mit der Rechnungsfunktion ausgelesen (Betrag, IBAN, Fälligkeit, Person) und dort mit dem Original gespeichert. Bitte danach dort prüfen.</div>'}
 function rErfVorschau(){const r=ERF.res;$('erfStart').hidden=true;$('erfVorschau').hidden=false;
@@ -1553,7 +1567,7 @@ async function erfUebernehmen(btn){const r=ERF.res;const idx=[...$('erfVorschau'
     if(abl&&ERF.files.length&&!rg&&!es){const fs=ERF.files;let blob,type;const pdf=fs.find(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));
       if(pdf){blob=pdf;type='application/pdf'}else if(fs.length===1){blob=await toJpeg(fs[0]);type='image/jpeg'}else{const j=[];for(const f of fs)j.push(await toJpeg(f));blob=await bilderZuPdf(j);type='application/pdf'}
       const sicht=abl.f.sicht||'familie';const up=await FZ.ablage.upload(blob,{type,ordner:sicht==='familie'?'familie':canFix&&sicht==='eltern'?'eltern':LOGIN});
-      const d={name:abl.f.name||r.titel||'Dokument',kategorie:abl.f.kategorie,person:abl.f.person||'',datei:up.id,typ:type,seiten:fs.length,typen:r.typen.map(t=>t.typ),zusammenfassung:r.zusammenfassung,refs:[],quelle:'erfassen',erstellt:Date.now()};if(sicht!=='familie')d._sicht=sicht;
+      const d={name:abl.f.name||r.titel||'Dokument',kategorie:abl.f.kategorie,...(abl.f.art?{art:abl.f.art}:{}),anbieter:abl.f.anbieter||'',nummer:abl.f.nummer||'',beginn:abl.f.beginn||'',ablauf:isoD(abl.f.ablauf),person:abl.f.person||'',datei:up.id,typ:type,seiten:fs.length,typen:r.typen.map(t=>t.typ),zusammenfassung:r.zusammenfassung,refs:[],quelle:'erfassen',erstellt:Date.now()};if(sicht!=='familie')d._sicht=sicht;
       dokId=(await db.collection('dokumente').add(d)).id;fertig.push('Dokument')}
     const dok=dokId?[dokId]:[];
     for(const{x,f}of wahl){
@@ -1573,6 +1587,7 @@ async function erfUebernehmen(btn){const r=ERF.res;const idx=[...$('erfVorschau'
 const ZST={offen:'Offen',lastschrift:'Lastschrift erwartet',teil:'Teilweise bezahlt',bezahlt:'Bezahlt',storniert:'Storniert'};
 function zu(r){return !!(r.bezahlt||r.storniert)}
 function gezahlt(r){const s=(r.zahlungen||[]).reduce((a,z)=>a+(+z.betrag||0),0);return r.bezahlt?Math.max(s,+r.betrag||0):s}
+function restBetrag(r){return rest(r)}
 function rest(r){return Math.max(0,Math.round(((+r.betrag||0)-gezahlt(r))*100)/100)}
 function zstatus(r){return r.storniert?'storniert':r.bezahlt?'bezahlt':gezahlt(r)>0?'teil':r.zahlart==='lastschrift'?'lastschrift':'offen'}
 function rKat(r){return r.kategorie||(r.art==='arzt'?'Gesundheit':'Sonstiges')}
@@ -1607,7 +1622,7 @@ function rgMehr(r){const st=zstatus(r),g=gezahlt(r),ok=ibanOk(r.iban)&&Number(r.
     else{const rr={...r,betrag:rest(r)};h+=`<details><summary>QR-Code für die Banking-App${g>0?' (Restbetrag)':''}</summary><div class="qr">${QRsvg(epc(rr))}</div><div class="sub">IBAN ${esc(r.iban)} · ${eur(rr.betrag)} · ${esc(r.zweck||'')}<br>Vor dem Absenden in der Banking-App Empfänger, IBAN und Betrag prüfen.</div></details>`}}
   if(r.art==='arzt'){const s=estSum(r);const zus=stellen(r).map(([z,l])=>l+': '+ESTAT[est(r,z).status]).join(' · ');
     h+=`<details class="est" data-estd="${esc(r.id)}" ${ESTAUF.has(r.id)?'open':''}><summary>Erstattung · ${esc(zus)}</summary><div class="estg">${stellen(r).map(([z,l])=>{const e=est(r,z);return `<div><label>${l}</label><select data-est="${z}">${Object.entries(ESTAT).map(([k,n])=>`<option value="${k}" ${e.status===k?'selected':''}>${n}</option>`).join('')}</select></div><div><label>${l} erstattet (€)</label><input data-esb="${z}" inputmode="decimal" value="${e.betrag?String(e.betrag).replace('.',','):''}"></div>`}).join('')}</div><div class="sub">Erstattet ${eur(s.erst)}${s.eigen!==null?' · Eigenanteil <b>'+eur(s.eigen)+'</b>':s.offen?' · Erstattung ausstehend':''}</div></details>`}
-  return h}
+  h+=dkZuRg(r);return h}
 function rgAktionen(r){const z=zu(r);let m='';
   if(!z&&bezWahl===r.id)m=`<span class="row" style="gap:6px"><span class="sub">${gezahlt(r)>0?'Rest '+eur(rest(r))+' bezahlt über:':'Bezahlt über:'}</span>${KONTEN.map(k=>`<button class="pri" data-act="konto" data-k="${k}">${k}</button>`).join('')}<button data-act="konto" data-k="">Anderes</button><button data-act="bezx">✕</button></span>`;
   else if(!z&&teilWahl===r.id)m=`<span class="row" style="gap:6px"><input data-tb inputmode="decimal" placeholder="Betrag €" aria-label="Teilbetrag" style="width:110px"><select data-tk aria-label="Konto">${KONTEN.map(k=>`<option>${k}</option>`).join('')}<option value="">Anderes</option></select><button class="pri" data-act="teilok">Teilzahlung speichern</button><button data-act="teilx">✕</button></span>`;
@@ -1839,6 +1854,99 @@ function hinweise5(){const out=[];if(!canFix)return out;
   for(const g of bald){const d=g.typ==='kontrolle'?g.datum:g.naechste;out.push({key:'ges_'+g.id+'_'+d,prio:3,titel:GTYP[g.typ][0]+': '+g.text+' · '+PN(g.person),sub:(g.typ==='kontrolle'?'':'fällig ')+inTagen(tageBis(d)),geh:['akte','#gaList',()=>{akteP=g.person;gaF='alle';rAkte()}]})}
   return out}
 
+/* ---------- Phase 6: Dokumente und Verträge ---------- */
+const DART={ausweis:['Personalausweis','Ausweise',['nr','abl'],1],reisepass:['Reisepass','Ausweise',['nr','abl'],1],geburtsurkunde:['Geburtsurkunde','Ausweise',['nr'],1],
+  versicherung:['Versicherung','Versicherung',['anb','nr','beg','lz','vl','kf','abl','kost','fix','rg']],mitgliedschaft:['Mitgliedschaft','Verträge',['anb','nr','beg','lz','vl','kf','abl','kost','fix','rg']],
+  abo:['Abonnement','Verträge',['anb','nr','beg','lz','vl','kf','abl','kost','fix','rg']],vertrag:['Sonstiger Vertrag','Verträge',['anb','nr','beg','lz','vl','kf','abl','kost','fix','rg']],
+  kaufvertrag:['Kaufvertrag','Verträge',['anb','nr','beg','kost','abl','rg']],garantie:['Garantie','Verträge',['anb','beg','abl','rg']],schule:['Schulunterlage','Schule',['anb','abl']],
+  fahrzeug:['Fahrzeugunterlage','Haus & Fahrzeuge',['anb','nr','abl','rg']],allgemein:['Allgemeines Dokument','Allgemein',['anb','nr','abl']]};
+const KFRIST={'':'—',T14:'14 Tage',M1:'1 Monat',M2:'2 Monate',M3:'3 Monate',M6:'6 Monate',M12:'12 Monate'};
+const DSICHT={privat:'nur ich',partner:'Daniel und Swantje',eltern:'ich und die Eltern',personen:'ausgewählte Personen',familie:'ganze Familie'};
+let dkEdit=null,dkRg=[],dkFilt={kat:'',person:'',frist:false};
+const plusMon=(s,m)=>{const d=dateOf(s);const tag=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(tag,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return ymd(d)};
+function vEnde(x){if(x.ablauf)return x.ablauf;if(!x.beginn||!(+x.laufzeitM>0))return'';let e=plusMon(x.beginn,+x.laufzeitM);const v=+x.verlaengM||12;let n=0;while(e<today&&n<200){e=plusMon(e,v);n++}return e}
+const kAb=(e,k)=>k[0]==='T'?plusTage(e,-(+k.slice(1))):plusMon(e,-(+k.slice(1)));
+function vEndeK(x){let e=vEnde(x);const k=x.kuendigung;if(!e||!k||x.ablauf)return e;const v=+x.verlaengM||12,grenze=plusTage(today,-3);let n=0;while(kAb(e,k)<grenze&&n<200){e=plusMon(e,v);n++}return e}
+function kBis(x){const e=vEndeK(x),k=x.kuendigung;if(!e||!k)return'';return kAb(e,k)}
+function dkFrist(x){const out=[];const a=x.art&&DART[x.art];
+  if(x.ablauf){const t=tageBis(x.ablauf),grenze=a&&a[3]?120:x.art==='garantie'?45:60;if(t<=grenze)out.push({art:'ablauf',d:x.ablauf,t,text:(t<0?'abgelaufen seit ':'läuft ab ')+(t<0?dKurz(x.ablauf):inTagen(t))})}
+  const k=kBis(x);if(k&&!x.ablauf){const t=tageBis(k);if(t>=-3&&t<=45)out.push({art:'kuendigung',d:k,t,text:'Kündigungsfrist '+(t<0?'verpasst':'bis '+dKurz(k))})}
+  return out}
+const dkKosten=x=>{const f=x.fix&&FX.find(y=>y.id===x.fix);if(f)return eur(f.betrag)+' '+(RH[f.rhythmus]||'')+' (Fixkosten)';if(+x.kosten>0)return eur(x.kosten)+' '+(x.rhythmus&&x.rhythmus!=='0'?RH[x.rhythmus]||'':'einmalig');return''};
+function dkKarte(x){const a=x.art&&DART[x.art],fr=dkFrist(x),k=kBis(x),e=vEndeK(x),ko=dkKosten(x),rg=(x.rg||[]).map(id=>R.find(r=>r.id===id)).filter(Boolean);
+  const nr=x.nummer?(a&&a[3]?'Nr. ••••'+esc(String(x.nummer).slice(-4)):'Nr. '+esc(x.nummer)):'';
+  return `<div class="card" data-dkid="${esc(x.id)}"><div class="ev" style="align-items:center"><div style="flex:1;min-width:0"><b>${esc(x.name||'Dokument')}</b><div class="meta">${esc(a?a[0]:x.kategorie||'Allgemein')}${x.anbieter?' · '+esc(x.anbieter):''}${nr?' · '+nr:''}${x._sicht&&x._sicht!=='familie'?' · '+esc(DSICHT[x._sicht]||x._sicht):''}</div>
+    ${(x.ablauf||e||ko)?`<div class="meta">${x.ablauf?(a&&a[3]?'gültig bis ':x.art==='garantie'?'Garantie bis ':'endet ')+esc(dKurz(x.ablauf)):e?'Laufzeit bis '+esc(dKurz(e)):''}${k&&!x.ablauf?' · kündigen bis '+esc(dKurz(k)):''}${ko?' · '+esc(ko):''}</div>`:''}
+    ${fr.map(f=>`<div class="meta" style="color:${f.t<0?'var(--red)':'var(--amb)'};font-weight:600">${esc(f.text)}</div>`).join('')}
+    ${rg.length?`<div class="meta">Rechnungen: ${rg.map(r=>`<button class="lnk" data-dkrg="${esc(r.id)}">${esc(r.absender||'Rechnung')} ${eur(r.betrag)}</button>`).join(' ')}</div>`:''}
+    ${(x.refs||[]).length?`<div class="meta">verknüpft mit ${x.refs.length} Eintr${x.refs.length===1?'ag':'ägen'}</div>`:''}${x.zusammenfassung?`<div class="sub">${esc(x.zusammenfassung)}</div>`:''}${x.notiz?`<div class="sub" style="white-space:pre-wrap">${esc(x.notiz)}</div>`:''}</div>
+    ${x.person?pchip(x.person):''}${x.datei?`<button data-dok="${esc(x.id)}">Öffnen</button>`:''}<button class="mnu" data-menu="dok" data-id="${esc(x.id)}" aria-label="Aktionen">⋯</button></div></div>`}
+function rDok(){if(!$('dkList'))return;const q=($('dkSuche').value||'').toLowerCase().trim();
+  const L=DK.filter(x=>(!q||[x.name,x.kategorie,x.anbieter,x.zusammenfassung,x.notiz,x.art&&DART[x.art]?.[0],(x.typen||[]).join(' ')].join(' ').toLowerCase().includes(q))&&(!dkFilt.kat||(x.kategorie||'Allgemein')===dkFilt.kat)&&(!dkFilt.person||x.person===dkFilt.person)&&(!dkFilt.frist||dkFrist(x).length)).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
+  const bald=DK.flatMap(x=>dkFrist(x).map(f=>({x,f}))).sort((a,b)=>a.f.d.localeCompare(b.f.d));
+  $('dkBald').innerHTML=bald.length?`<div class="card" style="border-color:var(--amb)"><h3>Fristen und Abläufe</h3>${bald.slice(0,8).map(({x,f})=>`<div class="hev"><span class="t" style="color:${f.t<0?'var(--red)':'var(--amb)'};font-weight:700">${esc(f.t<0?'überfällig':dKurz(f.d).slice(0,6))}</span><button class="lnk" style="flex:1;text-align:left" data-dkgo="${esc(x.id)}"><b>${esc(x.name)}</b><span class="meta" style="display:block">${esc(f.text)}</span></button>${x.person?pchip(x.person):''}</div>`).join('')}</div>`:'';
+  const kats=[...new Set(DK.map(x=>x.kategorie||'Allgemein'))].sort();
+  const fh=`<select data-dkf="kat" aria-label="Kategorie"><option value="">Alle Kategorien</option>${kats.map(k=>`<option ${dkFilt.kat===k?'selected':''}>${esc(k)}</option>`).join('')}</select><select data-dkf="person" aria-label="Person"><option value="">Alle Personen</option>${P.map(p=>`<option value="${p.k}" ${dkFilt.person===p.k?'selected':''}>${p.n}</option>`).join('')}</select><button data-dkf="frist" aria-pressed="${dkFilt.frist}">Nur mit Frist</button>`;
+  if($('dkFilter').dataset.h!==fh){$('dkFilter').innerHTML=fh;$('dkFilter').dataset.h=fh}
+  $('dkList').innerHTML=L.length?L.map(dkKarte).join(''):DK.length?'<div class="empty">Nichts gefunden.</div>':'<div class="empty">Noch keine Dokumente. Über „+ Neues Dokument oder Vertrag“ anlegen oder über „+ Erfassen“ ein Foto oder PDF ablegen.</div>';
+  dkFormOpts()}
+$('dkFilter').onchange=e=>{const s=e.target.closest('select[data-dkf]');if(s){dkFilt[s.dataset.dkf]=s.value;rDok()}};
+$('dkFilter').onclick=e=>{const b=e.target.closest('button[data-dkf]');if(b){dkFilt.frist=!dkFilt.frist;rDok()}};
+$('dkBald').onclick=e=>{const b=e.target.closest('[data-dkgo]');if(b)geh('doks',`[data-dkid="${b.dataset.dkgo}"]`)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dkrg]');if(b&&canFix){RGF.jahr='';RGF.kat='';RGF.person='';RGF.status='';const r=R.find(x=>x.id===b.dataset.dkrg);if(r&&zu(r))$('rgBezD').open=true;geh('rg',`[data-r="${b.dataset.dkrg}"]`)}
+  const g=e.target.closest('[data-dkgeh]');if(g)geh('doks',`[data-dkid="${g.dataset.dkgeh}"]`)});
+// Formular: neu oder bearbeiten
+function dkFormOpts(){const kind=!canFix;
+  const so=kind?['privat','eltern','familie']:['privat','partner','eltern','personen','familie'];const cur=$('dkSicht').value;
+  const h=so.map(k=>`<option value="${k}">${esc(k==='eltern'&&!kind?'Eltern (Daniel und Swantje)':DSICHT[k])}</option>`).join('');if($('dkSicht').dataset.h!==h){$('dkSicht').innerHTML=h;$('dkSicht').dataset.h=h;if(cur)$('dkSicht').value=cur}
+  if(canFix){const fv=$('dkFix').value;$('dkFix').innerHTML='<option value="">— keine —</option>'+FX.filter(f=>f.status!=='neu').sort((a,b)=>(a.empfaenger||'').localeCompare(b.empfaenger||'')).map(f=>`<option value="${esc(f.id)}">${esc(f.empfaenger)} · ${eur(f.betrag)} ${esc(RH[f.rhythmus]||'')}</option>`).join('');$('dkFix').value=fv;
+    $('dkRgW').innerHTML='<option value="">Rechnung hinzufügen …</option>'+R.slice().sort((a,b)=>(b.rdatum||'').localeCompare(a.rdatum||'')).slice(0,150).filter(r=>!dkRg.includes(r.id)).map(r=>`<option value="${esc(r.id)}">${esc(r.absender||'Rechnung')} · ${esc(dKurz(r.rdatum))} · ${eur(r.betrag)}</option>`).join('')}
+  $('dkRgL').innerHTML=dkRg.map(id=>{const r=R.find(x=>x.id===id);return `<span class="chip">${esc(r?(r.absender||'Rechnung')+' '+eur(r.betrag):'Rechnung')}<button type="button" data-dkrgx="${esc(id)}" aria-label="Verknüpfung entfernen" style="min-height:28px;padding:0 6px;border:0;background:none">✕</button></span>`}).join('')}
+function dkFelder(){const art=$('dkArt').value,a=DART[art],f=a[2];document.querySelectorAll('#dkForm [data-df]').forEach(el=>el.hidden=!f.includes(el.dataset.df)||((el.dataset.df==='fix'||el.dataset.df==='rg')&&!canFix));
+  $('dkAblL').textContent=a[3]?'Gültig bis':art==='garantie'?'Garantie bis':['versicherung','mitgliedschaft','abo','vertrag'].includes(art)?'Festes Vertragsende (falls vorhanden)':'Ablaufdatum';
+  $('dkBegL').textContent=art==='kaufvertrag'||art==='garantie'?'Kaufdatum':'Vertragsbeginn';$('dkNrL').textContent=a[3]?'Dokumentnummer':art==='versicherung'?'Versicherungsnummer':'Vertrags- oder Mitgliedsnummer';
+  $('dkPersW').hidden=$('dkSicht').value!=='personen'}
+$('dkArt').innerHTML=Object.entries(DART).map(([k,a])=>`<option value="${k}">${esc(a[0])}</option>`).join('');
+$('dkKf').innerHTML=Object.entries(KFRIST).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+$('dkPerson').innerHTML='<option value="">— Familie —</option>'+P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');
+$('dkPersW').innerHTML='<label>Sichtbar für</label><div class="row pers">'+P.map(p=>`<label class="chkl"><input type="checkbox" data-dkp="${p.k}"> ${p.n}</label>`).join('')+'</div>';
+$('dkArt').onchange=()=>{const a=DART[$('dkArt').value];if(!dkEdit)$('dkSicht').value=canFix?(a[3]||['versicherung','vertrag','kaufvertrag'].includes($('dkArt').value)?'eltern':'familie'):'eltern';dkFelder()};
+$('dkSicht').onchange=dkFelder;
+$('dkRgW').onchange=()=>{const v=$('dkRgW').value;if(v&&!dkRg.includes(v))dkRg.push(v);dkFormOpts()};
+$('dkRgL').onclick=e=>{const b=e.target.closest('[data-dkrgx]');if(b){dkRg=dkRg.filter(x=>x!==b.dataset.dkrgx);dkFormOpts()}};
+const DKF=[['dkName','name'],['dkAnb','anbieter'],['dkNr','nummer'],['dkBeg','beginn'],['dkLz','laufzeitM'],['dkVl','verlaengM'],['dkKf','kuendigung'],['dkAbl','ablauf'],['dkKost','kosten'],['dkRh','rhythmus'],['dkFix','fix'],['dkNotiz','notiz'],['dkPerson','person']];
+function dkLeeren(){dkEdit=null;dkRg=[];DKF.forEach(([i])=>$(i).value='');$('dkRh').value='12';$('dkArt').value='versicherung';$('dkSicht').value=canFix?'eltern':'eltern';$('dkFile').value='';
+  document.querySelectorAll('[data-dkp]').forEach(c=>c.checked=false);$('dkFormH').textContent='Neues Dokument oder Neuer Vertrag';$('dkSave').textContent='Speichern';$('dkAbbr').hidden=true;$('dkDateiHint').textContent='';dkFelder();dkFormOpts()}
+function dkBearbeiten(id){const x=DK.find(y=>y.id===id);if(!x)return;dkEdit=id;dkRg=[...(x.rg||[])];$('dkArt').value=x.art&&DART[x.art]?x.art:'allgemein';
+  DKF.forEach(([i,k])=>$(i).value=x[k]??'');if(!x.rhythmus)$('dkRh').value='12';$('dkKost').value=x.kosten?String(x.kosten).replace('.',','):'';$('dkSicht').value=x._sicht||'familie';
+  document.querySelectorAll('[data-dkp]').forEach(c=>c.checked=(x._personen||[]).includes(c.dataset.dkp));$('dkFormH').textContent=(x.name||'Dokument')+' bearbeiten';$('dkSave').textContent='Änderungen speichern';$('dkAbbr').hidden=false;
+  $('dkDateiHint').textContent=x.datei?'Eine neue Datei ersetzt die bisherige.':'';dkFelder();dkFormOpts();$('dkNeuD').open=true;showTab('doks');setTimeout(()=>$('dkNeuD').scrollIntoView({behavior:'smooth',block:'start'}),60)}
+$('dkAbbr').onclick=()=>{dkLeeren();$('dkNeuD').open=false};
+$('dkSave').onclick=async()=>{if(!db)return;const art=$('dkArt').value,a=DART[art];const v={};DKF.forEach(([i,k])=>v[k]=$(i).value.trim());
+  if(!v.name){msg('dkM','Bitte einen Namen eingeben, z. B. „Reisepass Finn“ oder „Hausratversicherung“.');return}
+  const sicht=$('dkSicht').value,pers=[...document.querySelectorAll('[data-dkp]:checked')].map(c=>c.dataset.dkp);if(sicht==='personen'&&!pers.length){msg('dkM','Bitte mindestens eine Person auswählen.');return}
+  const kost=geld(v.kosten);
+  const d={name:v.name.slice(0,120),art,kategorie:a[1],person:v.person,anbieter:v.anbieter.slice(0,120),nummer:v.nummer.slice(0,60),beginn:isoD(v.beginn),laufzeitM:+v.laufzeitM||'',verlaengM:+v.verlaengM||'',kuendigung:KFRIST[v.kuendigung]!==undefined?v.kuendigung:'',ablauf:isoD(v.ablauf),
+    kosten:isNaN(kost)?'':r2(kost),rhythmus:v.rhythmus,fix:canFix?v.fix:'',rg:canFix?dkRg:[],notiz:v.notiz.slice(0,2000),_sicht:sicht};if(sicht==='personen')d._personen=pers;
+  for(const k of ['anb','nr','beg','lz','vl','kf','abl','kost','fix','rg']){if(!a[2].includes(k)){const m={anb:'anbieter',nr:'nummer',beg:'beginn',lz:'laufzeitM',vl:'verlaengM',kf:'kuendigung',abl:'ablauf',kost:'kosten',fix:'fix',rg:'rg'}[k];d[m]=k==='rg'?[]:''}}
+  const file=$('dkFile').files[0];$('dkSave').disabled=true;msg('dkM','Speichere …');
+  try{if(file){let blob,type;if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||'')){blob=file;type='application/pdf'}else{blob=await toJpeg(file);type='image/jpeg'}
+      const ordner=sicht==='familie'?'familie':!canFix?LOGIN:sicht==='privat'?LOGIN:'eltern';const up=await FZ.ablage.upload(blob,{type,ordner});
+      d.datei=up.id;d.typ=type;const alt=dkEdit&&DK.find(y=>y.id===dkEdit);if(alt&&alt.datei)FZ.ablage.delete(alt.datei).catch(()=>{})}
+    if(dkEdit){if(sicht!=='personen')d._personen=null;await db.doc('dokumente/'+dkEdit).update(d)}else{d.refs=[];d.quelle='manuell';d.erstellt=Date.now();await db.collection('dokumente').add(d)}
+    const war=dkEdit;msg('dkM','');dkLeeren();$('dkNeuD').open=false;fehler((war?'Geändert: ':'Gespeichert: ')+d.name,true)}catch(err){msg('dkM',fehlerText(err))}$('dkSave').disabled=false};
+dkLeeren();
+// Fixkosten und Rechnungen zeigen ihren Vertrag
+function dkZuFix(f){const x=DK.find(d=>d.fix===f.id);return x?`<div class="meta"><button class="lnk" data-dkgeh="${esc(x.id)}">Vertrag: ${esc(x.name)}${kBis(x)&&!x.ablauf?' · kündigen bis '+esc(dKurz(kBis(x))):''}</button></div>`:''}
+function dkZuRg(r){const x=DK.find(d=>(d.rg||[]).includes(r.id));return x?`<div class="meta"><button class="lnk" data-dkgeh="${esc(x.id)}">Gehört zu: ${esc(x.name)}</button></div>`:''}
+// Cockpit: Abläufe und Kündigungsfristen (nur Dokumente, die die Datenbank der Person zeigt)
+function hinweise6(){const out=[];for(const x of DK)for(const f of dkFrist(x)){const tid='auto_dok_'+x.id.replace(/[^a-zA-Z0-9_-]/g,'')+'_'+f.art;const da=A.find(a=>a.id===tid);if(da)continue;
+    const titel=f.art==='kuendigung'?'Vertrag prüfen: '+x.name:(x.art==='garantie'?'Garantie endet: ':'Läuft ab: ')+x.name;
+    out.push({key:'dok_'+x.id+'_'+f.art+'_'+f.d,prio:f.t<0||(f.art==='kuendigung'&&f.t<=7)?1:3,titel,sub:f.text+(x.person?' · '+PN(x.person):''),geh:['doks',`[data-dkid="${x.id}"]`],
+      akt:[{t:'Aufgabe anlegen',f:async()=>{const vs=plusTage(f.d,f.art==='kuendigung'?-7:(x.art==='reisepass'||x.art==='ausweis'?-56:-14)),st=f.t<0||vs<today?today:vs;const aufg=f.art==='kuendigung'?'kündigen oder verlängern entscheiden':x.art==='ausweis'||x.art==='reisepass'?'neu beantragen':'erneuern oder ersetzen';
+        await db.doc('aufgaben/'+tid).set({titel:x.name+': '+aufg,start:st,wer:'',kategorie:'organisation',wdh:{art:'einmal'},prio:f.t<=14?'hoch':'normal',teil:[],notiz:f.text,frist:f.art==='kuendigung',dok:[x.id],quelle:'regel',erstellt:Date.now(),...(x._sicht&&x._sicht!=='familie'?{_sicht:x._sicht==='personen'?'personen':x._sicht,...(x._personen?{_personen:x._personen}:{})}:{})})}}]})}
+  return out}
+
 /* ---------- Zuletzt gelöscht (Änderungsverlauf, 90 Tage) ---------- */
 const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',gesundheit:'Diagnose',noten:'Note',schule:'Schul-Eintrag',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten'};
 const VT=(c,d)=>c==='rechnungen'?(d.absender||'Rechnung')+(d.betrag?' · '+eur(d.betrag):''):c==='lernsets'?(d.fach||'')+': '+(d.titel||''):(d.titel||d.text||d.name||d.was||d.empfaenger||d.idee||'(ohne Titel)');
@@ -1905,5 +2013,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=24').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=25').catch(()=>{})</script>
 </body></html>

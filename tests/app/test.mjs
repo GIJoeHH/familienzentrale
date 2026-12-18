@@ -504,6 +504,57 @@ try {
     await ctx.close();
   }
 
+  // 11) Phase 6: Dokumente und Verträge
+  {
+    const PNG = join(ROOT, 'img', 'app-64.png');
+    const X6 = { dokumente: {
+      d1: { name: 'Reisepass Finn', art: 'reisepass', kategorie: 'Ausweise', person: 'finn', nummer: 'C01X00T47', ablauf: '2027-02-10', _sicht: 'eltern', datei: 'eltern/x.pdf', typ: 'application/pdf', erstellt: 2 },
+      d2: { name: 'Handyvertrag', art: 'vertrag', kategorie: 'Verträge', anbieter: 'Mobilfunk Beispiel', beginn: '2025-01-15', laufzeitM: 24, verlaengM: 1, kuendigung: 'T14', fix: 'fx1', rg: ['r1'], _sicht: 'eltern', erstellt: 1 } } };
+    ({ ctx, page } = await neueSeite(browser, { extra: X6 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    { const t = await page.textContent('#hAufL'); ok(t.includes('Läuft ab: Reisepass Finn') && t.includes('Vertrag prüfen: Handyvertrag'), 'Cockpit: Pass läuft ab, Kündigungsfrist naht'); }
+    await page.evaluate(() => document.querySelectorAll('#hAufL details').forEach(d => d.open = true));
+    await page.click('#hAufL .hev:has-text("Vertrag prüfen: Handyvertrag") [data-hwa]'); await page.waitForTimeout(200);
+    { const a = await D('aufgaben', 'auto_dok_d2_kuendigung'); ok(a && a.frist === true && a.start === '2026-12-25' && a.dok[0] === 'd2' && a._sicht === 'eltern', 'Aufgabe zur Kündigungsfrist: eine Woche vorher, gleiche Freigabe wie der Vertrag');
+      ok(!(await page.textContent('#hAufL')).includes('Vertrag prüfen: Handyvertrag'), 'Hinweis verschwindet, sobald die Aufgabe existiert'); }
+    await page.evaluate(() => document.querySelector('[data-tab="doks"]').click()); await page.waitForTimeout(100);
+    { const b = await page.textContent('#dkBald'), k1 = await page.textContent('[data-dkid="d1"]'), k2 = await page.textContent('[data-dkid="d2"]');
+      ok(b.includes('Reisepass Finn') && b.includes('Handyvertrag'), 'Fristen und Abläufe oben');
+      ok(k1.includes('••••0T47') && !k1.includes('C01X00T47') && k1.includes('gültig bis 10.02.2027'), 'Ausweisnummer nur gekürzt, Gültigkeit sichtbar');
+      ok(k2.includes('Laufzeit bis 15.01.2027') && k2.includes('kündigen bis 01.01.2027') && k2.includes('95,00') && k2.includes('Praxis Dr. Beispiel'), 'Vertrag: Laufzeit, Kündigungsfrist, Kosten aus Fixkosten, verknüpfte Rechnung'); }
+    await page.click('[data-dkf="frist"]'); ok((await page.$$('#dkList [data-dkid]')).length === 2, 'Filter „Nur mit Frist“');
+    await page.click('[data-dkf="frist"]');
+    // neu anlegen
+    await page.click('#dkNeuD summary'); await page.selectOption('#dkArt', 'versicherung');
+    ok(await page.$eval('#dkSicht', s => s.value) === 'eltern' && await page.isVisible('#dkKf') && !(await page.isVisible('#dkLz')) === false, 'Versicherung: Freigabe standardmäßig Eltern, Vertragsfelder sichtbar');
+    await page.fill('#dkName', 'Hausratversicherung'); await page.fill('#dkAnb', 'Versicherer Beispiel'); await page.fill('#dkNr', 'HR-123'); await page.fill('#dkBeg', '2026-01-01'); await page.fill('#dkLz', '12'); await page.selectOption('#dkKf', 'M3'); await page.fill('#dkKost', '120,00'); await page.selectOption('#dkRh', '12');
+    await page.setInputFiles('#dkFile', PNG); await page.click('#dkSave'); await page.waitForTimeout(250);
+    { const w = (await page.evaluate(() => window.FAKE_CTL.writes.map(w => [w[0], w[1], w[2]]))).find(w => w[0] === 'dokumente' && w[2] && w[2].name === 'Hausratversicherung'); const up = await page.evaluate(() => window.FAKE_CTL.uploads);
+      ok(w && w[2].art === 'versicherung' && w[2].kategorie === 'Versicherung' && w[2].kuendigung === 'M3' && w[2].kosten === 120 && w[2]._sicht === 'eltern' && w[2].datei, 'Versicherung mit Laufzeit, Frist, Kosten und Datei gespeichert');
+      ok(up.length === 1 && up[0][0] === 'dokumente' && up[0][1].startsWith('eltern/'), 'Datei liegt im Eltern-Ordner'); }
+    ok(!(await page.isVisible('[data-df="nr"]')) || await page.$eval('#dkName', i => i.value === ''), 'Formular nach dem Speichern geleert');
+    ok(!(await page.$eval('#dkNeuD', d => d.open)) && (await page.textContent('#dkList')).includes('kündigen bis 01.10.2027'), 'Formular schließt; verpasste Frist rollt auf die nächste Verlängerung');
+    // bearbeiten über das Aktionsmenü
+    await page.click('[data-dkid="d1"] .mnu'); await page.click('#menu [data-mi]:text-is("Bearbeiten")'); await page.waitForTimeout(100);
+    ok((await page.textContent('#dkFormH')).includes('Reisepass Finn bearbeiten') && await page.$eval('#dkNr', i => i.value) === 'C01X00T47', 'Bearbeiten lädt das Dokument ins Formular');
+    await page.fill('#dkAbl', '2031-05-01'); await page.click('#dkSave'); await page.waitForTimeout(200);
+    { const d = await D('dokumente', 'd1'); ok(d.ablauf === '2031-05-01' && d.datei === 'eltern/x.pdf' && d.person === 'finn', 'Änderung gespeichert, Datei bleibt'); }
+    ok(!(await page.textContent('#dkBald')).includes('Reisepass Finn'), 'neues Ablaufdatum: keine Frist mehr');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in Dokumente');
+    await page.screenshot({ path: join(OUT, 'iphone-dokumente.png'), fullPage: true });
+    await page.evaluate(() => document.querySelector('[data-tab="fix"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#fixList')).includes('Vertrag: Handyvertrag'), 'Fixkosten zeigen den Vertrag');
+    await page.click('#fixList [data-dkgeh="d2"]'); await page.waitForTimeout(150); ok(await page.isVisible('#t-doks'), 'Sprung von Fixkosten zum Vertrag');
+    await page.evaluate(() => document.querySelector('[data-tab="rg"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#rgOffen [data-r="r1"]')).includes('Gehört zu: Handyvertrag'), 'Rechnung zeigt den Vertrag');
+    await ctx.close();
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+    await page.evaluate(() => document.querySelector('[data-tab="doks"]').click()); await page.click('#dkNeuD summary');
+    { const o = await page.$$eval('#dkSicht option', l => l.map(x => x.value)); await page.selectOption('#dkArt', 'vertrag');
+      ok(JSON.stringify(o) === '["privat","eltern","familie"]' && !(await page.isVisible('#dkFix')) && !(await page.isVisible('#dkRgW')), 'Finn: einfache Freigaben, keine Fixkosten oder Rechnungen'); }
+    await ctx.close();
+  }
+
   // 5) iPad und Desktop
   for (const [name, device] of [['ipad', devices['iPad (gen 7)']], ['desktop', { viewport: { width: 1280, height: 860 } }]]) {
     ({ ctx, page } = await neueSeite(browser, { device }));

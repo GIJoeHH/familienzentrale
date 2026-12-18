@@ -39,6 +39,7 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 10. **v20/v21 (Krankenakte von Hand, Phase 3):** kein SQL nötig. Details in `docs/phase-3.md`.
 11. **Phase 4 (v22/v23):** Teil A (Kalender) braucht kein SQL. Für Teil B `supabase/migrations/2026-12-18_phase4_noten.sql` im SQL Editor ausführen (Noten nur für Eltern und die eigene Person) und die Edge Function `ki` mit der neuen `supabase/functions/ki/index.ts` neu deployen (Klassenstufe, Übungsaufgaben). Details in `docs/phase-4a.md` und `docs/phase-4b.md`.
 12. **Phase 5 (v24):** kein SQL nötig. Details in `docs/phase-5.md`.
+13. **Phase 6 (v25):** `supabase/migrations/2026-12-18_phase6_dokumente.sql` im SQL Editor ausführen (Dateien folgen der Freigabe ihres Dokuments). Details in `docs/phase-6.md`.
 
 9. Kalender-Abos: `supabase/kalender.sql` ausführen und Funktion `belegt` deployen; danach in der App unter Kalender › „Kalender verbinden“ Links eintragen. Alternativ/zusätzlich: In Outlook Web den Kalender mit „Kann sehen, wann ich beschäftigt bin“ veröffentlichen, den ICS-Link als Secret `BELEGT_ICS` hinterlegen, z. B. `{"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://…icloud.com/published/…"]}` (mehrere Kalender pro Person möglich, auch iCloud). Mit Details statt nur „Belegt“, z. B. SpielerPlus: `{"finn":[{"url":"webcal://…","details":true,"art":"Handball"}]}`, und die Funktion `belegt` deployen. Der Link kommt nie ins Repo. Die App zeigt nur graue „Belegt“-Blöcke, ohne Titel und Ort.
 
