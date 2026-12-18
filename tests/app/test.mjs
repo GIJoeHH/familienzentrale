@@ -400,6 +400,110 @@ try {
   ok((await page.$$('#sKind button')).length === 0 && (await page.textContent('#sInhalt')).includes('Noten sehen nur Finn und die Eltern'), 'Finn sieht nur seine eigene Schulzentrale');
   await ctx.close();
 
+  // 10) Phase 5: Zahlungen, Erstattungen, Gesundheitsakte, Fixkosten
+  {
+    const PNG = join(ROOT, 'img', 'app-64.png');
+    const X5 = {
+      rechnungen: {
+        r2: { absender: 'Handwerker Beispiel', betrag: 200, faellig: '2026-12-22', rdatum: '2026-12-08', iban: 'DE89370400440532013000', zweck: 'RE-4711', rnr: 'RE-4711', art: 'sonst', bezahlt: false },
+        r3: { absender: 'Hautarzt Beispiel', betrag: 120, rdatum: '2026-11-02', person: 'swantje', art: 'arzt', bezahlt: true, bezahltDatum: '2026-11-10', pkv: '2026-11-05', diagnosen: [] }
+      },
+      fixkosten: {
+        fx_kfzversicherung: { empfaenger: 'Kfz-Versicherung', betrag: 360, rhythmus: 12, kategorie: 'Versicherung', status: 'behalten', letzte: '2026-03-01', hist: [{ datum: '2026-03-01', betrag: 360 }] },
+        fx_neuabo: { empfaenger: 'Neues Abo', betrag: 12.99, rhythmus: 1, kategorie: 'Abos & Streaming', status: 'neu', letzte: '2026-12-05' },
+        fx_internet: { empfaenger: 'Internet', betrag: 40, rhythmus: 1, kategorie: 'Kommunikation', status: 'behalten', letzte: '2026-12-02', vorschlag: { betrag: 45, datum: '2026-12-02' } }
+      }
+    };
+    ({ ctx, page } = await neueSeite(browser, { extra: X5 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    await page.evaluate(() => document.querySelector('[data-tab="rg"]').click()); await page.waitForTimeout(100);
+    const k2 = '#rgOffen [data-r="r2"]';
+    ok((await page.textContent(k2)).includes('QR-Code erst nach Prüfung') && !(await page.textContent(k2)).includes('QR-Code für die Banking-App'), 'QR-Code erst nach geprüften Zahlungsdaten');
+    await page.click(`${k2} [data-act="gepr"]`); await page.waitForTimeout(100);
+    ok((await D('rechnungen', 'r2')).geprueft === true && (await page.textContent(k2)).includes('QR-Code für die Banking-App'), 'nach „Daten geprüft“ steht der QR-Code bereit');
+    await page.click(`${k2} [data-act="teil"]`); await page.fill(`${k2} [data-tb]`, '50'); await page.selectOption(`${k2} [data-tk]`, 'Haspa'); await page.click(`${k2} [data-act="teilok"]`); await page.waitForTimeout(150);
+    { const r = await D('rechnungen', 'r2'); ok(r.zahlungen.length === 1 && r.zahlungen[0].betrag === 50 && r.zahlungen[0].konto === 'Haspa' && !r.bezahlt, 'Teilzahlung gespeichert, Rechnung bleibt offen'); }
+    ok((await page.textContent(k2)).includes('Teilweise bezahlt') && (await page.textContent(k2)).includes('150,00'), 'Status „Teilweise bezahlt“ mit Restbetrag');
+    ok((await page.textContent('#nRg')).includes('234,50'), 'Summe „Zu bezahlen“ rechnet mit dem Rest (84,50 + 150,00)');
+    await page.click(`${k2} [data-act="bez"]`); await page.click(`${k2} [data-act="konto"][data-k="Comdirect"]`); await page.waitForTimeout(150);
+    { const r = await D('rechnungen', 'r2'); ok(r.bezahlt === true && r.zahlungen.length === 2 && r.zahlungen[1].betrag === 150 && r.konto === 'Comdirect', 'Rest bezahlt: zwei Zahlungen, Rechnung erledigt'); }
+    await page.selectOption('[data-rgf="person"]', 'finn'); await page.waitForTimeout(100);
+    ok((await page.textContent('#rgOffen')).includes('Praxis Dr. Beispiel') && !(await page.textContent('#rgBez')).includes('Handwerker'), 'Filter nach Person');
+    await page.click('[data-rgfx]'); await page.waitForTimeout(50);
+    await page.click('#rgJahrD summary'); await page.waitForTimeout(50);
+    { const t = await page.textContent('#rgJahr'); ok(t.includes('Nach Kategorie') && t.includes('Gesundheit') && t.includes('Arztrechnungen und Erstattungen'), 'Jahresübersicht mit Kategorien und Erstattungen'); }
+    { const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#rgCsv')]); ok(dl.suggestedFilename() === 'Rechnungen 2026.csv', 'CSV-Export für die Steuer'); }
+    // Erstattung auf der Rechnung
+    await page.click('#rgBezD summary'); const k3 = '#rgBez [data-r="r3"]';
+    ok(await page.$eval(`${k3} [data-est="pkv"]`, s => s.value) === 'eingereicht' && await page.$eval(`${k3} [data-est="bh"]`, s => s.value) === 'nicht', 'alte Einreichung wird als „Eingereicht“ übernommen, Beihilfe getrennt');
+    await page.click(`${k3} details.est summary`); await page.fill(`${k3} [data-esb="pkv"]`, '60'); await page.press(`${k3} [data-esb="pkv"]`, 'Tab'); await page.waitForTimeout(100);
+    await page.selectOption(`${k3} [data-est="pkv"]`, 'teil'); await page.waitForTimeout(150);
+    { const r = await D('rechnungen', 'r3'); ok(r.erst.pkv.status === 'teil' && r.erst.pkv.betrag === 60 && r.bezahlt === true, 'Erstattungsstatus getrennt vom Zahlungsstatus'); }
+    await page.screenshot({ path: join(OUT, 'iphone-rechnungen.png'), fullPage: true });
+    // Fixkosten
+    await page.evaluate(() => document.querySelector('[data-tab="fix"]').click()); await page.waitForTimeout(100);
+    { const t = await page.textContent('#fxReview'); ok(t.includes('Neues Abo') && t.includes('neu erkannt') && t.includes('45,00'), 'neue Posten und Betragsänderungen zur Prüfung'); }
+    ok((await page.textContent('#fixSum')).includes('165,00'), 'ungeprüfte Posten zählen nicht mit (95 + 40 + 360/12)');
+    await page.click('[data-fxid="fx_neuabo"] [data-fxn="ok"]'); await page.click('[data-fxid="fx_internet"] [data-fxv="ok"]'); await page.waitForTimeout(150);
+    ok((await D('fixkosten', 'fx_neuabo')).status === 'behalten' && (await D('fixkosten', 'fx_internet')).betrag === 45 && !(await D('fixkosten', 'fx_internet')).vorschlag && (await D('fixkosten', 'fx_internet')).aenderungen.length === 1, 'übernommen, Änderung mit Verlauf');
+    { const t = await page.textContent('#fxPlan'); ok(t.includes('nächste 30 Tage') && t.includes('nächste 90 Tage') && t.includes('Prognose') && t.includes('Rücklage') && t.includes('30,00'), 'Vorschau 30/60/90 Tage und Rücklage (360 €/Jahr = 30 €/Monat)'); }
+    ok((await page.textContent('#fixList')).includes('nächste 01.03.2027'), 'nächster erwarteter Zahlungstermin');
+    await page.click('[data-fx="fx_kfzversicherung"] [data-fxed]'); await page.fill('[data-fe="betrag"]', '372,50'); await page.click('[data-fes]'); await page.waitForTimeout(150);
+    ok((await D('fixkosten', 'fx_kfzversicherung')).betrag === 372.5 && (await D('fixkosten', 'fx_kfzversicherung')).manuell === true, 'Posten von Hand korrigieren');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in Fixkosten');
+    await page.screenshot({ path: join(OUT, 'iphone-fixkosten.png'), fullPage: true });
+    // Gesundheitsakte
+    await page.evaluate(() => document.querySelector('[data-tab="akte"]').click()); await page.click('#pTabs [data-p="finn"]'); await page.waitForTimeout(100);
+    await page.click('#gaNeuD summary'); await page.selectOption('#gaTyp', 'medikament'); await page.fill('#ga_text', 'Nasenspray Beispiel'); await page.fill('[data-ga="dosis"]', '1 Hub je Seite'); await page.fill('[data-ga="zeit"]', 'abends'); await page.check('[data-ga="erinnerung"]'); await page.click('#gaSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#gaPlan')).includes('Nasenspray Beispiel') && (await page.textContent('#gaPlan')).includes('1 Hub je Seite'), 'Medikamentenplan');
+    await page.selectOption('#gaTyp', 'allergie'); await page.fill('#ga_text', 'Birkenpollen'); await page.selectOption('[data-ga="bestaetigt"]', 'aerztlich'); await page.click('#gaSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#gaPlan')).includes('Birkenpollen') && (await page.textContent('#gaPlan')).includes('ärztlich bestätigt'), 'Allergie mit Bestätigung');
+    await page.selectOption('#gaTyp', 'symptom'); await page.fill('#ga_text', 'Kopfschmerzen'); await page.fill('[data-ga="intensitaet"]', '6'); await page.fill('[data-ga="ausloeser"]', 'wenig getrunken'); await page.click('#gaSave'); await page.waitForTimeout(150);
+    await page.click('[data-gaf="symptom"]'); { const t = await page.textContent('#gaList'); ok(t.includes('Kopfschmerzen') && !t.includes('Nasenspray'), 'Symptomtagebuch filtern'); }
+    await page.click('[data-gaf="besuch"]'); ok((await page.textContent('#gaList')).includes('Praxis Dr. Beispiel'), 'Arztbesuch aus Rechnung in der Chronik');
+    await page.click('#dxList details[data-k="bronchitis"] summary'); ok((await page.textContent('#dxList')).includes('Aus Rechnung übernommen') && (await page.textContent('#dxList')).includes('Rechnung (Praxis Dr. Beispiel)'), 'Diagnose mit Status und Quelle');
+    await page.selectOption('[data-dxst="bronchitis"]', 'aerztlich'); await page.selectOption('[data-dxvl="bronchitis"]', 'abgeschlossen'); await page.waitForTimeout(150);
+    { const d = (await D('rechnungen', 'r1')).diagnosen[0]; ok(d.dstatus === 'aerztlich' && d.verlauf === 'abgeschlossen', 'Diagnose-Status und Verlauf gespeichert'); }
+    await page.click('#nfD summary'); await page.fill('[data-nf="blut"]', 'A+'); await page.click('#nfSave'); await page.waitForTimeout(100);
+    ok((await D('gesundheit', 'notfall_finn')).blut === 'A+', 'Notfallpass-Angaben gespeichert');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in der Krankenakte');
+    await page.screenshot({ path: join(OUT, 'iphone-gesundheit.png'), fullPage: true });
+    await page.evaluate(() => document.querySelector('[data-tab="home"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#hAufL')).includes('Medikamente Finn'), 'Medikamenten-Erinnerung im Cockpit der Eltern');
+    await ctx.close();
+    // Erstattungsbescheid mit KI-Vorschlag
+    const BESCH = { stelle: 'bh', bescheiddatum: '2026-12-15', positionen: [{ person: 'Swantje', rdatum: '2026-11-02', absender: 'Hautarzt Beispiel', rbetrag: 120, erstattet: 60 }, { rdatum: '2026-10-01', absender: 'Unbekannte Praxis', rbetrag: 33, erstattet: 20 }] };
+    ({ ctx, page } = await neueSeite(browser, { extra: { rechnungen: { r3: { ...X5.rechnungen.r3, erst: { pkv: { status: 'teil', betrag: 60, datum: '2026-11-05' } } } } }, ki: BESCH }));
+    await page.evaluate(() => document.querySelector('[data-tab="akte"]').click()); await page.click('#pTabs [data-p="swantje"]');
+    await page.click('#bsD summary'); await page.setInputFiles('#bsFile', PNG); await page.waitForSelector('#bsOk', { timeout: 3000 }).catch(() => {});
+    ok(await page.$eval('[data-bson="0"]', c => c.checked) && !(await page.$eval('[data-bson="1"]', c => c.checked)) && (await page.textContent('#bsOut')).includes('keine passende Rechnung'), 'Bescheid: sichere Zuordnung vorausgewählt, unbekannte nicht');
+    await page.click('#bsOk'); await page.waitForTimeout(250);
+    { const r = await D('rechnungen', 'r3'); ok(r.erst.bh.status === 'voll' && r.erst.bh.betrag === 60 && r.erst.bh.datum === '2026-12-15' && !!r.erst.bh.bescheid && r.bh, 'Beihilfe-Erstattung übernommen, Bescheid verknüpft (PKV + Beihilfe = voll)'); }
+    ok((await page.textContent('#erstSum')).includes('60,00') || (await page.textContent('#erstSum')).includes('120,00'), 'Übersicht erstattet und Eigenanteil');
+    await ctx.close();
+    // Kontoauszug abgleichen
+    ({ ctx, page } = await neueSeite(browser, { ki: { buchungen: [{ datum: '2026-12-16', betrag: -84.5, empfaenger: 'Praxis Dr. Beispiel', zweck: 'Rechnung November' }, { datum: '2026-12-16', betrag: 3.2, empfaenger: 'Bäcker', zweck: '' }] } }));
+    await page.evaluate(() => document.querySelector('[data-tab="rg"]').click()); await page.click('#rgKaD summary'); await page.selectOption('#rgKaKonto', 'Postbank');
+    await page.setInputFiles('#rgKa', PNG); await page.waitForSelector('#rgKaOk', { timeout: 3000 }).catch(() => {});
+    ok((await page.$$('#rgKaOut [data-ka]')).length === 1 && await page.$eval('[data-ka="0"]', c => c.checked), 'Kontoauszug: passende Zahlung gefunden, Bäcker ignoriert');
+    await page.click('#rgKaOk'); await page.waitForTimeout(200);
+    { const r = await D('rechnungen', 'r1'); ok(r.bezahlt === true && r.konto === 'Postbank' && r.bezahltDatum === '2026-12-16' && r.zahlungen[0].betrag === 84.5, 'Zahlung aus dem Auszug gebucht'); }
+    ok((await page.evaluate(() => window.FAKE_CTL.uploads.length)) === 0, 'Kontoauszug wird nicht gespeichert');
+    await ctx.close();
+    // Fixkosten aus Kontoauszug: Änderung nur als Vorschlag
+    ({ ctx, page } = await neueSeite(browser, { extra: { fixkosten: { fx_kfzversicherung: X5.fixkosten.fx_kfzversicherung } }, ki: { posten: [{ empfaenger: 'Kfz-Versicherung', betrag: 380, datum: '2026-12-15', rhythmus: 12, kategorie: 'Versicherung' }, { empfaenger: 'Streaming Neu', betrag: 9.99, datum: '2026-12-10', rhythmus: 1, kategorie: 'Abos & Streaming' }] } }));
+    await page.evaluate(() => document.querySelector('[data-tab="fix"]').click()); await page.setInputFiles('#fixFile', PNG); await page.waitForTimeout(400);
+    { const k = await D('fixkosten', 'fx_kfzversicherung'), s = await D('fixkosten', 'fx_streamingneu');
+      ok(k.betrag === 360 && k.vorschlag.betrag === 380 && k.hist.length === 2 && k.letzte === '2026-12-15', 'Beitragsänderung wird vorgeschlagen, nicht still übernommen; Historie wächst');
+      ok(s && s.status === 'neu' && s.hist.length === 1, 'neue regelmäßige Abbuchung wartet auf Prüfung'); }
+    ok((await page.textContent('#fxReview')).includes('Streaming Neu') && (await page.textContent('#hAufL').catch(() => '')) !== null, 'Prüfliste zeigt neue Abbuchung');
+    await ctx.close();
+    // Kinder sehen nichts davon
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind', extra: { gesundheit: { m1: { person: 'finn', typ: 'medikament', text: 'Nasenspray Beispiel', erinnerung: true } } } }));
+    ok(!(await page.textContent('#hAufL')).includes('Medikament') && !(await page.isVisible('#gaBox')), 'Finn: keine Gesundheitsdaten im Cockpit');
+    await ctx.close();
+  }
+
   // 5) iPad und Desktop
   for (const [name, device] of [['ipad', devices['iPad (gen 7)']], ['desktop', { viewport: { width: 1280, height: 860 } }]]) {
     ({ ctx, page } = await neueSeite(browser, { device }));
