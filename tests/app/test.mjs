@@ -35,12 +35,12 @@ const daten = () => ({
   wuensche: {}, gerichte: { g1: { name: 'Lasagne', zutaten: 'Nudeln, Hack', mag: ['finn'] } }, plan: {}, lernsets: {}
 });
 
-async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device = devices['iPhone 13'], tz = 'Europe/Berlin', zeit = '2026-12-18T09:00:00+01:00', fail = {}, ki = null } = {}) {
+async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device = devices['iPhone 13'], tz = 'Europe/Berlin', zeit = '2026-12-18T09:00:00+01:00', fail = {}, ki = null, extra = {} } = {}) {
   const ctx = await browser.newContext({ ...device, timezoneId: tz, locale: 'de-DE', serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', e => { console.log('JS-Fehler:', e.message); fehler++; });
   await page.clock.install({ time: new Date(zeit) });
-  await page.addInitScript(([d, p, r, f, k]) => { window.FAKE = { docs: d, person: p, rolle: r, fail: f, ki: k }; try { localStorage.clear(); } catch (e) {} }, [daten(), person, rolle, fail, ki]);
+  await page.addInitScript(([d, p, r, f, k]) => { window.FAKE = { docs: d, person: p, rolle: r, fail: f, ki: k }; try { localStorage.clear(); } catch (e) {} }, [(() => { const d = daten(); for (const [c, m] of Object.entries(extra)) d[c] = { ...(d[c] || {}), ...m }; return d; })(), person, rolle, fail, ki]);
   await ctx.route('**/*', route => {
     const u = new URL(route.request().url());
     if (u.hostname === 'cdn.jsdelivr.net') return route.fulfill({ contentType: TYP.js, body: readFileSync(join(HERE, 'fake-supabase.js')) });
@@ -290,6 +290,50 @@ try {
   await page.evaluate(() => document.querySelector('[data-tab="woche"]').click());
   ok((await page.textContent('#wbLabel')).includes('KW 52'), 'Sonntag: Wochenbericht zeigt die kommende Woche');
   await page.screenshot({ path: join(OUT, 'iphone-cockpit-sonntag.png'), fullPage: true });
+  await ctx.close();
+
+  // 8) Phase 4a: Kalender und Logistik
+  ({ ctx, page } = await neueSeite(browser, { extra: { termine: { t6: { titel: 'Nachhilfe', art: 'Schule', datum: '2026-12-18', von: '18:00', bis: '19:00', wer: ['finn'] } } } }));
+  {
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    await page.selectOption('#ich', 'alle'); await page.waitForTimeout(80);
+    ok((await page.textContent('#hAufL')).includes('Überschneidung: Training und Nachhilfe'), 'Cockpit meldet Überschneidung (Finn)');
+    await page.evaluate(() => document.querySelector('[data-tab="kal"]').click()); await page.click('#kFilter [data-f="alle"]');
+    ok((await page.textContent('[data-swipe="termine/t1"]')).includes('Überschneidung: Nachhilfe'), 'Terminkarte zeigt die Überschneidung');
+    await page.fill('#kSuche', 'elternabend'); await page.waitForTimeout(350);
+    { const k = await page.textContent('#kList'); ok(k.includes('1 Treffer') && k.includes('Elternabend') && k.includes('vorbei'), 'Suche findet auch vergangene Termine'); }
+    await page.fill('#kSuche', ''); await page.waitForTimeout(350);
+    await page.click('#kvT'); ok((await page.textContent('#kNavL')).includes('Freitag, 18. Dezember') && (await page.textContent('#kList')).includes('Training'), 'Tagesansicht: heute');
+    await page.click('#kNext'); ok((await page.textContent('#kList')).includes('Auswärtsspiel'), 'Tagesansicht: nächster Tag');
+    await page.click('#kvW'); ok((await page.$$('#kList .kwt')).length === 7 && (await page.textContent('#kNavL')).includes('KW 51'), 'Wochenansicht mit 7 Tagen');
+    ok((await page.textContent('#kList')).includes('Gemeinsam frei'), 'Wochenansicht zeigt gemeinsame freie Zeit');
+    await page.click('#kList .kwe:has-text("Auswärtsspiel")'); ok(await page.$eval('#kvT', b => b.getAttribute('aria-pressed')) === 'true' && (await page.textContent('#kNavL')).includes('19. Dezember'), 'Tipp in der Woche öffnet den Tag');
+    await page.click('#kvL');
+    // Logistik am Termin
+    await page.click('#kList .mnu[data-id="t2"]'); await page.click('#menu [data-mi]:text-is("Bearbeiten")');
+    await page.fill('#kHolt', 'Swantje'); await page.fill('#kTreff', 'Parkplatz Halle'); await page.fill('#kTreffZ', '09:15'); await page.fill('#kAnf', '30'); await page.selectOption('#kErin', '1440'); await page.fill('#kCheck', 'Trikot\nTrinkflasche');
+    await page.click('#kSave'); await page.waitForTimeout(200);
+    { const t2 = await D('termine', 't2'); ok(t2.holt === 'Swantje' && t2.treffzeit === '09:15' && t2.anfahrt === 30 && t2.check.length === 2 && t2.erinnerung === 1440, 'Abholen, Treffpunkt, Anfahrt, Erinnerung und Checkliste gespeichert');
+      const k = await page.textContent('[data-swipe="termine/t2"]'); ok(k.includes('Abfahrt 08:45') && k.includes('holt: Swantje') && k.includes('Parkplatz Halle'), 'Karte zeigt Abfahrtszeit (Treffzeit minus Anfahrt)'); }
+    await page.check('[data-kc="t2|0"]'); await page.waitForTimeout(150);
+    ok((await D('termine', 't2')).check[0].ok === true, 'Checkliste am Termin abhakbar');
+    await page.click('[data-zu="t2|finn"]'); await page.waitForTimeout(150); ok((await D('termine', 't2')).zu_finn === 'ja', 'Teilnahme zusagen');
+    await page.click('[data-zu="t2|finn"]'); await page.waitForTimeout(150); ok((await D('termine', 't2')).zu_finn === 'nein', 'Teilnahme absagen');
+    // Erinnerung erscheint rechtzeitig
+    await page.evaluate(() => document.querySelector('[data-tab="home"]').click());
+    ok(!(await page.textContent('#hAufL')).includes('Erinnerung: Auswärtsspiel'), 'Erinnerung noch nicht fällig');
+    await page.clock.runFor(31 * 60e3); await page.waitForTimeout(100);
+    ok((await page.textContent('#hAufL')).includes('Erinnerung: Auswärtsspiel') && (await page.textContent('#hAufL')).includes('Abfahrt 08:45'), 'Erinnerung 1 Tag vorher mit Abfahrtszeit');
+    // ICS-Import überschreibt keine eigenen Ergänzungen
+    await page.evaluate(() => document.querySelector('[data-tab="kal"]').click()); await page.click('#kIcsD summary'); await page.selectOption('#icsWer', 'finn');
+    const ics = (von) => Buffer.from(`BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:spiel-42\nDTSTART:20261220T${von}00\nDTEND:20261220T120000\nSUMMARY:Heimspiel\nLOCATION:Sporthalle\nEND:VEVENT\nEND:VCALENDAR`);
+    await page.setInputFiles('#icsFile', { name: 'a.ics', mimeType: 'text/calendar', buffer: ics('1000') }); await page.waitForTimeout(300);
+    const icsId = await page.evaluate(() => Object.keys(window.FAKE_CTL.docs.termine).find(k => k.startsWith('ics_finn_')));
+    await page.evaluate(async id => { await window.FZ.db.doc('termine/' + id).update({ fahrt: 'Daniel', notiz: 'Kuchen mitbringen' }); }, icsId); await page.waitForTimeout(100);
+    await page.setInputFiles('#icsFile', { name: 'a.ics', mimeType: 'text/calendar', buffer: ics('1100') }); await page.waitForTimeout(300);
+    { const t = await D('termine', icsId); ok(t.von === '11:00' && t.fahrt === 'Daniel' && t.notiz === 'Kuchen mitbringen' && Object.keys(await page.evaluate(() => window.FAKE_CTL.docs.termine)).filter(k => k.startsWith('ics_finn_')).length === 1, 'erneuter Import aktualisiert die Zeit, behält Fahrdienst und Notiz, keine Dublette'); }
+    await page.click('#kvW'); await page.screenshot({ path: join(OUT, 'iphone-kalender-woche.png'), fullPage: true });
+  }
   await ctx.close();
 
   // 5) iPad und Desktop
