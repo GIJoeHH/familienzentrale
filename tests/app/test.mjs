@@ -664,6 +664,33 @@ try {
     await ctx.close();
   }
 
+  // 14) Kalender verbinden: Link wird vorab geprüft (iCloud)
+  {
+    ({ ctx, page } = await neueSeite(browser));
+    await page.evaluate(() => document.querySelector('[data-tab="kal"]').click());
+    await page.evaluate(() => { document.getElementById('kAboD').open = true; });
+    await page.selectOption('#aboWer', 'kjell'); await page.fill('#aboName', 'iCloud');
+    // Einladungslink statt Abo-Link
+    await page.fill('#aboUrl', 'https://www.icloud.com/calendar/share/#abc'); await page.click('#aboSave'); await page.waitForTimeout(100);
+    ok((await page.textContent('#aboMsg')).includes('Öffentlicher Kalender') && (await page.inputValue('#aboUrl')) !== '' && (await page.evaluate(() => window.FAKE_CTL.quellen.length)) === 0, 'iCloud-Einladungslink: Hinweis, nichts gespeichert, Link bleibt stehen');
+    // Kalender antwortet nicht
+    await page.evaluate(() => { window.FAKE_CTL.pruefung = { ok: false, grund: 'http', status: 404 }; });
+    await page.fill('#aboUrl', 'webcal://p52-caldav.icloud.com/published/2/MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkw'); await page.click('#aboSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#aboMsg')).includes('404') && (await page.inputValue('#aboUrl')).startsWith('webcal://') && (await page.evaluate(() => window.FAKE_CTL.quellen.length)) === 0, 'Fehler 404: Meldung, Link bleibt, nichts gespeichert');
+    // Link mit Text drumherum, Kalender ok
+    await page.evaluate(() => { window.FAKE_CTL.pruefung = { ok: true, status: 200, eintraege: 9, termine: 5, frei: 2 }; });
+    await page.fill('#aboUrl', 'Kalender abonnieren: webcal://p52-caldav.icloud.com/published/2/MTIz '); await page.click('#aboSave'); await page.waitForTimeout(200);
+    { const q = await page.evaluate(() => window.FAKE_CTL.quellen[0]); const pr = await page.evaluate(() => window.FAKE_CTL.pruefungen.at(-1));
+      ok(q && q.person === 'kjell' && q.url === 'webcal://p52-caldav.icloud.com/published/2/MTIz' && pr.pruefen === q.url, 'gültiger Link sauber gespeichert');
+      ok((await page.textContent('#aboMsg')).includes('5 Termine') && (await page.inputValue('#aboUrl')) === '', 'Rückmeldung mit Anzahl Termine'); }
+    // bestehende Verbindung prüfen
+    await page.evaluate(() => { window.FAKE_CTL.pruefung = { ok: false, grund: 'kein_kalender', status: 200 }; });
+    await page.click('[data-abotest="q0"]'); await page.waitForTimeout(150);
+    ok((await page.textContent('#aboMsg')).includes('kein Kalender'), 'Prüfen-Knopf zeigt Zustand einer Verbindung');
+    ok(await ueberlauf(page) <= 0, 'Kalender verbinden: kein horizontales Scrollen');
+    await ctx.close();
+  }
+
   // 5) iPad und Desktop
   for (const [name, device] of [['ipad', devices['iPad (gen 7)']], ['desktop', { viewport: { width: 1280, height: 860 } }]]) {
     ({ ctx, page } = await neueSeite(browser, { device }));

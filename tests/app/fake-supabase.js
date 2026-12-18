@@ -4,7 +4,7 @@
   const F = window.FAKE || {}; const docs = F.docs || {}; const subs = [];
   let realtimeOk = true;
   const ver = {}; const V = (c, id) => (ver[c + '/' + id] = ver[c + '/' + id] || 1);
-  window.FAKE_CTL = { setRealtime(v) { realtimeOk = v; }, docs, writes: [], uploads: [], ki: [], ver,
+  window.FAKE_CTL = { setRealtime(v) { realtimeOk = v; }, docs, writes: [], uploads: [], ki: [], ver, quellen: [], pruefung: null, pruefungen: [],
     // simuliert eine Änderung durch jemand anderen (neue Version, ohne Realtime-Ereignis)
     fremd(c, id, patch) { docs[c][id] = { ...docs[c][id], ...patch }; ver[c + '/' + id] = V(c, id) + 1; } };
   const emit = (ev, row, old) => subs.forEach(cb => cb({ eventType: ev, new: row, old: old || row }));
@@ -23,12 +23,13 @@
     function rows() {
       if (table === 'docs') return Object.entries(docs).flatMap(([coll, m]) => Object.entries(m).map(([id, data]) => ({ coll, id, data, version: V(coll, id) })));
       if (table === 'mitglieder') return [{ user_id: 'u1', person: F.person, rolle: F.rolle }];
-      if (table === 'kalender_quellen') return [];
+      if (table === 'kalender_quellen') return window.FAKE_CTL.quellen;
       return null;
     }
     function run() {
       if (table === 'docs_verlauf') return { data: null, error: { message: 'relation "docs_verlauf" does not exist', code: '42P01' } };
       if (st.op === 'upsert' || st.op === 'insert') {
+        if (table === 'kalender_quellen') { window.FAKE_CTL.quellen.push({ id: 'q' + window.FAKE_CTL.quellen.length, ...st.row }); return { error: null }; }
         if (table !== 'docs') return { error: null };
         const { coll, id, data } = st.row;
         if ((F.fail || {})[coll]) return { error: { message: 'new row violates row-level security policy for table "docs"', code: '42501' } };
@@ -65,7 +66,7 @@
         channel() { const ch = { on(_e, _f, cb) { subs.push(cb); return ch; }, subscribe(cb) { setTimeout(() => cb('SUBSCRIBED'), 30); return ch; } }; return ch; },
         async removeChannel() {},
         realtime: { isConnected: () => realtimeOk && navigator.onLine },
-        functions: { async invoke(name, o) { if (name === 'ki') { window.FAKE_CTL.ki.push(o.body); return { data: { json: F.ki || null }, error: null }; } return { data: { bloecke: [] }, error: null }; } },
+        functions: { async invoke(name, o) { if (name === 'ki') { window.FAKE_CTL.ki.push(o.body); return { data: { json: F.ki || null }, error: null }; } if (o.body && o.body.pruefen) { window.FAKE_CTL.pruefungen.push(o.body); return { data: { pruefung: window.FAKE_CTL.pruefung }, error: null }; } return { data: { bloecke: [] }, error: null }; } },
         storage: { from: b => ({ async upload(id, blob, o) { window.FAKE_CTL.uploads.push([b, id, o && o.contentType]); return {}; }, async remove() {}, async createSignedUrl() { return { data: { signedUrl: '#' } }; }, async download() { return { data: new Blob() }; } }) }
       };
     }

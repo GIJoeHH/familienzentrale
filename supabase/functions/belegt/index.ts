@@ -33,7 +33,7 @@ function parseDt(v: string, params: string): { ms: number; allDay: boolean } | n
 }
 const DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
-function events(ics: string, von: number, bis: number) {
+function events(ics: string, von: number, bis: number, mitFrei = false) {
   ics = ics.replace(/\r?\n[ \t]/g, "");
   const res: { s: number; e: number; allDay: boolean; t: string; o: string }[] = [];
   const un = (v?: string) => (v ?? "").replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").trim();
@@ -42,7 +42,8 @@ function events(ics: string, von: number, bis: number) {
   const get = (b: string, k: string) => { const m = b.match(new RegExp("^" + k + "((?:;[^:\\n]*)?):(.*)$", "m")); return m ? { p: m[1] || "", v: m[2].trim() } : null; };
   for (const b of blocks) { const r = get(b, "RECURRENCE-ID"), u = get(b, "UID"); if (r && u) { const d = parseDt(r.v, r.p); if (d) (overrides.get(u.v) ?? overrides.set(u.v, new Set()).get(u.v)!).add(d.ms); } }
   for (const b of blocks) {
-    if (/^STATUS:CANCELLED/m.test(b) || /^TRANSP:TRANSPARENT/m.test(b)) continue;
+    // "frei" markierte Termine (iCloud: ganztägige standardmäßig) nur bei Kalendern mit Details zeigen
+    if (/^STATUS:CANCELLED/m.test(b) || (!mitFrei && /^TRANSP:TRANSPARENT/m.test(b))) continue;
     const st = get(b, "DTSTART"); if (!st) continue;
     const s0 = parseDt(st.v, st.p); if (!s0) continue;
     const en = get(b, "DTEND"); const e0 = en ? parseDt(en.v, en.p) : null;
@@ -77,6 +78,26 @@ function events(ics: string, von: number, bis: number) {
   return res;
 }
 
+// webcal -> https; iCloud & Co. wollen einen normalen User-Agent und Accept-Header
+const normUrl = (u: string) => String(u).trim().replace(/^webcals?:\/\//i, "https://");
+const holen = (u: string) => fetch(normUrl(u), { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 (compatible; Familienzentrale/1.0)", "Accept": "text/calendar, text/plain, */*" } });
+
+// Einen Link vor dem Speichern prüfen: erreichbar? echter Kalender? wie viele Termine?
+async function pruefe(url: string, details: boolean) {
+  if (!/^https?:\/\//i.test(normUrl(url))) return { ok: false, grund: "kein_link" };
+  try {
+    const r = await holen(url);
+    if (!r.ok) return { ok: false, grund: "http", status: r.status };
+    const txt = await r.text();
+    if (!/BEGIN:VCALENDAR/i.test(txt)) return { ok: false, grund: "kein_kalender", status: r.status };
+    const von = Date.now() - 864e5, bis = Date.now() + TAGE * 864e5;
+    const alle = events(txt, von, bis, true).length, sichtbar = events(txt, von, bis, details).length;
+    return { ok: true, status: r.status, eintraege: (txt.match(/BEGIN:VEVENT/g) || []).length, termine: sichtbar, frei: alle - sichtbar };
+  } catch (e) {
+    return { ok: false, grund: "netz", fehler: (e as Error).message };
+  }
+}
+
 Deno.serve(async (req) => {
   // Browser fragt vorab, welche Header erlaubt sind: alle angefragten zulassen
   cors["Access-Control-Allow-Headers"] = req.headers.get("access-control-request-headers") || cors["Access-Control-Allow-Headers"];
@@ -89,6 +110,8 @@ Deno.serve(async (req) => {
     if (!user) return out({ error: "Nicht angemeldet" }, 401);
     const { data: m } = await sb.from("mitglieder").select("person").eq("user_id", user.id).maybeSingle();
     if (!m) return out({ error: "Kein Familienmitglied" }, 403);
+    const body = await req.json().catch(() => ({}));
+    if (body && typeof body.pruefen === "string") return out({ pruefung: await pruefe(body.pruefen.slice(0, 1000), !!body.details) });
 
     // pro Person ein Link oder eine Liste von Links (Outlook, iCloud, ...)
     // Eintrag: "link" (nur belegt) oder {"url":"link","details":true,"art":"Handball"}
@@ -104,15 +127,15 @@ Deno.serve(async (req) => {
       const { data } = await sa.from("kalender_quellen").select("person,url,details");
       for (const r of data ?? []) liste.push([r.person, { url: r.url, details: r.details }]);
     }
-    const quellen = liste.map(([p, q]) => [p, { ...q, url: String(q.url).replace(/^webcals?:\/\//i, "https://") }] as [string, Q]);
+    const quellen = liste.map(([p, q]) => [p, { ...q, url: normUrl(q.url) }] as [string, Q]);
     const von = Date.now() - 864e5, bis = Date.now() + TAGE * 864e5;
     const bloecke: { person: string; datum: string; von: string; bis: string; titel?: string; ort?: string; art?: string }[] = [];
     for (const [person, q] of quellen) {
       const url = q.url;
       try {
-        const r = await fetch(url, { headers: { "User-Agent": "Familienzentrale" } });
-        if (!r.ok) continue;
-        for (const e of events(await r.text(), von, bis)) {
+        const r = await holen(url);
+        if (!r.ok) { console.error(person, "HTTP", r.status); continue; }
+        for (const e of events(await r.text(), von, bis, !!q.details)) {
           // mehrtägige Blöcke je Tag aufteilen
           for (let s = e.s; s < e.e;) {
             const a = toBerlin(s); const [y, mo, d] = a.datum.split("-").map(Number);
