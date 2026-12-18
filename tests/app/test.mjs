@@ -53,7 +53,7 @@ async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device 
   return { ctx, page };
 }
 const ueberlauf = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'schule', 'fix', 'verlauf'];
+const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'schule', 'assist', 'fix', 'verlauf'];
 
 const browser = await chromium.launch();
 try {
@@ -552,6 +552,50 @@ try {
     await page.evaluate(() => document.querySelector('[data-tab="doks"]').click()); await page.click('#dkNeuD summary');
     { const o = await page.$$eval('#dkSicht option', l => l.map(x => x.value)); await page.selectOption('#dkArt', 'vertrag');
       ok(JSON.stringify(o) === '["privat","eltern","familie"]' && !(await page.isVisible('#dkFix')) && !(await page.isVisible('#dkRgW')), 'Finn: einfache Freigaben, keine Fixkosten oder Rechnungen'); }
+    await ctx.close();
+  }
+
+  // 12) Phase 7: KI-Familienassistent
+  {
+    const KI7 = { antwort: 'Am Samstag hat Finn ein Auswärtsspiel.\n- Fahrdienst fehlt noch', aktionen: [
+      { aktion: 'fahrdienst', grund: 'Niemand fährt', felder: { termin: 'termine/t2', wer: 'swantje' } },
+      { aktion: 'aufgabe', grund: 'Trikot', felder: { titel: 'Trikot waschen', start: '2026-12-18', wer: 'finn', kategorie: 'haushalt' } },
+      { aktion: 'essen', felder: { datum: '2026-12-20', gericht: 'Lasagne' } },
+      { aktion: 'lernplan', felder: { termin: 'termine/t3' } },
+      { aktion: 'termin', felder: { titel: 'Ohne Datum' } },
+      { aktion: 'fahrdienst', felder: { termin: 'termine/gibtsnicht' } } ] };
+    const X7 = { termine: { tb: { titel: 'Geheimer Arzttermin', belegt: true, datum: '2026-12-19', von: '09:00', bis: '10:00', wer: ['daniel'] } },
+      rechnungen: { r9: { absender: 'Handwerker Beispiel', betrag: 200, faellig: '2026-12-22', iban: 'DE89370400440532013000', art: 'sonst', bezahlt: false } },
+      gesundheit: { i1: { person: 'finn', typ: 'impfung', text: 'Tetanus', naechste: '2027-01-05' } } };
+    ({ ctx, page } = await neueSeite(browser, { ki: KI7, extra: X7 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    await page.evaluate(() => document.querySelector('[data-tab="assist"]').click()); await page.waitForTimeout(100);
+    ok((await page.$$('#asVorschlag button')).length === 10, 'Assistent: Beispielfragen zum Antippen');
+    await page.click('#asVorschlag button >> nth=0'); await page.waitForSelector('[data-asok="0"]', { timeout: 3000 }).catch(() => {});
+    { const p = await page.evaluate(() => window.FAKE_CTL.ki.at(-1).prompt);
+      ok(p.includes('FRAGE: Wer hat am Wochenende welche Termine?') && p.includes('Auswärtsspiel') && p.includes('FAHRDIENST FEHLT'), 'Frage und passende Kalenderdaten gehen an die KI');
+      ok(!p.includes('Geheimer Arzttermin') && p.includes('belegt (privat, keine Details)'), 'private Termine nur als „belegt“');
+      ok(!p.includes('DE89') && p.includes('Handwerker Beispiel'), 'keine IBAN an die KI');
+      ok(!p.includes('Tetanus'), 'Gesundheitsdaten nur bei Gesundheitsfragen'); }
+    ok((await page.textContent('#asVerlauf')).includes('Fahrdienst fehlt noch') && (await page.$$('#asVerlauf li')).length === 1, 'Antwort wird angezeigt');
+    ok((await page.$$('#asVerlauf [data-asan]')).length === 5, 'ungültige Aktion (unbekannter Termin) wird verworfen');
+    await page.uncheck('[data-asan="0_1"]'); await page.click('[data-asok="0"]'); await page.waitForTimeout(300);
+    { const a = (await page.evaluate(() => Object.values(window.FAKE_CTL.docs.aufgaben))).find(a => a.titel === 'Trikot waschen');
+      ok(a && a.quelle === 'assistent' && a.wer === 'finn', 'Aufgabe nach Bestätigung angelegt');
+      ok((await D('termine', 't2')).fahrt === 'Swantje', 'Fahrdienst eingetragen');
+      ok((await D('plan', '2026-12-20'))?.gericht === 'g1', 'Essen mit vorhandenem Gericht eingeplant');
+      ok(!!(await D('aufgaben', 'auto_lernen_t3')), 'Lernplan angelegt');
+      ok(!(await page.evaluate(() => Object.values(window.FAKE_CTL.docs.termine).some(t => t.titel === 'Ohne Datum'))), 'abgewählter Vorschlag nicht gespeichert');
+      ok((await page.textContent('#asVerlauf')).includes('Erledigt:'), 'Rückmeldung nach dem Ausführen'); }
+    await page.fill('#asIn', 'Welche Impfungen stehen an?'); await page.click('#asGo'); await page.waitForTimeout(300);
+    ok((await page.evaluate(() => window.FAKE_CTL.ki.at(-1).prompt)).includes('Tetanus'), 'bei Gesundheitsfrage gehen Impfdaten mit');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen im Assistenten');
+    await page.screenshot({ path: join(OUT, 'iphone-assistent.png'), fullPage: true });
+    await ctx.close();
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+    ok(!(await page.isVisible('#more [data-tab="assist"]')) && !(await page.isVisible('.side [data-tab="assist"]')), 'Finn: kein Assistent im Menü');
+    await page.evaluate(() => document.querySelector('[data-tab="assist"]').click()); await page.waitForTimeout(100);
+    ok(await page.isVisible('#asNur') && !(await page.isVisible('#asBox')), 'Finn: Hinweis statt Assistent (Server lehnt Kinder ohnehin ab)');
     await ctx.close();
   }
 
