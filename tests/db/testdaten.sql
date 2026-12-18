@@ -19,3 +19,12 @@ insert into public.docs (coll,id,data) values
  ('lernsets','l1','{"person":"finn","fach":"Mathe","karten":[]}'),
  ('lernsets','l2','{"person":"kjell","fach":"Englisch","karten":[]}'),
  ('termine','t1','{"titel":"Training","datum":"2026-12-19"}');
+-- Ämter und Fristen im alten Format (Wochenindex 2972 = Woche ab Mo 14.12.2026)
+insert into public.docs (coll,id,data) values
+ ('haushalt','h1','{"name":"Müll","rh":"w","wer":"daniel","rot":"0","tag":"4","start":2972}'),
+ ('haushalt','h2','{"name":"Bad","rh":"w","wer":"finn","rot":"1","tag":"","start":2972}'),
+ ('haushalt','h3','{"name":"Tisch decken","rh":"t","wer":"kjell","rot":"0","tag":""}'),
+ ('fristen','f1','{"was":"TÜV Camper","datum":"2027-01-05","wer":"daniel","notiz":"Termin machen"}'),
+ ('erledigt','2026-W51_h1','{"von":"daniel"}'),
+ ('erledigt','2026-W51_h2','{"von":"finn"}'),
+ ('erledigt','2026-12-18_h3','{"von":"kjell"}');

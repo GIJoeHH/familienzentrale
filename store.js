@@ -9,6 +9,7 @@ const fail = e => { const x = new Error(e?.message || String(e)); x.code = e?.co
 
 /* ---------- Daten (wie früher db.collection / db.doc) ---------- */
 const cache = {};          // coll -> Map(id -> data)
+const ver = {};            // coll -> Map(id -> version) für die Konfliktprüfung
 const subs = {};           // coll -> [callback]
 let channel = null, onStatus = () => {}, kanalOk = false, letzter = '', ausSeit = 0;
 // Status nur "live", wenn der Echtzeit-Kanal bestätigt ist UND die Verbindung tatsächlich steht
@@ -21,9 +22,11 @@ function melde() {
 const snap = c => ({ docs: [...(cache[c] || new Map()).entries()].map(([id, d]) => ({ id, data: () => d })) });
 const emit = c => (subs[c] || []).forEach(f => { try { f(snap(c)) } catch (e) { console.error(e) } });
 async function load(c) {
-  const { data, error } = await sb.from('docs').select('id,data').eq('coll', c).limit(10000);
+  let { data, error } = await sb.from('docs').select('id,data,version').eq('coll', c).limit(10000);
+  if (error && /version/.test(error.message || '')) ({ data, error } = await sb.from('docs').select('id,data').eq('coll', c).limit(10000)); // vor Phase 1
   if (error) throw error;
   cache[c] = new Map(data.map(r => [r.id, r.data]));
+  ver[c] = new Map(data.filter(r => r.version != null).map(r => [r.id, r.version]));
   emit(c);
 }
 const reloadAll = () => Promise.all(Object.keys(subs).map(c => load(c).catch(() => {})));
@@ -33,7 +36,8 @@ function live() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, p => {
       const r = p.eventType === 'DELETE' ? p.old : p.new; const c = r?.coll; if (!c || !subs[c]) return;
       const m = cache[c] || (cache[c] = new Map());
-      if (p.eventType === 'DELETE') m.delete(r.id); else m.set(r.id, r.data);
+      const v = ver[c] || (ver[c] = new Map());
+      if (p.eventType === 'DELETE') { m.delete(r.id); v.delete(r.id); } else { m.set(r.id, r.data); if (r.version != null) v.set(r.id, r.version); }
       emit(c);
     })
     .subscribe(s => { kanalOk = s === 'SUBSCRIBED'; melde(); if (kanalOk) reloadAll(); });
@@ -53,7 +57,24 @@ const docRef = path => {
   return {
     id,
     async set(d) { const { error } = await sb.from('docs').upsert({ coll: c, id, data: d, updated_at: new Date().toISOString() }); if (error) fail(error); local(c, id, d); },
-    async update(p) { const { error } = await sb.rpc('doc_update', { p_coll: c, p_id: id, p_patch: p }); if (error) fail(error); const alt = cache[c]?.get(id); if (alt) local(c, id, { ...alt, ...p }); },
+    // Teil-Update mit Konfliktprüfung: Hat jemand anderes inzwischen dieselben Felder geändert, wird nicht überschrieben.
+    async update(p) {
+      const alt = cache[c]?.get(id), v = ver[c]?.get(id);
+      let { data: nv, error } = await sb.rpc('doc_update_v', { p_coll: c, p_id: id, p_patch: p, p_version: v ?? null });
+      if (error && (error.code === 'PGRST202' || error.code === '42883')) ({ error } = await sb.rpc('doc_update', { p_coll: c, p_id: id, p_patch: p })); // vor Phase 2
+      else if (error && error.code === '40001') {
+        const { data: row } = await sb.from('docs').select('data,version').eq('coll', c).eq('id', id).maybeSingle();
+        if (row && alt && Object.keys(p).every(k => JSON.stringify(row.data[k]) === JSON.stringify(alt[k]))) {
+          ({ data: nv, error } = await sb.rpc('doc_update_v', { p_coll: c, p_id: id, p_patch: p, p_version: row.version })); // andere Felder geändert: zusammenführen
+        } else {
+          if (row) { (ver[c] || (ver[c] = new Map())).set(id, row.version); local(c, id, row.data); }
+          const x = new Error('Inzwischen von jemand anderem geändert. Die aktuelle Fassung wird angezeigt, bitte noch einmal ändern.'); x.code = 'konflikt'; throw x;
+        }
+      }
+      if (error) fail(error);
+      if (typeof nv === 'number') (ver[c] || (ver[c] = new Map())).set(id, nv);
+      if (alt) local(c, id, { ...alt, ...p });
+    },
     async delete() { const { error } = await sb.from('docs').delete().eq('coll', c).eq('id', id); if (error) fail(error); local(c, id, null); }
   };
 };
@@ -66,6 +87,12 @@ const db = {
 };
 
 /* ---------- Ablage (Rechnungs-Originale, nur Eltern) ---------- */
+// Dokumentablage für alle (Ordner je Person, "familie" oder "eltern"; Regeln in der Datenbank)
+const ablage = {
+  async upload(blob, { type, ordner }) { const id = (ordner || 'familie') + '/' + rid() + (type === 'application/pdf' ? '.pdf' : '.jpg'); const { error } = await sb.storage.from('dokumente').upload(id, blob, { contentType: type || blob.type }); if (error) fail(error); return { id }; },
+  async delete(id) { const { error } = await sb.storage.from('dokumente').remove([id]); if (error) fail(error); },
+  async url(id) { const { data, error } = await sb.storage.from('dokumente').createSignedUrl(id, 300); if (error) fail(error); return data.signedUrl; }
+};
 const assets = {
   async upload(blob, { type } = {}) { const id = rid() + (type === 'application/pdf' ? '.pdf' : '.jpg'); const { error } = await sb.storage.from('belege').upload(id, blob, { contentType: type || blob.type }); if (error) fail(error); return { id }; },
   async delete(id) { await sb.storage.from('belege').remove([id]); },
@@ -111,7 +138,7 @@ async function mitglied() {
   return data ? { ...data, email: user.email } : { person: null, rolle: null, email: user.email };
 }
 window.FZ = {
-  sb, db, assets, sample, downloads, mitglied,
+  sb, db, assets, ablage, sample, downloads, mitglied,
   async belegt() { const { data, error } = await sb.functions.invoke('belegt', { body: {} }); return error ? null : (data?.bloecke || []); },
   onStatus(f) { onStatus = f; letzter = ''; melde(); },
   async login(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) fail(error); return mitglied(); },

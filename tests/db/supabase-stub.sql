@@ -9,3 +9,6 @@ create table storage.objects (id uuid default gen_random_uuid() primary key, buc
 alter table storage.objects enable row level security;
 create publication supabase_realtime;
 grant usage on schema public, auth to anon, authenticated;
+create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+grant usage on schema storage to authenticated;
+grant select, insert, update, delete on storage.objects to authenticated;
