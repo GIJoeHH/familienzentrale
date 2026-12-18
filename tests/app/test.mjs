@@ -86,6 +86,15 @@ try {
   ok((await page.textContent('#vList')).includes('Datenbank-Erweiterung'), '„Zuletzt gelöscht“ erklärt, solange die Migration fehlt');
   await page.evaluate(() => document.querySelector('[data-tab="geb"]').click());
   ok((await page.textContent('#gebList')).includes('Trikot'), 'Eltern sehen Geschenkideen für Finn');
+  // Kalender: mehrere Personen kombinieren
+  await page.evaluate(() => document.querySelector('[data-tab="kal"]').click());
+  await page.click('#kFilter [data-f="alle"]'); await page.click('#kFilter [data-f="finn"]'); await page.click('#kFilter [data-f="kjell"]');
+  { const k = await page.textContent('#kList'); ok(k.includes('Auswärtsspiel') && k.includes('Mathe'), 'Kalender: Finn + Kjell gleichzeitig');
+    ok(await page.$eval('#kFilter [data-f="finn"]', b => b.getAttribute('aria-pressed')) === 'true' && await page.$eval('#kFilter [data-f="kjell"]', b => b.getAttribute('aria-pressed')) === 'true', 'beide Personen markiert'); }
+  await page.click('#kFilter [data-f="kjell"]');
+  ok(!(await page.textContent('#kList')).includes('Mathe'), 'Kjell wieder abwählbar');
+  await page.click('#kFilter [data-f="alle"]');
+  ok(await page.$eval('#kFilter [data-f="alle"]', b => b.getAttribute('aria-pressed')) === 'true', '„Alle“ setzt den Filter zurück');
   // Tageswechsel um Mitternacht
   await page.clock.setSystemTime(new Date('2026-12-19T00:00:20+01:00')); await page.clock.runFor(31000);
   ok(await page.textContent('#heute') === 'Samstag, 19. Dezember 2026', 'Datum wechselt um Mitternacht ohne Neuladen');
