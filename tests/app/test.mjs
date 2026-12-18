@@ -35,12 +35,12 @@ const daten = () => ({
   wuensche: {}, gerichte: { g1: { name: 'Lasagne', zutaten: 'Nudeln, Hack', mag: ['finn'] } }, plan: {}, lernsets: {}
 });
 
-async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device = devices['iPhone 13'], tz = 'Europe/Berlin', zeit = '2026-12-18T09:00:00+01:00', fail = {}, ki = null } = {}) {
+async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device = devices['iPhone 13'], tz = 'Europe/Berlin', zeit = '2026-12-18T09:00:00+01:00', fail = {}, ki = null, extra = {} } = {}) {
   const ctx = await browser.newContext({ ...device, timezoneId: tz, locale: 'de-DE', serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', e => { console.log('JS-Fehler:', e.message); fehler++; });
   await page.clock.install({ time: new Date(zeit) });
-  await page.addInitScript(([d, p, r, f, k]) => { window.FAKE = { docs: d, person: p, rolle: r, fail: f, ki: k }; try { localStorage.clear(); } catch (e) {} }, [daten(), person, rolle, fail, ki]);
+  await page.addInitScript(([d, p, r, f, k]) => { window.FAKE = { docs: d, person: p, rolle: r, fail: f, ki: k }; try { localStorage.clear(); } catch (e) {} }, [(() => { const d = daten(); for (const [c, m] of Object.entries(extra)) d[c] = { ...(d[c] || {}), ...m }; return d; })(), person, rolle, fail, ki]);
   await ctx.route('**/*', route => {
     const u = new URL(route.request().url());
     if (u.hostname === 'cdn.jsdelivr.net') return route.fulfill({ contentType: TYP.js, body: readFileSync(join(HERE, 'fake-supabase.js')) });
@@ -53,7 +53,7 @@ async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device 
   return { ctx, page };
 }
 const ueberlauf = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'fix', 'verlauf'];
+const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'schule', 'assist', 'reise', 'dinge', 'geld', 'pinn', 'fix', 'verlauf'];
 
 const browser = await chromium.launch();
 try {
@@ -291,6 +291,378 @@ try {
   ok((await page.textContent('#wbLabel')).includes('KW 52'), 'Sonntag: Wochenbericht zeigt die kommende Woche');
   await page.screenshot({ path: join(OUT, 'iphone-cockpit-sonntag.png'), fullPage: true });
   await ctx.close();
+
+  // 8) Phase 4a: Kalender und Logistik
+  ({ ctx, page } = await neueSeite(browser, { extra: { termine: { t6: { titel: 'Nachhilfe', art: 'Schule', datum: '2026-12-18', von: '18:00', bis: '19:00', wer: ['finn'] } } } }));
+  {
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    await page.selectOption('#ich', 'alle'); await page.waitForTimeout(80);
+    ok((await page.textContent('#hAufL')).includes('Überschneidung: Training und Nachhilfe'), 'Cockpit meldet Überschneidung (Finn)');
+    await page.evaluate(() => document.querySelector('[data-tab="kal"]').click()); await page.click('#kFilter [data-f="alle"]');
+    ok((await page.textContent('[data-swipe="termine/t1"]')).includes('Überschneidung: Nachhilfe'), 'Terminkarte zeigt die Überschneidung');
+    await page.fill('#kSuche', 'elternabend'); await page.waitForTimeout(350);
+    { const k = await page.textContent('#kList'); ok(k.includes('1 Treffer') && k.includes('Elternabend') && k.includes('vorbei'), 'Suche findet auch vergangene Termine'); }
+    await page.fill('#kSuche', ''); await page.waitForTimeout(350);
+    await page.click('#kvT'); ok((await page.textContent('#kNavL')).includes('Freitag, 18. Dezember') && (await page.textContent('#kList')).includes('Training'), 'Tagesansicht: heute');
+    await page.click('#kNext'); ok((await page.textContent('#kList')).includes('Auswärtsspiel'), 'Tagesansicht: nächster Tag');
+    await page.click('#kvW'); ok((await page.$$('#kList .kwt')).length === 7 && (await page.textContent('#kNavL')).includes('KW 51'), 'Wochenansicht mit 7 Tagen');
+    ok((await page.textContent('#kList')).includes('Gemeinsam frei'), 'Wochenansicht zeigt gemeinsame freie Zeit');
+    await page.click('#kList .kwe:has-text("Auswärtsspiel")'); ok(await page.$eval('#kvT', b => b.getAttribute('aria-pressed')) === 'true' && (await page.textContent('#kNavL')).includes('19. Dezember'), 'Tipp in der Woche öffnet den Tag');
+    await page.click('#kvL');
+    // Logistik am Termin
+    await page.click('#kList .mnu[data-id="t2"]'); await page.click('#menu [data-mi]:text-is("Bearbeiten")');
+    await page.fill('#kHolt', 'Swantje'); await page.fill('#kTreff', 'Parkplatz Halle'); await page.fill('#kTreffZ', '09:15'); await page.fill('#kAnf', '30'); await page.selectOption('#kErin', '1440'); await page.fill('#kCheck', 'Trikot\nTrinkflasche');
+    await page.click('#kSave'); await page.waitForTimeout(200);
+    { const t2 = await D('termine', 't2'); ok(t2.holt === 'Swantje' && t2.treffzeit === '09:15' && t2.anfahrt === 30 && t2.check.length === 2 && t2.erinnerung === 1440, 'Abholen, Treffpunkt, Anfahrt, Erinnerung und Checkliste gespeichert');
+      const k = await page.textContent('[data-swipe="termine/t2"]'); ok(k.includes('Abfahrt 08:45') && k.includes('holt: Swantje') && k.includes('Parkplatz Halle'), 'Karte zeigt Abfahrtszeit (Treffzeit minus Anfahrt)'); }
+    await page.check('[data-kc="t2|0"]'); await page.waitForTimeout(150);
+    ok((await D('termine', 't2')).check[0].ok === true, 'Checkliste am Termin abhakbar');
+    await page.click('[data-zu="t2|finn"]'); await page.waitForTimeout(150); ok((await D('termine', 't2')).zu_finn === 'ja', 'Teilnahme zusagen');
+    await page.click('[data-zu="t2|finn"]'); await page.waitForTimeout(150); ok((await D('termine', 't2')).zu_finn === 'nein', 'Teilnahme absagen');
+    // Erinnerung erscheint rechtzeitig
+    await page.evaluate(() => document.querySelector('[data-tab="home"]').click());
+    ok(!(await page.textContent('#hAufL')).includes('Erinnerung: Auswärtsspiel'), 'Erinnerung noch nicht fällig');
+    await page.clock.runFor(31 * 60e3); await page.waitForTimeout(100);
+    ok((await page.textContent('#hAufL')).includes('Erinnerung: Auswärtsspiel') && (await page.textContent('#hAufL')).includes('Abfahrt 08:45'), 'Erinnerung 1 Tag vorher mit Abfahrtszeit');
+    // ICS-Import überschreibt keine eigenen Ergänzungen
+    await page.evaluate(() => document.querySelector('[data-tab="kal"]').click()); await page.click('#kIcsD summary'); await page.selectOption('#icsWer', 'finn');
+    const ics = (von) => Buffer.from(`BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:spiel-42\nDTSTART:20261220T${von}00\nDTEND:20261220T120000\nSUMMARY:Heimspiel\nLOCATION:Sporthalle\nEND:VEVENT\nEND:VCALENDAR`);
+    await page.setInputFiles('#icsFile', { name: 'a.ics', mimeType: 'text/calendar', buffer: ics('1000') }); await page.waitForTimeout(300);
+    const icsId = await page.evaluate(() => Object.keys(window.FAKE_CTL.docs.termine).find(k => k.startsWith('ics_finn_')));
+    await page.evaluate(async id => { await window.FZ.db.doc('termine/' + id).update({ fahrt: 'Daniel', notiz: 'Kuchen mitbringen' }); }, icsId); await page.waitForTimeout(100);
+    await page.setInputFiles('#icsFile', { name: 'a.ics', mimeType: 'text/calendar', buffer: ics('1100') }); await page.waitForTimeout(300);
+    { const t = await D('termine', icsId); ok(t.von === '11:00' && t.fahrt === 'Daniel' && t.notiz === 'Kuchen mitbringen' && Object.keys(await page.evaluate(() => window.FAKE_CTL.docs.termine)).filter(k => k.startsWith('ics_finn_')).length === 1, 'erneuter Import aktualisiert die Zeit, behält Fahrdienst und Notiz, keine Dublette'); }
+    await page.click('#kvW'); await page.screenshot({ path: join(OUT, 'iphone-kalender-woche.png'), fullPage: true });
+  }
+  await ctx.close();
+
+  // 9) Phase 4b: Schulzentrale und Lernen
+  const VOK = { ls1: { person: 'finn', fach: 'Englisch', titel: 'Unit 3', art: 'vok', karten: [['Hund', 'dog'], ['Katze', 'cat'], ['Haus', 'house'], ['Baum', 'tree'], ['Buch', 'book']].map(([v, h]) => ({ v, h, box: 0 })) } };
+  ({ ctx, page } = await neueSeite(browser, { extra: { lernsets: VOK } }));
+  {
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    const W = () => page.evaluate(() => window.FAKE_CTL.writes.map(w => [w[0], w[1], w[2]]));
+    await page.evaluate(() => document.querySelector('[data-tab="schule"]').click()); await page.waitForTimeout(100);
+    ok((await page.$$('#sKind button')).length === 2, 'Schule: Eltern wählen Finn oder Kjell');
+    await page.click('#sKind [data-sk="kjell"]');
+    ok((await page.textContent('#sInhalt')).includes('Klassenarbeit Mathe'), 'Klassenarbeit aus dem Kalender erscheint in der Schulzentrale');
+    await page.click('[data-slp="t3"]'); await page.waitForTimeout(250);
+    { const a = await page.evaluate(() => Object.entries(window.FAKE_CTL.docs.aufgaben).filter(([k]) => k.startsWith('auto_lernen_t3')).map(([k, v]) => [k, v.start, v.wer]).sort());
+      ok(a.length === 3 && a.every(x => x[2] === 'kjell') && JSON.stringify(a.map(x => x[1]).sort()) === '["2026-12-18","2026-12-19","2026-12-20"]', 'Lernplan: kurze Einheiten an jedem Tag bis zum Vortag'); }
+    await page.click('[data-slp]').catch(() => {}); ok((await page.textContent('#sInhalt')).includes('Lernplan steht'), 'Lernplan nur einmal');
+    await page.click('#sPlanBtn'); await page.fill('[data-pl="4_1"]', 'Mathe'); await page.fill('[data-pl="0_2"]', 'Englisch'); await page.click('#sPlanBtn'); await page.waitForTimeout(150);
+    ok((await D('schule', 'info_kjell')).plan['4_1'].f === 'Mathe' && (await page.textContent('.splan')).includes('Englisch'), 'Stundenplan speichern und anzeigen');
+    await page.click('summary:text-is("+ Hausaufgabe")'); await page.fill('#sHaT', 'Buch S. 42 Nr. 3'); await page.fill('#sHaF', 'Englisch'); await page.click('#sHaSave'); await page.waitForTimeout(150);
+    { const h = (await W()).find(w => w[0] === 'aufgaben' && w[2] && w[2].typ === 'hausaufgabe'); ok(h && h[2].wer === 'kjell' && h[2].start === '2026-12-19' && (await page.textContent('#sInhalt')).includes('Buch S. 42'), 'Hausaufgabe landet in der gemeinsamen Aufgabenverwaltung'); }
+    await page.click('summary:text-is("+ Klassenarbeit, Test oder Referat")'); await page.selectOption('#sKaTyp', 'Test'); await page.fill('#sKaF', 'Bio'); await page.fill('#sKaT', 'Zelle'); await page.fill('#sKaD', '2027-01-08'); await page.click('#sKaSave'); await page.waitForTimeout(250);
+    { const t = (await W()).find(w => w[0] === 'termine' && w[2] && w[2].fach === 'Bio'); ok(t && t[2].typ === 'Test' && t[2].art === 'Klassenarbeit' && JSON.stringify(t[2].wer) === '["kjell"]', 'Test als Kalendertermin für Kjell');
+      ok(!!(await D('aufgaben', 'auto_lernen_' + t[1])), 'mit Lernplan bis zum Test'); }
+    for (const [n, art, g] of [['2,5', 'Klassenarbeit', '2'], ['1', 'Test', '1']]) { await page.click('#sNoteD summary').catch(() => {}); if (!(await page.isVisible('#sNF'))) await page.click('#sNoteD summary');
+      await page.fill('#sNF', 'Mathe'); await page.fill('#sNN', n); await page.selectOption('#sNArt', art); await page.fill('#sNG', g); await page.click('#sNSave'); await page.waitForTimeout(150); }
+    ok((await page.textContent('#sInhalt')).includes('Ø 2,0'), 'Notenschnitt gewichtet (2,5×2 + 1×1) / 3 = 2,0');
+    ok((await W()).filter(w => w[0] === 'noten').every(w => w[2].person === 'kjell'), 'Noten gehören Kjell (Datenbank zeigt sie nur ihm und den Eltern)');
+    await page.click('summary:text-is("+ Ansprechpartner")'); await page.fill('#sKoN', 'Frau Beispiel'); await page.fill('#sKoR', 'Klassenleitung'); await page.fill('#sKoT', '040 123'); await page.click('#sKoSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#sInhalt')).includes('Frau Beispiel') && !!(await page.$('#sInhalt a[href="tel:040123"]')), 'Ansprechpartner mit Anruf-Knopf');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in der Schulzentrale');
+    await page.screenshot({ path: join(OUT, 'iphone-schule.png'), fullPage: true });
+    // Lernen
+    await page.evaluate(() => document.querySelector('[data-tab="lern"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#lFort')).includes('Fortschritt je Fach') && (await page.textContent('#lFort')).includes('0 von 5'), 'Fortschritt je Fach');
+    const karte = async () => (await page.textContent('#lQuiz .karte')).trim();
+    const loes = v => Object.fromEntries(VOK.ls1.karten.map(c => [c.v, c.h]))[v];
+    await page.click('[data-ls="ls1"] [data-lact="quiz"]');
+    await page.click('[data-qo="modus"] [data-v="tippen"]'); await page.click('[data-qo="richtung"] [data-v="vh"]'); await page.click('[data-q="los"]');
+    let v = await karte(); await page.fill('#qEin', loes(v).toUpperCase() + ' '); await page.click('#qForm button'); await page.waitForTimeout(150);
+    ok((await page.textContent('.qerg')).includes('Richtig'), 'Eintippen: Groß-/Kleinschreibung egal');
+    { const c = (await D('lernsets', 'ls1')).karten.find(c => c.v === v); ok(c.box === 1 && c.f === '2026-12-19' && c.x === false, 'richtig: nächste Wiederholung morgen'); }
+    await page.click('[data-q="weiter"]'); v = await karte(); await page.fill('#qEin', 'falsch'); await page.click('#qForm button'); await page.waitForTimeout(150);
+    { const c = (await D('lernsets', 'ls1')).karten.find(c => c.v === v); ok((await page.textContent('.qerg')).includes(loes(v)) && c.box === 0 && c.x === true, 'falsch: Lösung wird gezeigt, Karte kommt wieder'); }
+    await page.click('[data-q="x"]');
+    await page.click('[data-ls="ls1"] [data-lact="quiz"]'); await page.click('[data-qo="umfang"] [data-v="falsch"]'); await page.click('[data-qo="modus"] [data-v="mc"]'); await page.click('[data-qo="richtung"] [data-v="hv"]'); await page.click('[data-q="los"]');
+    ok((await page.textContent('#lQuiz')).includes('Karte 1 von 1'), 'nur die falsche Karte wird wiederholt');
+    { const en = await karte(), de = VOK.ls1.karten.find(c => c.h === en).v; ok((await page.$$('#lQuiz .mc button')).length === 4, 'Auswahl mit 4 Antworten (Richtung Hinten → Vorne)');
+      await page.click(`#lQuiz .mc button:text-is("${de}")`); await page.waitForTimeout(100); ok(await page.$eval(`#lQuiz .mc button:text-is("${de}")`, b => b.classList.contains('ok')), 'richtige Auswahl grün'); }
+    await page.click('[data-q="weiter"]'); ok((await page.textContent('#lQuiz')).includes('Fertig: 1 von 1'), 'Auswertung');
+    await page.click('[data-q="x"]');
+    await page.click('[data-ls="ls1"] [data-lact="quiz"]'); await page.click('[data-qo="umfang"] [data-v="pruefung"]'); await page.click('[data-qo="modus"] [data-v="mc"]'); await page.click('[data-q="los"]');
+    const vorher = JSON.stringify((await D('lernsets', 'ls1')).karten);
+    for (let i = 0; i < 5; i++) { ok(!(await page.$('#lQuiz .mc button.ok')), i === 0 ? 'Prüfung ohne Rückmeldung zwischendurch' : 'noch keine Rückmeldung'); if (i === 2) ok(JSON.stringify((await D('lernsets', 'ls1')).karten) === vorher, 'Prüfung speichert erst am Ende'); await page.click('#lQuiz .mc button >> nth=0'); await page.waitForTimeout(80); }
+    ok((await page.textContent('#lQuiz')).includes('Prüfung fertig'), 'Prüfungssimulation mit Auswertung');
+    await page.click('[data-q="x"]');
+    await page.click('[data-ls="ls1"] [data-lact="arch"]'); await page.waitForTimeout(150);
+    ok((await D('lernsets', 'ls1')).archiv === true && !(await page.$('#lSets [data-ls="ls1"]')), 'Set archiviert und ausgeblendet');
+    await page.click('[data-larch]'); ok(!!(await page.$('#lSets [data-ls="ls1"]')), 'Archiv zeigt es wieder');
+    await page.screenshot({ path: join(OUT, 'iphone-lernen.png'), fullPage: true });
+  }
+  await ctx.close();
+  ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+  await page.evaluate(() => document.querySelector('[data-tab="schule"]').click()); await page.waitForTimeout(100);
+  ok((await page.$$('#sKind button')).length === 0 && (await page.textContent('#sInhalt')).includes('Noten sehen nur Finn und die Eltern'), 'Finn sieht nur seine eigene Schulzentrale');
+  await ctx.close();
+
+  // 10) Phase 5: Zahlungen, Erstattungen, Gesundheitsakte, Fixkosten
+  {
+    const PNG = join(ROOT, 'img', 'app-64.png');
+    const X5 = {
+      rechnungen: {
+        r2: { absender: 'Handwerker Beispiel', betrag: 200, faellig: '2026-12-22', rdatum: '2026-12-08', iban: 'DE89370400440532013000', zweck: 'RE-4711', rnr: 'RE-4711', art: 'sonst', bezahlt: false },
+        r3: { absender: 'Hautarzt Beispiel', betrag: 120, rdatum: '2026-11-02', person: 'swantje', art: 'arzt', bezahlt: true, bezahltDatum: '2026-11-10', pkv: '2026-11-05', diagnosen: [] }
+      },
+      fixkosten: {
+        fx_kfzversicherung: { empfaenger: 'Kfz-Versicherung', betrag: 360, rhythmus: 12, kategorie: 'Versicherung', status: 'behalten', letzte: '2026-03-01', hist: [{ datum: '2026-03-01', betrag: 360 }] },
+        fx_neuabo: { empfaenger: 'Neues Abo', betrag: 12.99, rhythmus: 1, kategorie: 'Abos & Streaming', status: 'neu', letzte: '2026-12-05' },
+        fx_internet: { empfaenger: 'Internet', betrag: 40, rhythmus: 1, kategorie: 'Kommunikation', status: 'behalten', letzte: '2026-12-02', vorschlag: { betrag: 45, datum: '2026-12-02' } }
+      }
+    };
+    ({ ctx, page } = await neueSeite(browser, { extra: X5 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    await page.evaluate(() => document.querySelector('[data-tab="rg"]').click()); await page.waitForTimeout(100);
+    const k2 = '#rgOffen [data-r="r2"]';
+    ok((await page.textContent(k2)).includes('QR-Code erst nach Prüfung') && !(await page.textContent(k2)).includes('QR-Code für die Banking-App'), 'QR-Code erst nach geprüften Zahlungsdaten');
+    await page.click(`${k2} [data-act="gepr"]`); await page.waitForTimeout(100);
+    ok((await D('rechnungen', 'r2')).geprueft === true && (await page.textContent(k2)).includes('QR-Code für die Banking-App'), 'nach „Daten geprüft“ steht der QR-Code bereit');
+    await page.click(`${k2} [data-act="teil"]`); await page.fill(`${k2} [data-tb]`, '50'); await page.selectOption(`${k2} [data-tk]`, 'Haspa'); await page.click(`${k2} [data-act="teilok"]`); await page.waitForTimeout(150);
+    { const r = await D('rechnungen', 'r2'); ok(r.zahlungen.length === 1 && r.zahlungen[0].betrag === 50 && r.zahlungen[0].konto === 'Haspa' && !r.bezahlt, 'Teilzahlung gespeichert, Rechnung bleibt offen'); }
+    ok((await page.textContent(k2)).includes('Teilweise bezahlt') && (await page.textContent(k2)).includes('150,00'), 'Status „Teilweise bezahlt“ mit Restbetrag');
+    ok((await page.textContent('#nRg')).includes('234,50'), 'Summe „Zu bezahlen“ rechnet mit dem Rest (84,50 + 150,00)');
+    await page.click(`${k2} [data-act="bez"]`); await page.click(`${k2} [data-act="konto"][data-k="Comdirect"]`); await page.waitForTimeout(150);
+    { const r = await D('rechnungen', 'r2'); ok(r.bezahlt === true && r.zahlungen.length === 2 && r.zahlungen[1].betrag === 150 && r.konto === 'Comdirect', 'Rest bezahlt: zwei Zahlungen, Rechnung erledigt'); }
+    await page.selectOption('[data-rgf="person"]', 'finn'); await page.waitForTimeout(100);
+    ok((await page.textContent('#rgOffen')).includes('Praxis Dr. Beispiel') && !(await page.textContent('#rgBez')).includes('Handwerker'), 'Filter nach Person');
+    await page.click('[data-rgfx]'); await page.waitForTimeout(50);
+    await page.click('#rgJahrD summary'); await page.waitForTimeout(50);
+    { const t = await page.textContent('#rgJahr'); ok(t.includes('Nach Kategorie') && t.includes('Gesundheit') && t.includes('Arztrechnungen und Erstattungen'), 'Jahresübersicht mit Kategorien und Erstattungen'); }
+    { const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#rgCsv')]); ok(dl.suggestedFilename() === 'Rechnungen 2026.csv', 'CSV-Export für die Steuer'); }
+    // Erstattung auf der Rechnung
+    await page.click('#rgBezD summary'); const k3 = '#rgBez [data-r="r3"]';
+    ok(await page.$eval(`${k3} [data-est="pkv"]`, s => s.value) === 'eingereicht' && await page.$eval(`${k3} [data-est="bh"]`, s => s.value) === 'nicht', 'alte Einreichung wird als „Eingereicht“ übernommen, Beihilfe getrennt');
+    await page.click(`${k3} details.est summary`); await page.fill(`${k3} [data-esb="pkv"]`, '60'); await page.press(`${k3} [data-esb="pkv"]`, 'Tab'); await page.waitForTimeout(100);
+    await page.selectOption(`${k3} [data-est="pkv"]`, 'teil'); await page.waitForTimeout(150);
+    { const r = await D('rechnungen', 'r3'); ok(r.erst.pkv.status === 'teil' && r.erst.pkv.betrag === 60 && r.bezahlt === true, 'Erstattungsstatus getrennt vom Zahlungsstatus'); }
+    await page.screenshot({ path: join(OUT, 'iphone-rechnungen.png'), fullPage: true });
+    // Fixkosten
+    await page.evaluate(() => document.querySelector('[data-tab="fix"]').click()); await page.waitForTimeout(100);
+    { const t = await page.textContent('#fxReview'); ok(t.includes('Neues Abo') && t.includes('neu erkannt') && t.includes('45,00'), 'neue Posten und Betragsänderungen zur Prüfung'); }
+    ok((await page.textContent('#fixSum')).includes('165,00'), 'ungeprüfte Posten zählen nicht mit (95 + 40 + 360/12)');
+    await page.click('[data-fxid="fx_neuabo"] [data-fxn="ok"]'); await page.click('[data-fxid="fx_internet"] [data-fxv="ok"]'); await page.waitForTimeout(150);
+    ok((await D('fixkosten', 'fx_neuabo')).status === 'behalten' && (await D('fixkosten', 'fx_internet')).betrag === 45 && !(await D('fixkosten', 'fx_internet')).vorschlag && (await D('fixkosten', 'fx_internet')).aenderungen.length === 1, 'übernommen, Änderung mit Verlauf');
+    { const t = await page.textContent('#fxPlan'); ok(t.includes('nächste 30 Tage') && t.includes('nächste 90 Tage') && t.includes('Prognose') && t.includes('Rücklage') && t.includes('30,00'), 'Vorschau 30/60/90 Tage und Rücklage (360 €/Jahr = 30 €/Monat)'); }
+    ok((await page.textContent('#fixList')).includes('nächste 01.03.2027'), 'nächster erwarteter Zahlungstermin');
+    await page.click('[data-fx="fx_kfzversicherung"] [data-fxed]'); await page.fill('[data-fe="betrag"]', '372,50'); await page.click('[data-fes]'); await page.waitForTimeout(150);
+    ok((await D('fixkosten', 'fx_kfzversicherung')).betrag === 372.5 && (await D('fixkosten', 'fx_kfzversicherung')).manuell === true, 'Posten von Hand korrigieren');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in Fixkosten');
+    await page.screenshot({ path: join(OUT, 'iphone-fixkosten.png'), fullPage: true });
+    // Gesundheitsakte
+    await page.evaluate(() => document.querySelector('[data-tab="akte"]').click()); await page.click('#pTabs [data-p="finn"]'); await page.waitForTimeout(100);
+    await page.click('#gaNeuD summary'); await page.selectOption('#gaTyp', 'medikament'); await page.fill('#ga_text', 'Nasenspray Beispiel'); await page.fill('[data-ga="dosis"]', '1 Hub je Seite'); await page.fill('[data-ga="zeit"]', 'abends'); await page.check('[data-ga="erinnerung"]'); await page.click('#gaSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#gaPlan')).includes('Nasenspray Beispiel') && (await page.textContent('#gaPlan')).includes('1 Hub je Seite'), 'Medikamentenplan');
+    await page.selectOption('#gaTyp', 'allergie'); await page.fill('#ga_text', 'Birkenpollen'); await page.selectOption('[data-ga="bestaetigt"]', 'aerztlich'); await page.click('#gaSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#gaPlan')).includes('Birkenpollen') && (await page.textContent('#gaPlan')).includes('ärztlich bestätigt'), 'Allergie mit Bestätigung');
+    await page.selectOption('#gaTyp', 'symptom'); await page.fill('#ga_text', 'Kopfschmerzen'); await page.fill('[data-ga="intensitaet"]', '6'); await page.fill('[data-ga="ausloeser"]', 'wenig getrunken'); await page.click('#gaSave'); await page.waitForTimeout(150);
+    await page.click('[data-gaf="symptom"]'); { const t = await page.textContent('#gaList'); ok(t.includes('Kopfschmerzen') && !t.includes('Nasenspray'), 'Symptomtagebuch filtern'); }
+    await page.click('[data-gaf="besuch"]'); ok((await page.textContent('#gaList')).includes('Praxis Dr. Beispiel'), 'Arztbesuch aus Rechnung in der Chronik');
+    await page.click('#dxList details[data-k="bronchitis"] summary'); ok((await page.textContent('#dxList')).includes('Aus Rechnung übernommen') && (await page.textContent('#dxList')).includes('Rechnung (Praxis Dr. Beispiel)'), 'Diagnose mit Status und Quelle');
+    await page.selectOption('[data-dxst="bronchitis"]', 'aerztlich'); await page.selectOption('[data-dxvl="bronchitis"]', 'abgeschlossen'); await page.waitForTimeout(150);
+    { const d = (await D('rechnungen', 'r1')).diagnosen[0]; ok(d.dstatus === 'aerztlich' && d.verlauf === 'abgeschlossen', 'Diagnose-Status und Verlauf gespeichert'); }
+    await page.click('#nfD summary'); await page.fill('[data-nf="blut"]', 'A+'); await page.click('#nfSave'); await page.waitForTimeout(100);
+    ok((await D('gesundheit', 'notfall_finn')).blut === 'A+', 'Notfallpass-Angaben gespeichert');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in der Krankenakte');
+    await page.screenshot({ path: join(OUT, 'iphone-gesundheit.png'), fullPage: true });
+    await page.evaluate(() => document.querySelector('[data-tab="home"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#hAufL')).includes('Medikamente Finn'), 'Medikamenten-Erinnerung im Cockpit der Eltern');
+    await ctx.close();
+    // Erstattungsbescheid mit KI-Vorschlag
+    const BESCH = { stelle: 'bh', bescheiddatum: '2026-12-15', positionen: [{ person: 'Swantje', rdatum: '2026-11-02', absender: 'Hautarzt Beispiel', rbetrag: 120, erstattet: 60 }, { rdatum: '2026-10-01', absender: 'Unbekannte Praxis', rbetrag: 33, erstattet: 20 }] };
+    ({ ctx, page } = await neueSeite(browser, { extra: { rechnungen: { r3: { ...X5.rechnungen.r3, erst: { pkv: { status: 'teil', betrag: 60, datum: '2026-11-05' } } } } }, ki: BESCH }));
+    await page.evaluate(() => document.querySelector('[data-tab="akte"]').click()); await page.click('#pTabs [data-p="swantje"]');
+    await page.click('#bsD summary'); await page.setInputFiles('#bsFile', PNG); await page.waitForSelector('#bsOk', { timeout: 3000 }).catch(() => {});
+    ok(await page.$eval('[data-bson="0"]', c => c.checked) && !(await page.$eval('[data-bson="1"]', c => c.checked)) && (await page.textContent('#bsOut')).includes('keine passende Rechnung'), 'Bescheid: sichere Zuordnung vorausgewählt, unbekannte nicht');
+    await page.click('#bsOk'); await page.waitForTimeout(250);
+    { const r = await D('rechnungen', 'r3'); ok(r.erst.bh.status === 'voll' && r.erst.bh.betrag === 60 && r.erst.bh.datum === '2026-12-15' && !!r.erst.bh.bescheid && r.bh, 'Beihilfe-Erstattung übernommen, Bescheid verknüpft (PKV + Beihilfe = voll)'); }
+    ok((await page.textContent('#erstSum')).includes('60,00') || (await page.textContent('#erstSum')).includes('120,00'), 'Übersicht erstattet und Eigenanteil');
+    await ctx.close();
+    // Kontoauszug abgleichen
+    ({ ctx, page } = await neueSeite(browser, { ki: { buchungen: [{ datum: '2026-12-16', betrag: -84.5, empfaenger: 'Praxis Dr. Beispiel', zweck: 'Rechnung November' }, { datum: '2026-12-16', betrag: 3.2, empfaenger: 'Bäcker', zweck: '' }] } }));
+    await page.evaluate(() => document.querySelector('[data-tab="rg"]').click()); await page.click('#rgKaD summary'); await page.selectOption('#rgKaKonto', 'Postbank');
+    await page.setInputFiles('#rgKa', PNG); await page.waitForSelector('#rgKaOk', { timeout: 3000 }).catch(() => {});
+    ok((await page.$$('#rgKaOut [data-ka]')).length === 1 && await page.$eval('[data-ka="0"]', c => c.checked), 'Kontoauszug: passende Zahlung gefunden, Bäcker ignoriert');
+    await page.click('#rgKaOk'); await page.waitForTimeout(200);
+    { const r = await D('rechnungen', 'r1'); ok(r.bezahlt === true && r.konto === 'Postbank' && r.bezahltDatum === '2026-12-16' && r.zahlungen[0].betrag === 84.5, 'Zahlung aus dem Auszug gebucht'); }
+    ok((await page.evaluate(() => window.FAKE_CTL.uploads.length)) === 0, 'Kontoauszug wird nicht gespeichert');
+    await ctx.close();
+    // Fixkosten aus Kontoauszug: Änderung nur als Vorschlag
+    ({ ctx, page } = await neueSeite(browser, { extra: { fixkosten: { fx_kfzversicherung: X5.fixkosten.fx_kfzversicherung } }, ki: { posten: [{ empfaenger: 'Kfz-Versicherung', betrag: 380, datum: '2026-12-15', rhythmus: 12, kategorie: 'Versicherung' }, { empfaenger: 'Streaming Neu', betrag: 9.99, datum: '2026-12-10', rhythmus: 1, kategorie: 'Abos & Streaming' }] } }));
+    await page.evaluate(() => document.querySelector('[data-tab="fix"]').click()); await page.setInputFiles('#fixFile', PNG); await page.waitForTimeout(400);
+    { const k = await D('fixkosten', 'fx_kfzversicherung'), s = await D('fixkosten', 'fx_streamingneu');
+      ok(k.betrag === 360 && k.vorschlag.betrag === 380 && k.hist.length === 2 && k.letzte === '2026-12-15', 'Beitragsänderung wird vorgeschlagen, nicht still übernommen; Historie wächst');
+      ok(s && s.status === 'neu' && s.hist.length === 1, 'neue regelmäßige Abbuchung wartet auf Prüfung'); }
+    ok((await page.textContent('#fxReview')).includes('Streaming Neu') && (await page.textContent('#hAufL').catch(() => '')) !== null, 'Prüfliste zeigt neue Abbuchung');
+    await ctx.close();
+    // Kinder sehen nichts davon
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind', extra: { gesundheit: { m1: { person: 'finn', typ: 'medikament', text: 'Nasenspray Beispiel', erinnerung: true } } } }));
+    ok(!(await page.textContent('#hAufL')).includes('Medikament') && !(await page.isVisible('#gaBox')), 'Finn: keine Gesundheitsdaten im Cockpit');
+    await ctx.close();
+  }
+
+  // 11) Phase 6: Dokumente und Verträge
+  {
+    const PNG = join(ROOT, 'img', 'app-64.png');
+    const X6 = { dokumente: {
+      d1: { name: 'Reisepass Finn', art: 'reisepass', kategorie: 'Ausweise', person: 'finn', nummer: 'C01X00T47', ablauf: '2027-02-10', _sicht: 'eltern', datei: 'eltern/x.pdf', typ: 'application/pdf', erstellt: 2 },
+      d2: { name: 'Handyvertrag', art: 'vertrag', kategorie: 'Verträge', anbieter: 'Mobilfunk Beispiel', beginn: '2025-01-15', laufzeitM: 24, verlaengM: 1, kuendigung: 'T14', fix: 'fx1', rg: ['r1'], _sicht: 'eltern', erstellt: 1 } } };
+    ({ ctx, page } = await neueSeite(browser, { extra: X6 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    { const t = await page.textContent('#hAufL'); ok(t.includes('Läuft ab: Reisepass Finn') && t.includes('Vertrag prüfen: Handyvertrag'), 'Cockpit: Pass läuft ab, Kündigungsfrist naht'); }
+    await page.evaluate(() => document.querySelectorAll('#hAufL details').forEach(d => d.open = true));
+    await page.click('#hAufL .hev:has-text("Vertrag prüfen: Handyvertrag") [data-hwa]'); await page.waitForTimeout(200);
+    { const a = await D('aufgaben', 'auto_dok_d2_kuendigung'); ok(a && a.frist === true && a.start === '2026-12-25' && a.dok[0] === 'd2' && a._sicht === 'eltern', 'Aufgabe zur Kündigungsfrist: eine Woche vorher, gleiche Freigabe wie der Vertrag');
+      ok(!(await page.textContent('#hAufL')).includes('Vertrag prüfen: Handyvertrag'), 'Hinweis verschwindet, sobald die Aufgabe existiert'); }
+    await page.evaluate(() => document.querySelector('[data-tab="doks"]').click()); await page.waitForTimeout(100);
+    { const b = await page.textContent('#dkBald'), k1 = await page.textContent('[data-dkid="d1"]'), k2 = await page.textContent('[data-dkid="d2"]');
+      ok(b.includes('Reisepass Finn') && b.includes('Handyvertrag'), 'Fristen und Abläufe oben');
+      ok(k1.includes('••••0T47') && !k1.includes('C01X00T47') && k1.includes('gültig bis 10.02.2027'), 'Ausweisnummer nur gekürzt, Gültigkeit sichtbar');
+      ok(k2.includes('Laufzeit bis 15.01.2027') && k2.includes('kündigen bis 01.01.2027') && k2.includes('95,00') && k2.includes('Praxis Dr. Beispiel'), 'Vertrag: Laufzeit, Kündigungsfrist, Kosten aus Fixkosten, verknüpfte Rechnung'); }
+    await page.click('[data-dkf="frist"]'); ok((await page.$$('#dkList [data-dkid]')).length === 2, 'Filter „Nur mit Frist“');
+    await page.click('[data-dkf="frist"]');
+    // neu anlegen
+    await page.click('#dkNeuD summary'); await page.selectOption('#dkArt', 'versicherung');
+    ok(await page.$eval('#dkSicht', s => s.value) === 'eltern' && await page.isVisible('#dkKf') && !(await page.isVisible('#dkLz')) === false, 'Versicherung: Freigabe standardmäßig Eltern, Vertragsfelder sichtbar');
+    await page.fill('#dkName', 'Hausratversicherung'); await page.fill('#dkAnb', 'Versicherer Beispiel'); await page.fill('#dkNr', 'HR-123'); await page.fill('#dkBeg', '2026-01-01'); await page.fill('#dkLz', '12'); await page.selectOption('#dkKf', 'M3'); await page.fill('#dkKost', '120,00'); await page.selectOption('#dkRh', '12');
+    await page.setInputFiles('#dkFile', PNG); await page.click('#dkSave'); await page.waitForTimeout(250);
+    { const w = (await page.evaluate(() => window.FAKE_CTL.writes.map(w => [w[0], w[1], w[2]]))).find(w => w[0] === 'dokumente' && w[2] && w[2].name === 'Hausratversicherung'); const up = await page.evaluate(() => window.FAKE_CTL.uploads);
+      ok(w && w[2].art === 'versicherung' && w[2].kategorie === 'Versicherung' && w[2].kuendigung === 'M3' && w[2].kosten === 120 && w[2]._sicht === 'eltern' && w[2].datei, 'Versicherung mit Laufzeit, Frist, Kosten und Datei gespeichert');
+      ok(up.length === 1 && up[0][0] === 'dokumente' && up[0][1].startsWith('eltern/'), 'Datei liegt im Eltern-Ordner'); }
+    ok(!(await page.isVisible('[data-df="nr"]')) || await page.$eval('#dkName', i => i.value === ''), 'Formular nach dem Speichern geleert');
+    ok(!(await page.$eval('#dkNeuD', d => d.open)) && (await page.textContent('#dkList')).includes('kündigen bis 01.10.2027'), 'Formular schließt; verpasste Frist rollt auf die nächste Verlängerung');
+    // bearbeiten über das Aktionsmenü
+    await page.click('[data-dkid="d1"] .mnu'); await page.click('#menu [data-mi]:text-is("Bearbeiten")'); await page.waitForTimeout(100);
+    ok((await page.textContent('#dkFormH')).includes('Reisepass Finn bearbeiten') && await page.$eval('#dkNr', i => i.value) === 'C01X00T47', 'Bearbeiten lädt das Dokument ins Formular');
+    await page.fill('#dkAbl', '2031-05-01'); await page.click('#dkSave'); await page.waitForTimeout(200);
+    { const d = await D('dokumente', 'd1'); ok(d.ablauf === '2031-05-01' && d.datei === 'eltern/x.pdf' && d.person === 'finn', 'Änderung gespeichert, Datei bleibt'); }
+    ok(!(await page.textContent('#dkBald')).includes('Reisepass Finn'), 'neues Ablaufdatum: keine Frist mehr');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in Dokumente');
+    await page.screenshot({ path: join(OUT, 'iphone-dokumente.png'), fullPage: true });
+    await page.evaluate(() => document.querySelector('[data-tab="fix"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#fixList')).includes('Vertrag: Handyvertrag'), 'Fixkosten zeigen den Vertrag');
+    await page.click('#fixList [data-dkgeh="d2"]'); await page.waitForTimeout(150); ok(await page.isVisible('#t-doks'), 'Sprung von Fixkosten zum Vertrag');
+    await page.evaluate(() => document.querySelector('[data-tab="rg"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#rgOffen [data-r="r1"]')).includes('Gehört zu: Handyvertrag'), 'Rechnung zeigt den Vertrag');
+    await ctx.close();
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+    await page.evaluate(() => document.querySelector('[data-tab="doks"]').click()); await page.click('#dkNeuD summary');
+    { const o = await page.$$eval('#dkSicht option', l => l.map(x => x.value)); await page.selectOption('#dkArt', 'vertrag');
+      ok(JSON.stringify(o) === '["privat","eltern","familie"]' && !(await page.isVisible('#dkFix')) && !(await page.isVisible('#dkRgW')), 'Finn: einfache Freigaben, keine Fixkosten oder Rechnungen'); }
+    await ctx.close();
+  }
+
+  // 12) Phase 7: KI-Familienassistent
+  {
+    const KI7 = { antwort: 'Am Samstag hat Finn ein Auswärtsspiel.\n- Fahrdienst fehlt noch', aktionen: [
+      { aktion: 'fahrdienst', grund: 'Niemand fährt', felder: { termin: 'termine/t2', wer: 'swantje' } },
+      { aktion: 'aufgabe', grund: 'Trikot', felder: { titel: 'Trikot waschen', start: '2026-12-18', wer: 'finn', kategorie: 'haushalt' } },
+      { aktion: 'essen', felder: { datum: '2026-12-20', gericht: 'Lasagne' } },
+      { aktion: 'lernplan', felder: { termin: 'termine/t3' } },
+      { aktion: 'termin', felder: { titel: 'Ohne Datum' } },
+      { aktion: 'fahrdienst', felder: { termin: 'termine/gibtsnicht' } } ] };
+    const X7 = { termine: { tb: { titel: 'Geheimer Arzttermin', belegt: true, datum: '2026-12-19', von: '09:00', bis: '10:00', wer: ['daniel'] } },
+      rechnungen: { r9: { absender: 'Handwerker Beispiel', betrag: 200, faellig: '2026-12-22', iban: 'DE89370400440532013000', art: 'sonst', bezahlt: false } },
+      gesundheit: { i1: { person: 'finn', typ: 'impfung', text: 'Tetanus', naechste: '2027-01-05' } } };
+    ({ ctx, page } = await neueSeite(browser, { ki: KI7, extra: X7 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    await page.evaluate(() => document.querySelector('[data-tab="assist"]').click()); await page.waitForTimeout(100);
+    ok((await page.$$('#asVorschlag button')).length === 10, 'Assistent: Beispielfragen zum Antippen');
+    await page.click('#asVorschlag button >> nth=0'); await page.waitForSelector('[data-asok="0"]', { timeout: 3000 }).catch(() => {});
+    { const p = await page.evaluate(() => window.FAKE_CTL.ki.at(-1).prompt);
+      ok(p.includes('FRAGE: Wer hat am Wochenende welche Termine?') && p.includes('Auswärtsspiel') && p.includes('FAHRDIENST FEHLT'), 'Frage und passende Kalenderdaten gehen an die KI');
+      ok(!p.includes('Geheimer Arzttermin') && p.includes('belegt (privat, keine Details)'), 'private Termine nur als „belegt“');
+      ok(!p.includes('DE89') && p.includes('Handwerker Beispiel'), 'keine IBAN an die KI');
+      ok(!p.includes('Tetanus'), 'Gesundheitsdaten nur bei Gesundheitsfragen'); }
+    ok((await page.textContent('#asVerlauf')).includes('Fahrdienst fehlt noch') && (await page.$$('#asVerlauf li')).length === 1, 'Antwort wird angezeigt');
+    ok((await page.$$('#asVerlauf [data-asan]')).length === 5, 'ungültige Aktion (unbekannter Termin) wird verworfen');
+    await page.uncheck('[data-asan="0_1"]'); await page.click('[data-asok="0"]'); await page.waitForTimeout(300);
+    { const a = (await page.evaluate(() => Object.values(window.FAKE_CTL.docs.aufgaben))).find(a => a.titel === 'Trikot waschen');
+      ok(a && a.quelle === 'assistent' && a.wer === 'finn', 'Aufgabe nach Bestätigung angelegt');
+      ok((await D('termine', 't2')).fahrt === 'Swantje', 'Fahrdienst eingetragen');
+      ok((await D('plan', '2026-12-20'))?.gericht === 'g1', 'Essen mit vorhandenem Gericht eingeplant');
+      ok(!!(await D('aufgaben', 'auto_lernen_t3')), 'Lernplan angelegt');
+      ok(!(await page.evaluate(() => Object.values(window.FAKE_CTL.docs.termine).some(t => t.titel === 'Ohne Datum'))), 'abgewählter Vorschlag nicht gespeichert');
+      ok((await page.textContent('#asVerlauf')).includes('Erledigt:'), 'Rückmeldung nach dem Ausführen'); }
+    await page.fill('#asIn', 'Welche Impfungen stehen an?'); await page.click('#asGo'); await page.waitForTimeout(300);
+    ok((await page.evaluate(() => window.FAKE_CTL.ki.at(-1).prompt)).includes('Tetanus'), 'bei Gesundheitsfrage gehen Impfdaten mit');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen im Assistenten');
+    await page.screenshot({ path: join(OUT, 'iphone-assistent.png'), fullPage: true });
+    await ctx.close();
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+    ok(!(await page.isVisible('#more [data-tab="assist"]')) && !(await page.isVisible('.side [data-tab="assist"]')), 'Finn: kein Assistent im Menü');
+    await page.evaluate(() => document.querySelector('[data-tab="assist"]').click()); await page.waitForTimeout(100);
+    ok(await page.isVisible('#asNur') && !(await page.isVisible('#asBox')), 'Finn: Hinweis statt Assistent (Server lehnt Kinder ohnehin ab)');
+    await ctx.close();
+  }
+
+  // 13) Phase 8: Reisen, Haus und Fahrzeuge, Taschengeld, Pinnwand
+  {
+    const X8 = { dokumente: { dp: { name: 'Reisepass Kjell', art: 'reisepass', person: 'kjell', ablauf: '2027-07-05', _sicht: 'eltern' } },
+      taschengeld: { regel_finn: { typ: 'regel', person: 'finn', betrag: 20, rhythmus: 'monat', ab: '2026-11-01', status: 'ok' }, tb1: { typ: 'buchung', person: 'finn', art: 'aus', text: 'Kino', betrag: -8, datum: '2026-12-10', status: 'ok' } },
+      gegenstaende: { gg1: { name: 'Audi A6 e-hybrid', typ: 'fahrzeug', km: 49500, wartung: [{ text: 'Inspektion', intervallM: 24, intervallKm: 30000, letzteDatum: '2025-06-01', letzteKm: 20000 }], historie: [] } } };
+    ({ ctx, page } = await neueSeite(browser, { extra: X8 }));
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    const docsVon = c => page.evaluate(c => Object.entries(window.FAKE_CTL.docs[c] || {}), c);
+    // Reise mit Vorlage
+    await page.evaluate(() => document.querySelector('[data-tab="reise"]').click()); await page.waitForTimeout(100);
+    await page.click('#rsNeuD summary'); await page.fill('#rsName', 'Sommer in Dänemark'); await page.selectOption('#rsArt', 'ausland'); await page.fill('#rsVon', '2027-07-01'); await page.fill('#rsBis', '2027-07-14'); await page.fill('#rsBudget', '2000');
+    await page.selectOption('#rsVorl', 'ausland'); await page.click('#rsWer [data-k="finn"]'); await page.click('#rsWer [data-k="kjell"]'); await page.click('#rsSave'); await page.waitForTimeout(400);
+    { const [id, r] = (await docsVon('reisen'))[0];
+      ok(r.packG.some(x => x.t === 'Reisepässe') && r.packP.finn.length > 0 && r.packP.kjell.length > 0, 'Reise mit gemeinsamer und persönlichen Packlisten aus der Vorlage');
+      ok((await D('termine', 'reise_' + id))?.datum === '2027-07-01', 'Reise steht im Kalender (feste ID, keine Dubletten)');
+      const auf = (await docsVon('aufgaben')).filter(([k]) => k.startsWith('auto_reise_' + id)); ok(auf.length === 3 && auf.every(([, a]) => a.start === '2027-06-24' && a.reise === id), 'Aufgaben vor der Reise, eine Woche vorher');
+      const t = await page.textContent(`[data-rs="${id}"]`); ok(t.includes('Finn: kein Ausweis oder Reisepass') && t.includes('Kjell: Reisepass gültig nur bis 05.07.2027'), 'Dokumentencheck: fehlender und ablaufender Pass');
+      await page.click(`[data-rs="${id}"] [data-rspg="0"]`); await page.waitForTimeout(300); ok((await D('reisen', id)).packG[0].ok === true, 'Packliste abhaken');
+      await page.fill(`[data-rs="${id}"] [data-rsat]`, 'Fähre'); await page.fill(`[data-rs="${id}"] [data-rsab]`, '180'); await page.click(`[data-rs="${id}"] [data-rsact="ausgabe"]`); await page.waitForTimeout(150);
+      ok((await D('reisen', id)).ausgaben[0].betrag === 180 && /180,00\s€ von 2\.000,00\s€/.test(await page.textContent(`[data-rs="${id}"]`)), 'Ausgaben gegen Budget');
+      await page.click(`[data-rs="${id}"] [data-rsact="urlaub"]`); await page.waitForTimeout(150); { const u = await D('einstellungen', 'urlaub'); ok(u.von === '2027-07-01' && u.bis === '2027-07-14' && u.haus === true, 'Urlaubsmodus aus der Reise'); } }
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in Reisen');
+    await page.screenshot({ path: join(OUT, 'iphone-reisen.png'), fullPage: true });
+    // Haus und Fahrzeuge
+    await page.evaluate(() => document.querySelector('[data-tab="dinge"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#ggVorl')).includes('NIU RQI Sport') && !(await page.textContent('#ggVorl')).includes('Audi'), 'Vorlagen für noch nicht erfasste Fahrzeuge');
+    ok((await page.textContent('[data-gg="gg1"]')).includes('bei 50.000 km'), 'Wartung nach Kilometern fällig');
+    await page.click('[data-ggopen="gg1"]'); await page.fill('[data-gg="gg1"] [data-ggkm]', '49600'); await page.click('[data-gg="gg1"] [data-ggact="km"]'); await page.waitForTimeout(150);
+    ok((await D('gegenstaende', 'gg1')).km === 49600, 'Kilometerstand gespeichert');
+    await page.click('[data-gg="gg1"] [data-ggw="0"]'); await page.waitForTimeout(150);
+    { const g = await D('gegenstaende', 'gg1'); ok(g.wartung[0].letzteDatum === '2026-12-18' && g.wartung[0].letzteKm === 49600 && g.historie[0].text === 'Inspektion', 'Wartung erledigt: Historie und nächster Termin'); }
+    await page.click('#ggVorl [data-ggv="Bürstner Eliseo C 642"]'); await page.click('#ggSave'); await page.waitForTimeout(150);
+    ok((await docsVon('gegenstaende')).some(([, g]) => g.name === 'Bürstner Eliseo C 642' && g.hersteller === 'Bürstner'), 'Wohnmobil aus Vorlage angelegt');
+    await page.click('summary:text-is("Saisonale Checklisten")'); await page.click('[data-ggs="winter_camper"]'); await page.waitForTimeout(150);
+    ok((await docsVon('aufgaben')).some(([, a]) => a.titel === 'Wohnmobil winterfest machen' && a.teil.length >= 5 && a.kategorie === 'fahrzeug'), 'saisonale Checkliste als Aufgabe');
+    // Taschengeld
+    await page.evaluate(() => document.querySelector('[data-tab="geld"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#tgBox')).includes('32,00'), 'Kontostand: 2 × 20 € Taschengeld minus 8 € Kino');
+    await page.fill('#tgZn', 'Fahrrad'); await page.fill('#tgZb', '320'); await page.click('#tgZs'); await page.waitForTimeout(150);
+    ok((await page.textContent('#tgBox')).includes('noch 288,00'), 'Sparziel mit Fortschritt');
+    // Pinnwand
+    await page.evaluate(() => document.querySelector('[data-tab="pinn"]').click()); await page.click('#pwNeuD summary'); await page.selectOption('#pwArt', 'abstimmung');
+    await page.fill('#pwText', 'Wohin am Sonntag?'); await page.fill('#pwOpt', 'Wildpark\nSchwimmbad'); await page.check('#pwWichtig'); await page.click('#pwSave'); await page.waitForTimeout(150);
+    await page.click('#pwList [data-pwv="0"]'); await page.waitForTimeout(150);
+    { const [id, x] = (await docsVon('pinnwand'))[0]; ok(x.optionen[0].stimmen[0] === 'daniel' && (await page.textContent('#pwList')).includes('1 Stimme'), 'Abstimmen');
+      await page.click(`[data-pw="${id}"] [data-pwa="aufgabe"]`); await page.waitForTimeout(150); ok((await docsVon('aufgaben')).some(([, a]) => a.titel === 'Wohin am Sonntag?' && a.quelle === 'pinnwand'), 'Pinnwand-Eintrag wird Aufgabe'); }
+    await page.evaluate(() => document.querySelector('[data-tab="home"]').click()); await page.waitForTimeout(100);
+    await page.evaluate(() => document.querySelectorAll('#hAufL details').forEach(d => d.open = true));
+    { const t = await page.textContent('#hAufL'); ok(t.includes('Pinnwand: Wohin am Sonntag?') && t.includes('Wartung: Audi') === false, 'Cockpit: wichtige Pinnwand-Nachricht, erledigte Wartung nicht mehr'); }
+    await ctx.close();
+    // Finn: Taschengeld nur mit Freigabe
+    ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind', extra: X8 }));
+    await page.evaluate(() => document.querySelector('[data-tab="geld"]').click()); await page.waitForTimeout(100);
+    ok((await page.$$('#tgKind button')).length === 0 && !(await page.$('#tgRs')), 'Finn: nur sein Buch, kann Taschengeld nicht festlegen');
+    await page.fill('#tgT', 'Comic'); await page.fill('#tgB', '4,50'); await page.click('#tgS'); await page.waitForTimeout(150);
+    { const b = (await page.evaluate(() => Object.values(window.FAKE_CTL.docs.taschengeld))).find(x => x.text === 'Comic'); ok(b && b.status === 'offen' && b.betrag === -4.5, 'Finns Buchung wartet auf Freigabe');
+      ok((await page.textContent('#tgBox')).includes('Wartet auf die Eltern') && (await page.textContent('#tgBox')).includes('32,00'), 'Kontostand ändert sich erst nach Freigabe'); }
+    await ctx.close();
+    ({ ctx, page } = await neueSeite(browser, { extra: { taschengeld: { tf: { typ: 'buchung', person: 'finn', text: 'Comic', betrag: -4.5, status: 'offen', datum: '2026-12-18' } } } }));
+    ok((await page.textContent('#hAufL')).includes('Taschengeld freigeben'), 'Eltern sehen offene Freigabe im Cockpit');
+    await page.evaluate(() => document.querySelector('[data-tab="geld"]').click()); await page.click('[data-tgok="tf"]'); await page.waitForTimeout(150);
+    ok((await page.evaluate(() => window.FAKE_CTL.docs.taschengeld.tf)).status === 'ok', 'Eltern geben frei');
+    await ctx.close();
+  }
 
   // 5) iPad und Desktop
   for (const [name, device] of [['ipad', devices['iPad (gen 7)']], ['desktop', { viewport: { width: 1280, height: 860 } }]]) {
