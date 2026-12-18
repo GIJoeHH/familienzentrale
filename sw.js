@@ -1,6 +1,6 @@
 // Startet die App auch bei schlechtem Netz; Daten kommen immer live aus Supabase.
-const C = 'fz-v20';
-const SHELL = ['./', 'index.html', 'store.js?v=20', 'config.js?v=20', 'manifest.webmanifest', 'img/app-180.png', 'img/app-512.png', 'apple-touch-icon.png'];
+const C = 'fz-v21';
+const SHELL = ['./', 'index.html', 'store.js?v=21', 'config.js?v=21', 'manifest.webmanifest', 'img/app-180.png', 'img/app-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())) });
 self.addEventListener('fetch', e => {

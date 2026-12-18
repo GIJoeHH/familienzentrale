@@ -53,7 +53,7 @@ async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device 
   return { ctx, page };
 }
 const ueberlauf = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'fix', 'verlauf'];
+const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'fix', 'verlauf'];
 
 const browser = await chromium.launch();
 try {
@@ -67,13 +67,13 @@ try {
   const mt = await page.textContent('#meinTag'), nk = await page.textContent('#hKal'), rw = await page.textContent('#hHaus'), fg = await page.textContent('#hFr');
   ok(mt.includes('Müll rausbringen') && mt.includes('Wäsche'), 'Mein Tag: heutige Aufgaben');
   ok(!rw.includes('Müll rausbringen') && !fg.includes('Müll rausbringen'), 'heutige Aufgabe erscheint nicht doppelt');
-  ok(rw.includes('Bad putzen') && rw.includes('seit 14.12., offen'), 'überfällige Aufgabe im Rest der Woche markiert');
+  { const au = await page.textContent('#hAufL'); ok(au.includes('Bad putzen') && au.includes('überfällig') && !rw.includes('Bad putzen'), 'überfällige Aufgabe unter „Deine Aufmerksamkeit ist gefragt“, nicht doppelt'); }
   ok(await page.$eval('#mtHaus details', d => !d.open && d.textContent.includes('1 erledigt')), 'Erledigtes eingeklappt');
   ok(!nk.includes('Elternabend'), 'vergangene Termine nicht in der Übersicht');
   await page.selectOption('#ich', 'alle');
   ok((await page.textContent('#mtKal')).includes('Training') && !(await page.textContent('#hKal')).includes('Training'), 'Termin von heute nur in „Mein Tag“, nicht in „Als Nächstes“');
   ok((await page.textContent('#hKal')).includes('Auswärtsspiel'), '„Als Nächstes“ zeigt kommende Termine');
-  ok(fg.includes('TÜV Camper') && fg.includes('Finn'), 'Fristen und Geburtstage in eigener Karte');
+  ok(fg.includes('TÜV Camper') && !fg.includes('Finn') && (await page.textContent('#hAufL')).includes('Geburtstag Finn'), 'Frist in eigener Karte, Geburtstag mit offenem Geschenk nur unter Aufmerksamkeit');
   await page.screenshot({ path: join(OUT, 'iphone-uebersicht.png'), fullPage: true });
   for (const t of tabs) {
     await page.evaluate(t => document.querySelector(`[data-tab="${t}"]`)?.click(), t);
@@ -242,6 +242,54 @@ try {
   await page.fill('#erfText', 'Sportzeug einpacken'); await page.click('#erfAlsAuf'); await page.waitForTimeout(150);
   { const w = await page.evaluate(() => window.FAKE_CTL.writes.find(x => x[0] === 'aufgaben')); ok(w && w[2].wer === 'finn' && w[2].titel === 'Sportzeug einpacken', 'Finn legt eigene Aufgabe an');
     ok((await page.evaluate(() => window.FAKE_CTL.ki.length)) === 0, 'für Finn wurde keine KI aufgerufen'); }
+  await ctx.close();
+
+  // 7) Phase 3: Cockpit, Regeln, Wochenbericht
+  ({ ctx, page } = await neueSeite(browser));
+  {
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    const auf = () => page.textContent('#hAufL');
+    const knopf = async (text, label) => { const i = await page.$$eval('#hAufL .hw', (l, t) => l.findIndex(x => x.textContent.includes(t)), text); return page.locator('#hAufL .hw').nth(i).locator(`button:text-is("${label}")`); };
+    await page.selectOption('#ich', 'alle'); await page.waitForTimeout(80);
+    let t = await auf();
+    ok(t.includes('Fahrdienst fehlt: Auswärtsspiel') && t.includes('Rechnung Praxis Dr. Beispiel') && t.includes('Klassenarbeit Mathe') && t.includes('Geburtstag Finn') && t.includes('Essen heute und morgen'), 'Aufmerksamkeit: Fahrdienst, Rechnung, Klassenarbeit, Geburtstag, Essen');
+    ok(t.indexOf('Rechnung') < t.indexOf('Essen heute'), 'Dringendes (überfällig) steht vor Hinweisen');
+    await (await knopf('Auswärtsspiel', 'Ich fahre')).click(); await page.waitForTimeout(150);
+    ok((await D('termine', 't2')).fahrt === 'Daniel' && !(await auf()).includes('Fahrdienst fehlt: Auswärtsspiel'), '„Ich fahre“ trägt den Fahrdienst ein, der Hinweis verschwindet');
+    await (await knopf('Klassenarbeit Mathe', 'Lernplan anlegen')).click(); await page.waitForTimeout(150);
+    { const l = await D('aufgaben', 'auto_lernen_t3'); ok(l && l.wer === 'kjell' && l.start === '2026-12-20' && l.kategorie === 'schule' && l.teil.length >= 4, 'Klassenarbeit → Lernplan-Aufgabe für Kjell bis zum Vortag');
+      ok((await auf()).includes('Lernplan steht') && (await page.$$('#hAufL button:text-is("Lernplan anlegen")')).length === 0, 'kein zweiter Lernplan möglich (keine Doppelung)'); }
+    await (await knopf('Geburtstag Finn', 'Geschenk-Aufgabe')).click(); await page.waitForTimeout(150);
+    { const g = await D('aufgaben', 'auto_geschenk_b1_2026'); ok(g && g._sicht === 'personen' && !g._personen.includes('finn') && g._personen.includes('swantje'), 'Geschenk-Aufgabe ist für Finn unsichtbar (Freigabe ohne ihn)'); }
+    // Quelle ändert sich → verknüpfte Aufgabe wandert mit
+    await page.evaluate(() => document.querySelector('[data-tab="kal"]').click()); await page.click('#kFilter [data-f="alle"]');
+    await page.click('#kList .mnu[data-id="t3"]'); await page.click('#menu [data-mi]:text-is("Bearbeiten")'); await page.fill('#kDatum', '2026-12-22'); await page.click('#kSave'); await page.waitForTimeout(250);
+    { const l = await D('aufgaben', 'auto_lernen_t3'); ok(l.start === '2026-12-21' && l.auto.datum === '2026-12-22', 'Termin verschoben → Lernplan-Aufgabe zieht mit'); }
+    await page.evaluate(() => document.querySelector('[data-tab="home"]').click());
+    // Ausblenden und Karten anpassen (pro Person, privat)
+    await (await knopf('Essen heute', '✕')).click(); await page.waitForTimeout(150);
+    { const c = await D('einstellungen', 'cockpit_daniel'); ok(c && c._sicht === 'privat' && Object.keys(c.weg).some(k => k.startsWith('essen_')) && !(await auf()).includes('Essen heute'), 'Hinweis ausgeblendet, privat gespeichert'); }
+    await page.click('#hAnp summary'); await page.uncheck('#hAnpL [data-kk="woche"]'); await page.waitForTimeout(150);
+    ok((await D('einstellungen', 'cockpit_daniel')).aus.includes('woche') && !(await page.isVisible('[data-karte="woche"]')), 'Karte „Die nächsten 7 Tage“ ausblendbar');
+    await page.check('#hAnpL [data-kk="woche"]'); await page.waitForTimeout(150);
+    ok(await page.isVisible('[data-karte="woche"]') && (await page.$$('#hWoche .wvt')).length === 7, '7-Tage-Vorschau wieder da');
+    await page.click('#hAufL .hw .hwgo >> nth=0'); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => !document.getElementById('t-home').hidden) === false, 'Tipp auf einen Hinweis öffnet den Originaleintrag');
+    // Wochenbericht
+    await page.evaluate(() => document.querySelector('[data-tab="woche"]').click()); await page.waitForTimeout(100);
+    { const w = await page.textContent('#wbInhalt'); ok((await page.textContent('#wbLabel')).includes('KW 51') && w.includes('Fahrdienste fehlen') && w.includes('Training') && w.includes('Rechnungen bis') && w.includes('Mögliche gemeinsame Familienzeit') && w.includes('Tag für Tag'), 'Wochenbericht mit Fahrdiensten, Rechnungen, Familienzeit und Tagen'); }
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen im Wochenbericht');
+    await page.screenshot({ path: join(OUT, 'iphone-wochenbericht.png'), fullPage: true });
+  }
+  await ctx.close();
+  ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+  { const t = await page.textContent('#hAufL'); ok(!t.includes('Geburtstag Finn') && !t.includes('Rechnung') && (await page.$$('#hAufL button:text-is("Ich fahre")')).length === 0, 'Finn: kein Hinweis auf eigenes Geschenk, keine Rechnungen, kein „Ich fahre“'); }
+  await ctx.close();
+  ({ ctx, page } = await neueSeite(browser, { zeit: '2026-12-20T10:00:00+01:00' }));
+  ok((await page.textContent('#hAufL')).includes('Wochenbericht für nächste Woche'), 'Sonntag: Hinweis auf den Wochenbericht');
+  await page.evaluate(() => document.querySelector('[data-tab="woche"]').click());
+  ok((await page.textContent('#wbLabel')).includes('KW 52'), 'Sonntag: Wochenbericht zeigt die kommende Woche');
+  await page.screenshot({ path: join(OUT, 'iphone-cockpit-sonntag.png'), fullPage: true });
   await ctx.close();
 
   // 5) iPad und Desktop

@@ -220,27 +220,38 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 .sheet>.erfbox{max-height:92vh;overflow:auto;max-width:640px}
 .evs.aus .evf{opacity:.4;pointer-events:none}
 .erfend{position:sticky;bottom:-20px;background:var(--bg);padding:10px 0;margin-top:6px}
+.hw{align-items:center;gap:6px}.hw .hwgo{flex:1;min-width:0;border:0;background:none;padding:4px 0;justify-content:flex-start;text-align:left;display:block;white-space:normal;min-height:44px}.hw .hwgo b{display:block}.hw .meta{display:block}
+.hw.p1{border-left:4px solid var(--red);padding-left:8px}.hw.p2{border-left:4px solid var(--amb);padding-left:8px}.hw.p3{border-left:4px solid var(--line);padding-left:8px}
+.hwx{min-height:40px;min-width:40px;padding:0;border-radius:999px;color:var(--mut)}
+.wv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wvt{flex-direction:column;gap:2px;padding:6px 2px;min-height:86px;border-radius:12px;white-space:normal;font-size:12px;justify-content:flex-start}
+.wvt.h{border:2px solid var(--pri2)}.wvt b{font-size:17px}.wvd{color:var(--mut)}.wvp{display:flex;gap:2px;min-height:8px}.wvp i{width:8px;height:8px;border-radius:50%}.wvn{color:var(--mut)}.wvx{font-size:10px;font-weight:700;color:var(--red)}.wve{font-size:10px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.wbzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.wbz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.wbz b{font-size:24px;display:block}.wbz span{font-size:13px;color:var(--mut)}.wbz.warn{border-color:var(--red)}.wbz.warn b{color:var(--red)}
+.blink{animation:blink 1.6s}@keyframes blink{0%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--amb) 60%,transparent)}100%{box-shadow:var(--sh)}}
+@media print{.side,.tabbar,.top,.area,.fab,.banner,#wbNav button,#wbDruck,.toast{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}.main{padding:0!important;margin:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div class="app">
-<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
+<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v20</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v21</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
 <section id="t-home" hidden>
 <h1 class="hallo" id="hallo">Moin!</h1><div class="sub" id="hDatum"></div>
 <div class="pers" id="hPers"></div>
+<div class="card hcard" id="hAuf" data-karte="auf" style="margin-top:10px"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Deine Aufmerksamkeit ist gefragt</h2><div id="hAufL"></div></div>
 <div class="card hcard" id="meinTag" style="margin-top:14px;border:2px solid color-mix(in srgb,var(--pri2) 35%,var(--line))"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span><span id="mtTitel">Mein Tag</span></h2><div class="sub" style="margin-bottom:4px">Aufgaben heute</div><div id="mtHaus"></div><div class="sub" style="margin:12px 0 4px">Termine heute</div><div id="mtKal"></div></div>
+<div class="card hcard" data-karte="woche" style="margin-top:14px"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Die nächsten 7 Tage<button data-tab="woche">Wochenbericht</button></h2><div id="hWoche"></div></div>
 <div class="hgrid" style="margin-top:14px">
-<div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Als Nächstes<button data-tab="kal">Kalender</button></h2><div id="hKal"></div></div>
-<div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen<button data-tab="essen">Wochenplan</button></h2><div id="hEssen"></div></div>
-<div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Rest der Woche<button data-tab="haus">Alle Aufgaben</button></h2><div id="hHaus"></div></div>
-<div class="card hcard par" style="flex-direction:column"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essenwünsche<button data-tab="essen">Ansehen</button></h2><div id="hWun"></div></div>
-<div class="card hcard par" style="flex-direction:column"><h2><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Zu bezahlen<button data-tab="rg">Rechnungen</button></h2><div id="hRg"></div></div>
-<div class="card hcard"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Fristen &amp; Geburtstage<button data-tab="geb">Geburtstage</button></h2><div id="hFr"></div></div>
+<div class="card hcard" data-karte="kal"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Als Nächstes<button data-tab="kal">Kalender</button></h2><div id="hKal"></div></div>
+<div class="card hcard" data-karte="essen"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen<button data-tab="essen">Wochenplan</button></h2><div id="hEssen"></div></div>
+<div class="card hcard" data-karte="haus"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Rest der Woche<button data-tab="haus">Alle Aufgaben</button></h2><div id="hHaus"></div></div>
+<div class="card hcard par" style="flex-direction:column" data-karte="wun"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essenwünsche<button data-tab="essen">Ansehen</button></h2><div id="hWun"></div></div>
+<div class="card hcard par" style="flex-direction:column" data-karte="rg"><h2><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Zu bezahlen<button data-tab="rg">Rechnungen</button></h2><div id="hRg"></div></div>
+<div class="card hcard" data-karte="fr"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Fristen &amp; Geburtstage<button data-tab="geb">Geburtstage</button></h2><div id="hFr"></div></div>
 </div>
+<details id="hAnp" style="margin-top:16px"><summary>Übersicht anpassen</summary><div class="card" id="hAnpL"></div></details>
 </section>
 <section id="t-kal" hidden>
 <div class="sh"><h1><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</h1><div class="acts"><button class="pri" data-open="kNeuD">+ Termin</button><button data-open="kIcsD">Import .ics</button></div></div>
@@ -397,6 +408,11 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="row" style="margin-top:8px"><input id="dkSuche" type="search" placeholder="Suchen …" style="max-width:320px"></div>
 <div id="dkList"></div>
 </section>
+<section id="t-woche" hidden>
+<div class="sh"><h1><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</h1><div class="acts"><button id="wbDruck">Drucken / als PDF</button></div></div>
+<div class="row" id="wbNav" style="margin-top:8px;flex-wrap:nowrap"><button id="wbPrev" aria-label="Vorige Woche">‹</button><b id="wbLabel"></b><button id="wbNext" aria-label="Nächste Woche">›</button></div>
+<div id="wbInhalt"></div>
+</section>
 <section id="t-verlauf" hidden>
 <div class="sh"><h1>Zuletzt gelöscht</h1></div>
 <div class="sub" style="margin-top:8px">Gelöschte Einträge der letzten 90 Tage, die du sehen darfst. Ein Tipp auf „Wiederherstellen“ holt sie zurück.</div>
@@ -414,7 +430,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 </section>
 </div></div>
 <nav class="tabbar" aria-label="Schnellzugriff"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mehr</button></nav>
-<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Ablage</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
+<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Ablage</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
 <div id="menu" role="menu" hidden></div>
 <button class="fab" id="fab" data-erf aria-label="Erfassen: Foto, PDF, Text oder Diktat">+</button>
 <div class="sheet" id="erf" hidden role="dialog" aria-modal="true" aria-labelledby="erfH"><div class="erfbox">
@@ -436,8 +452,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=20"></script>
-<script src="store.js?v=20"></script>
+<script src="config.js?v=21"></script>
+<script src="store.js?v=21"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -471,10 +487,10 @@ const setHeute=()=>{$('heute').textContent=dateOf(today).toLocaleDateString('de-
 $('ich').innerHTML='<option value="alle">Alle</option>'+P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');$('ich').value=ich;
 $('ich').onchange=()=>{ich=$('ich').value;try{localStorage.setItem('fam_ich',ich)}catch(e){};kFilt=new Set(ich==='alle'?[]:[ich]);rKal();rHome()};
 // Tabs
-const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Ablage',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
+const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Ablage',woche:'Wochenbericht',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
 let tab='home';try{tab=localStorage.getItem('fam_tab')||'home'}catch(e){}
 const showTab=t=>{if(!TABN[t])t='home';tab=t;document.querySelectorAll('[data-tab]').forEach(b=>{if(!b.classList.contains('logo'))b.setAttribute('aria-current',b.dataset.tab===t?'page':'false')});Object.keys(TABN).forEach(x=>$('t-'+x).hidden=x!==t);
-  $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t}.png)`);if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
+  $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t==='woche'?'kal':t}.png)`);if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();if(t==='woche'&&typeof rWoche==='function')rWoche();$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
   try{localStorage.setItem('fam_tab',t)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);window.scrollTo(0,0);return}
   const o=e.target.closest('[data-open]');if(o){const d=$(o.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
@@ -1040,8 +1056,124 @@ $('wuList').onclick=async e=>{const b=e.target.closest('button[data-wact]');if(!
   if(b.dataset.wact==='nein'){try{await db.doc('wuensche/'+id).update({status:'nein'})}catch(err){fehler(err)}return}
   if(b.dataset.wact==='plan'){try{if(!G.some(g=>g.name.toLowerCase()===w.text.toLowerCase()))await addGericht(w.text,'','');await db.doc('wuensche/'+id).update({status:'geplant'});msg('gMsg','„'+w.text+'“ steht jetzt bei den Gerichten und im Wochenplan auswählbar.')}catch(err){fehler(err)}}};
 
+/* ---------- Cockpit: Regeln, Hinweise, Wochenvorschau ---------- */
+// Jede Regel liefert Hinweise mit stabilem Schlüssel. Aktionen legen Datensätze mit festen IDs an
+// (auto_<regel>_<quelle>), deshalb entstehen auch bei mehrfachem Auslösen keine Doppelungen.
+let EIN=[];
+const COCK=()=>EIN.find(x=>x.id==='cockpit_'+LOGIN)||{};
+const KINDER=['finn','kjell'];
+const tageBis=d=>Math.round((dateOf(d)-dateOf(today))/864e5);
+const inTagen=t=>t<0?(t===-1?'seit gestern':'seit '+(-t)+' Tagen'):t===0?'heute':t===1?'morgen':'in '+t+' Tagen';
+const GESCHENK_FERTIG=['bestellt','gekauft','verpackt','verschenkt'];
+const PACKLISTE=['Ausweise, Reisepässe und Krankenkassenkarten prüfen','Medikamente und Reiseapotheke','Ladekabel und Powerbank','Kleidung und Schlafsachen','Kulturbeutel','Snacks und Getränke für die Fahrt','Pflanzen und Post organisieren','Kühlschrank leeren, Müll raus'];
+const auftragDa=id=>AUF().some(a=>a.id===id);
+async function autoAufgabe(id,d){if(!db)return;if(auftragDa(id)){fehler('Gibt es schon.',true);return}await db.doc('aufgaben/'+id).set({wdh:{art:'einmal'},prio:'normal',teil:[],notiz:'',quelle:'regel',erstellt:Date.now(),...d});fehler('Aufgabe angelegt: '+d.titel,true)}
+function hinweise(){const out=[],mich=w=>ich==='alle'||!w||w===ich,mitMir=l=>ich==='alle'||!(l||[]).length||(l||[]).includes(ich);
+  // 1) Überfällige Aufgaben und Fristen
+  for(const a of AUF()){const{ue,nae}=offen(a);
+    if(a.frist){const o=ue||nae;if(!o||!mich(o.wer))continue;const t=tageBis(o.d);if(t>7)continue;
+      out.push({key:'frist_'+o.key,prio:t<0?1:2,titel:'Frist: '+o.titel,sub:inTagen(t)+(o.wer?' · '+PN(o.wer):''),geh:['haus',`[data-aid="${a.id}"]`],akt:[{t:'Erledigt',erl:o.key}]});continue}
+    if(ue&&mich(ue.wer))out.push({key:'ueber_'+ue.key,prio:1,titel:ue.titel,sub:'überfällig, '+wannText(ue,true)+(ue.wer?' · '+PN(ue.wer):''),geh:['haus',`[data-aid="${a.id}"]`],akt:[{t:'Erledigt',erl:ue.key}]})}
+  // 2) Rechnungen (nur Eltern, die Datenbank liefert sie anderen gar nicht)
+  if(canFix)for(const r of R){if(r.bezahlt||!r.faellig)continue;const t=tageBis(r.faellig);if(t>3)continue;
+    out.push({key:'rg_'+r.id+'_'+r.faellig,prio:t<0?1:2,titel:'Rechnung '+(r.absender||'')+' · '+eur(r.betrag),sub:t<0?'überfällig seit '+dKurz(r.faellig).slice(0,6):'fällig '+inTagen(t),geh:['rg',`[data-r="${r.id}"]`]})}
+  // 3) Fahrdienst fehlt (Handball/Sport der Kinder, nächste 7 Tage)
+  for(const t of T){if(t.belegt||t.art!=='Handball'||t.fahrt||!t.datum||t.datum<today||tageBis(t.datum)>7)continue;const k=(t.wer||[]).filter(w=>KINDER.includes(w));if(!k.length||!mitMir(t.wer)&&!canFix)continue;
+    out.push({key:'fahrt_'+t.id+'_'+t.datum,prio:tageBis(t.datum)<=1?1:2,titel:'Fahrdienst fehlt: '+(t.titel||'Handball'),sub:dateOf(t.datum).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})+(t.von?' '+t.von:'')+' · '+k.map(PN).join(', '),geh:['kal',`[data-swipe="termine/${t.id}"]`],akt:canFix&&LOGIN?[{t:'Ich fahre',f:()=>db.doc('termine/'+t.id).update({fahrt:PN(LOGIN)})}]:[]})}
+  // 4) Klassenarbeiten (14 Tage) mit Lernplan-Vorschlag
+  for(const t of T){if(t.art!=='Klassenarbeit'||!t.datum||t.datum<today)continue;const tg=tageBis(t.datum);if(tg>14||!mitMir(t.wer))continue;const id='auto_lernen_'+t.id,da=auftragDa(id);
+    out.push({key:'ka_'+t.id+'_'+t.datum,prio:tg<=3?1:2,titel:'Klassenarbeit '+(t.fach||t.titel||''),sub:inTagen(tg)+((t.wer||[]).length?' · '+t.wer.map(PN).join(', '):'')+(da?' · Lernplan steht':''),geh:['kal',`[data-swipe="termine/${t.id}"]`],
+      akt:da||tg<2?[]:[{t:'Lernplan anlegen',f:()=>autoAufgabe(id,{titel:'Lernen für '+(t.fach||t.titel||'die Klassenarbeit'),kategorie:'schule',wer:(t.wer||[])[0]||'',start:plusTage(t.datum,-1),prio:'hoch',
+        teil:['Stoff und Aufgabenblätter sammeln','Lernkarten erstellen (Bereich Lernen)','Übungsaufgaben rechnen bzw. Karten üben','Falsche Karten wiederholen','Am Vortag kurz wiederholen, früh schlafen'],auto:{regel:'lernen',quelle:'termine/'+t.id,datum:t.datum,versatz:-1}})}]})}
+  // 5) Geburtstage (14 Tage), Geschenk noch offen. Nie für den eigenen Geburtstag.
+  for(const b of B){const n=nextBd(b.tag);if(!n||n.tage>14||istEigener(b))continue;const g=geschenkVon(b);if(g&&GESCHENK_FERTIG.includes(g.status))continue;const jahr=n.d.getFullYear(),id='auto_geschenk_'+b.id+'_'+jahr,da=auftragDa(id);
+    out.push({key:'geb_'+b.id+'_'+jahr,prio:n.tage<=3?1:2,titel:'Geburtstag '+b.name,sub:inTagen(n.tage)+' · '+(da?'Geschenk-Aufgabe steht':'Geschenk noch offen'),geh:['geb',`[data-b="${b.id}"]`],
+      akt:da||!LOGIN?[]:[{t:'Geschenk-Aufgabe',f:()=>autoAufgabe(id,{titel:'Geschenk für '+b.name+' besorgen',kategorie:'besorgung',wer:LOGIN,start:[today,plusTage(ymd(n.d),-3)].sort()[1],auto:{regel:'geschenk',quelle:'geburtstage/'+b.id,datum:ymd(n.d),versatz:-3},
+        ...(b.person?{_sicht:'personen',_personen:PK.filter(k=>k!==b.person)}:{})})}]})}
+  // 6) Essen heute/morgen nicht geplant (Eltern, nicht im Urlaub)
+  if(canFix){const leer=[today,plusTage(today,1)].filter(d=>!(PL[d]?.gericht||PL[d]?.frei||(URL_.essen!==false&&urlaubAn(d))));
+    if(leer.length)out.push({key:'essen_'+leer.join('_'),prio:3,titel:'Essen '+(leer.length===2?'heute und morgen':leer[0]===today?'heute':'morgen')+' noch nicht geplant',sub:'Wochenplan öffnen',geh:['essen','#wPlan']})}
+  // 7) Urlaub naht: Packliste
+  if(URL_.von&&URL_.von>=today&&tageBis(URL_.von)<=7){const id='auto_packliste_'+URL_.von,da=auftragDa(id)||A.some(a=>a.auto?.regel==='urlaub'&&a.auto.datum===URL_.von);
+    out.push({key:'urlaub_'+URL_.von,prio:2,titel:'Urlaub '+inTagen(tageBis(URL_.von)),sub:da?'Packliste steht':'Packliste und Dokumentencheck vorbereiten',geh:['haus',da?'#aList':'#aUrlD'],
+      akt:da||!LOGIN?[]:[{t:'Packliste anlegen',f:()=>autoAufgabe(id,{titel:'Packen für den Urlaub',kategorie:'reise',wer:LOGIN,start:plusTage(URL_.von,-1),teil:PACKLISTE,auto:{regel:'urlaub',quelle:'einstellungen/urlaub',datum:URL_.von,versatz:-1}})}]})}
+  // 8) Wochenbericht am Wochenende
+  if(wdIdx(today)>=5&&COCK().wochenbericht!==false)out.push({key:'wb_'+plusTage(today,7-wdIdx(today)),prio:2,titel:'Wochenbericht für nächste Woche',sub:'Termine, Fahrdienste, Fristen, Essen, gemeinsame Zeit',geh:['woche','#wbInhalt']});
+  const weg=COCK().weg||{};return out.filter(h=>!(weg[h.key]&&weg[h.key]>=today)).sort((a,b)=>a.prio-b.prio)}
+let HW=[];
+function rCockpit(){
+  const hwZ=(h,i)=>`<div class="hev hw p${h.prio}"><button class="hwgo" data-hw="${i}"><b>${esc(h.titel)}</b><span class="meta">${esc(h.sub)}</span></button>${(h.akt||[]).map((a,j)=>a.erl?`<button class="tb" data-erl="${esc(a.erl)}" aria-pressed="false">${esc(a.t)}</button>`:`<button class="tb" data-hwa="${i}_${j}">${esc(a.t)}</button>`).join('')}<button class="hwx" data-hwx="${i}" aria-label="Ausblenden für 3 Tage">✕</button></div>`;
+  $('hAufL').innerHTML=HW.length?HW.slice(0,6).map(hwZ).join('')+(HW.length>6?`<details class="done-l"><summary>${HW.length-6} weitere</summary>${HW.slice(6).map((h,i)=>hwZ(h,i+6)).join('')}</details>`:'')
+    :'<div class="sub">Gerade ist nichts dringend. Schön!</div>';
+  // Wochenvorschau: heute + 6 Tage
+  const tage=[...Array(7)].map((_,i)=>plusTage(today,i));
+  $('hWoche').innerHTML='<div class="wv">'+tage.map(d=>{const ts=T.filter(t=>t.datum===d&&(ich==='alle'||!(t.wer||[]).length||(t.wer||[]).includes(ich)));const wer=[...new Set(ts.flatMap(t=>(t.wer||[]).length?t.wer:['alle']))];
+    const gb=B.some(b=>{const n=nextBd(b.tag);return n&&ymd(n.d)===d});const ka=ts.some(t=>t.art==='Klassenarbeit');const g=gById(PL[d]?.gericht);
+    return `<button class="wvt${d===today?' h':''}" data-wv="${d}" aria-label="${esc(dLong(d))}: ${ts.length} Termine"><span class="wvd">${esc(dateOf(d).toLocaleDateString('de-DE',{weekday:'short'}))}</span><b>${dateOf(d).getDate()}</b><span class="wvp">${wer.slice(0,4).map(k=>`<i style="background:var(--p-${esc(k)})"></i>`).join('')}</span><span class="wvn">${ts.length?ts.length+' T.':'–'}</span>${gb?'<span class="wvx" title="Geburtstag">Geb.</span>':''}${ka?'<span class="wvx" title="Klassenarbeit">KA</span>':''}${g?`<span class="wve">${esc(g.name.slice(0,14))}</span>`:''}</button>`}).join('')+'</div>';
+  // Karten ein-/ausblenden
+  const aus=new Set(COCK().aus||[]);document.querySelectorAll('#t-home [data-karte]').forEach(k=>k.hidden=aus.has(k.dataset.karte)||(k.classList.contains('par')&&!canFix));
+  $('hAnpL').innerHTML=KARTEN.filter(k=>canFix||!k.par).map(k=>`<label class="chkl"><input type="checkbox" data-kk="${k.k}" ${aus.has(k.k)?'':'checked'}> ${esc(k.n)}</label>`).join('')+`<label class="chkl" style="margin-top:12px"><input type="checkbox" id="hWbOn" ${COCK().wochenbericht!==false?'checked':''}> Am Wochenende auf den Wochenbericht hinweisen</label><div class="sub">Gilt nur für dich (${esc(PN(LOGIN))}) und wird mit deinem Konto gespeichert.</div>`}
+const KARTEN=[{k:'auf',n:'Deine Aufmerksamkeit ist gefragt'},{k:'woche',n:'Wochenvorschau'},{k:'kal',n:'Als Nächstes (Termine)'},{k:'essen',n:'Essen und Einkauf'},{k:'haus',n:'Rest der Woche (Aufgaben)'},{k:'wun',n:'Essenwünsche',par:1},{k:'rg',n:'Zu bezahlen',par:1},{k:'fr',n:'Fristen und Geburtstage'}];
+async function cockSetze(p){if(!db||!LOGIN)return;const c=COCK();const weg={...(c.weg||{})};Object.keys(weg).forEach(k=>{if(weg[k]<today)delete weg[k]});
+  await db.doc('einstellungen/cockpit_'+LOGIN).set({aus:c.aus||[],wochenbericht:c.wochenbericht!==false,...c,weg,...p,_sicht:'privat'})}
+function geh(tab,sel){showTab(tab);if(tab==='kal'&&kFilt.size){kFilt.clear();rKal()}
+  setTimeout(()=>{const el=document.querySelector(sel);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('blink');setTimeout(()=>el.classList.remove('blink'),1800)},80)}
+$('hAufL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.hw){const h=HW[+b.dataset.hw];if(h)geh(...h.geh);return}
+  if(b.dataset.hwx){const h=HW[+b.dataset.hwx];if(h)try{await cockSetze({weg:{...(COCK().weg||{}),[h.key]:plusTage(today,2)}})}catch(err){fehler(err)}return}
+  if(b.dataset.hwa){const[i,j]=b.dataset.hwa.split('_').map(Number);const a=HW[i]?.akt?.[j];if(!a)return;b.disabled=true;try{await a.f()}catch(err){fehler(err)}b.disabled=false}};
+$('hWoche').onclick=e=>{const b=e.target.closest('[data-wv]');if(!b)return;geh('kal','#d-'+b.dataset.wv)};
+$('hAnpL').onchange=async e=>{try{if(e.target.dataset.kk){const aus=new Set(COCK().aus||[]);e.target.checked?aus.delete(e.target.dataset.kk):aus.add(e.target.dataset.kk);await cockSetze({aus:[...aus]})}
+  else if(e.target.id==='hWbOn')await cockSetze({wochenbericht:e.target.checked})}catch(err){fehler(err)}};
+// Verknüpfte Aufgaben nachführen: Ändert sich das Datum der Quelle, wandert die Aufgabe mit,
+// aber nur, wenn ihr Termin nicht von Hand verschoben wurde. Erledigte bleiben unangetastet.
+const autoGetan=new Set();
+function autoSync(){if(!db||!LOGIN)return;for(const a of A){const au=a.auto;if(!au||!au.quelle||!au.datum)continue;let neu=null;
+    if(au.regel==='lernen'){const t=T.find(x=>'termine/'+x.id===au.quelle);neu=t?.datum}
+    else if(au.regel==='urlaub')neu=URL_.von||null;
+    else if(au.regel==='geschenk'){const b=B.find(x=>'geburtstage/'+x.id===au.quelle);const n=b&&nextBd(b.tag);neu=n&&String(n.d.getFullYear())===au.datum.slice(0,4)?ymd(n.d):null}
+    if(!neu||neu===au.datum)continue;const k=a.id+'>'+neu;if(autoGetan.has(k))continue;autoGetan.add(k);
+    if(HD[a.start+'_'+a.id])continue;const p={auto:{...au,datum:neu}};if(a.start===plusTage(au.datum,+au.versatz||0))p.start=plusTage(neu,+au.versatz||0);
+    db.doc('aufgaben/'+a.id).update(p).catch(()=>{})}}
+
+/* ---------- Wochenbericht ---------- */
+let wbOff=null;
+const wbStart=()=>{if(wbOff===null)wbOff=wdIdx(today)>=5?1:0;return plusTage(today,7*wbOff-wdIdx(today))};
+const minuten=s=>{const m=/^(\d\d):(\d\d)$/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+const uhr=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function freieZeit(d){const we=wdIdx(d)>=5,von=we?10*60:17*60,bis=21*60;const ts=T.filter(t=>t.datum===d);
+  if(ts.some(t=>!t.von&&t.art!=='Klassenarbeit'&&!t.belegt&&(t.wer||[]).length>=P.length))return[];
+  const bel=ts.map(t=>{const a=minuten(t.von);if(a===null)return null;const b=minuten(t.bis)??a+90;return[a-(t.fahrt||t.ort?30:0),b+(t.ort?30:0)]}).filter(Boolean).sort((x,y)=>x[0]-y[0]);
+  const frei=[];let c=von;for(const[a,b]of bel){if(a>c&&a-c>=120)frei.push([c,Math.min(a,bis)]);c=Math.max(c,b);if(c>=bis)break}if(bis-c>=120)frei.push([c,bis]);return frei.filter(([a,b])=>b-a>=120)}
+function rWoche(){const mo=wbStart(),tage=[...Array(7)].map((_,i)=>plusTage(mo,i)),so=tage[6];
+  $('wbLabel').textContent='KW '+kw(dateOf(mo)).slice(-2)+' · '+dKurz(mo).slice(0,3)+'–'+dKurz(so).slice(0,6)+(wbOff===0?' · diese':wbOff===1?' · nächste':'');
+  const tw=T.filter(t=>t.datum>=mo&&t.datum<=so).sort((a,b)=>(a.datum+(a.von||'')).localeCompare(b.datum+(b.von||'')));
+  const ka=tw.filter(t=>t.art==='Klassenarbeit'),sport=tw.filter(t=>t.art==='Handball'),fahrt=sport.filter(t=>!t.fahrt&&(t.wer||[]).some(w=>KINDER.includes(w)));
+  const rg=canFix?R.filter(r=>!r.bezahlt&&r.faellig&&r.faellig<=so).sort((a,b)=>a.faellig.localeCompare(b.faellig)):[];
+  const auf=[];for(const a of AUF()){if(a.kategorie==='haushalt'&&!a.frist)continue;const{ue}=offen(a);if(ue)auf.push(ue);vkImBereich(a,mo,so).filter(o=>!erl(o)).forEach(o=>auf.push(o))}
+  const fr=auf.filter(o=>o.a.frist),org=auf.filter(o=>!o.a.frist);
+  const gb=B.map(b=>({b,n:nextBd(b.tag)})).filter(x=>x.n&&ymd(x.n.d)>=mo&&ymd(x.n.d)<=so);
+  const tz=t=>`<span class="t">${esc(t.von||'ganztags')}${t.bis?'–'+esc(t.bis):''}</span>`;
+  const tTitel=t=>t.belegt?'belegt':(t.art==='Klassenarbeit'?'Klassenarbeit '+(t.fach||''):'')+(t.titel?(t.art==='Klassenarbeit'?' · ':'')+t.titel:'');
+  const zeile=t=>`<div class="hev">${tz(t)}<div style="flex:1"><b>${esc(tTitel(t))}</b>${t.ort&&!t.belegt?`<div class="meta">${esc(t.ort)}${t.fahrt?' · fährt: '+esc(t.fahrt):''}</div>`:''}</div><span class="row" style="gap:4px">${(t.wer||[]).map(pchip).join('')||pchip('alle')}</span></div>`;
+  const kurz=d=>dateOf(d).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
+  const zahl=(n,l,warn)=>`<div class="wbz${warn&&n?' warn':''}"><b>${n}</b><span>${l}</span></div>`;
+  let h=`<div class="wbzs">${zahl(tw.filter(t=>!t.belegt).length,'Termine')}${zahl(ka.length,'Klassenarbeiten')}${zahl(fahrt.length,'Fahrdienste fehlen',1)}${canFix?zahl(rg.length,'Rechnungen fällig',1):''}${zahl(fr.length+org.length,'offene Aufgaben')}</div>`;
+  if(fahrt.length)h+=`<div class="card"><h3>Fahrdienste fehlen</h3>${fahrt.map(t=>`<div class="hev"><span class="t" style="color:var(--red);font-weight:700">${esc(kurz(t.datum))}</span><b style="flex:1">${esc(t.titel||'Handball')}${t.von?' · '+esc(t.von):''}</b>${(t.wer||[]).map(pchip).join('')}</div>`).join('')}</div>`;
+  if(ka.length)h+=`<div class="card"><h3>Klassenarbeiten</h3>${ka.map(t=>`<div class="hev"><span class="t">${esc(kurz(t.datum))}</span><b style="flex:1">${esc(t.fach||t.titel||'')}</b>${(t.wer||[]).map(pchip).join('')}</div>`).join('')}</div>`;
+  if(rg.length)h+=`<div class="card"><h3>Rechnungen bis ${esc(kurz(so))}</h3>${rg.map(r=>`<div class="hev"><span class="t" style="${r.faellig<today?'color:var(--red);font-weight:700':''}">${esc(r.faellig<today?'überfällig':kurz(r.faellig))}</span><b style="flex:1">${esc(r.absender||'')}</b><span>${eur(r.betrag)}</span></div>`).join('')}<div class="sub" style="margin-top:4px">Summe ${eur(rg.reduce((s,r)=>s+(+r.betrag||0),0))}</div></div>`;
+  if(fr.length||org.length)h+=`<div class="card"><h3>Fristen und Aufgaben</h3>${[...fr,...org].sort((a,b)=>a.d.localeCompare(b.d)).map(o=>`<div class="hev"><span class="t" style="${o.bis<today?'color:var(--red);font-weight:700':''}">${esc(o.bis<today?'überfällig':kurz(o.d))}</span><b style="flex:1">${esc(o.titel)}</b>${o.a.frist?'<span class="chip">Frist</span>':''}${o.wer?pchip(o.wer):''}</div>`).join('')}</div>`;
+  if(gb.length)h+=`<div class="card"><h3>Geburtstage</h3>${gb.map(({b,n})=>`<div class="hev"><span class="t">${esc(kurz(ymd(n.d)))}</span><b style="flex:1">${esc(b.name)}${n.alter?' wird '+n.alter:''}</b></div>`).join('')}</div>`;
+  const zeit=tage.filter(d=>d>=today).map(d=>({d,f:freieZeit(d)})).filter(x=>x.f.length);
+  h+=`<div class="card"><h3>Mögliche gemeinsame Familienzeit</h3>${zeit.length?zeit.map(x=>`<div class="hev"><span class="t">${esc(kurz(x.d))}</span><b style="flex:1">${x.f.map(([a,b])=>uhr(a)+'–'+uhr(b)).join(', ')}</b></div>`).join(''):'<div class="sub">Keine gemeinsamen freien Abende mit mindestens zwei Stunden gefunden.</div>'}<div class="sub" style="margin-top:4px">Ohne Termine im Kalender, inkl. Belegt-Zeiten und 30 Minuten Fahrt. Werktags 17–21 Uhr, am Wochenende 10–21 Uhr.</div></div>`;
+  h+=`<h2>Tag für Tag</h2>`+tage.filter(d=>d>=today).map(d=>{const ts=tw.filter(t=>t.datum===d),g=gById(PL[d]?.gericht),fr=PL[d]?.frei,gbd=gb.filter(x=>ymd(x.n.d)===d);
+    return `<div class="card wbt"><h3>${esc(dLong(d))}${d===today?' · heute':''}</h3>${ts.map(zeile).join('')||'<div class="sub">Keine Termine.</div>'}${gbd.map(x=>`<div class="hev"><span class="t" style="color:var(--red)">Geb.</span><b style="flex:1">${esc(x.b.name)}</b></div>`).join('')}<div class="meta" style="margin-top:6px">Essen: ${g?esc(g.name):fr?esc(fr):(URL_.essen!==false&&urlaubAn(d)?'Urlaub':'noch offen')}</div></div>`}).join('');
+  $('wbInhalt').innerHTML=h}
+$('wbPrev').onclick=()=>{wbStart();wbOff--;rWoche()};$('wbNext').onclick=()=>{wbStart();wbOff++;rWoche()};$('wbDruck').onclick=()=>window.print();
+
 /* ---------- Übersicht ---------- */
 function rHome(){
+  HW=hinweise();const imHW=new Set(HW.map(h=>h.key));
   const pn=P.find(p=>p.k===ich);$('hallo').textContent=pn?`Moin, ${pn.n}!`:'Moin!';
   $('hDatum').textContent=dateOf(today).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
   $('hPers').innerHTML=[...P,{k:'alle',n:'Alle'}].map(p=>`<button data-ich="${p.k}" aria-pressed="${ich===p.k}">${p.n}</button>`).join('');
@@ -1064,7 +1196,7 @@ function rHome(){
   // Aufgaben: heute fällig in "Mein Tag", Überfälliges und der Rest der Woche darunter, Erledigtes eingeklappt
   const so=sonntag(),fuerMich=o=>ich==='alle'||!o.wer||o.wer===ich,AL=AUF();
   const heute=[],rest=[],hFertig=[];
-  for(const a of AL){if(a.frist)continue;const{ue,nae}=offen(a);if(ue&&fuerMich(ue))rest.push({o:ue,ue:true});
+  for(const a of AL){if(a.frist)continue;const{ue,nae}=offen(a);if(ue&&fuerMich(ue)&&!imHW.has('ueber_'+ue.key))rest.push({o:ue,ue:true});
     if(nae&&fuerMich(nae)){if(nae.d<=today)heute.push(nae);else if(nae.d<=so&&!taeglich(a))rest.push({o:nae})}
     vkImBereich(a,today,today).filter(o=>erl(o)&&fuerMich(o)).forEach(o=>hFertig.push(o))}
   const zeile=(o,lab,farbe)=>{const done=!!erl(o);return `<div class="hev"><span class="t"${farbe?` style="color:${farbe};font-weight:700"`:''}>${esc(lab)}</span><b style="flex:1;${done?'text-decoration:line-through;color:var(--mut)':''}">${esc(o.titel)}</b>${ich==='alle'&&o.wer?pchip(o.wer):''}<button class="tb" data-erl="${esc(o.key)}" aria-pressed="${done}">${done?'Erledigt':'Abhaken'}</button></div>`};
@@ -1074,9 +1206,10 @@ function rHome(){
   $('mtHaus').innerHTML=(heute.length?heute.map(o=>zeile(o,lab(o))).join(''):`<div class="sub">${hFertig.length?'Alles erledigt.':'Heute nichts zu tun.'}</div>`)+(hFertig.length?`<details class="done-l"><summary>${hFertig.length} erledigt</summary>${hFertig.map(o=>zeile(o,lab(o))).join('')}</details>`:'');
   rest.sort((x,y)=>(y.ue?1:0)-(x.ue?1:0)||x.o.d.localeCompare(y.o.d));
   $('hHaus').innerHTML=rest.length?rest.map(r=>zeile(r.o,r.ue?wannText(r.o,true)+', offen':(r.o.flex?'diese Woche':WT[wdIdx(r.o.d)]),r.ue?'var(--red)':'')).join(''):`<div class="sub">Sonst nichts diese Woche${ich!=='alle'?' für '+esc(PN(ich)):''}.</div>`;
-  const fr=AL.filter(a=>a.frist).map(a=>{const{ue,nae}=offen(a),o=ue||nae;return o&&{o,t:Math.round((dateOf(o.d)-dateOf(today))/864e5)}}).filter(x=>x&&x.t<=30).sort((a,b)=>a.t-b.t).slice(0,3);
-  const gb=B.map(b=>({...b,n:nextBd(b.tag)})).filter(b=>b.n&&b.n.tage<=14).sort((a,b)=>a.n.tage-b.n.tage).slice(0,3);
-  $('hFr').innerHTML=(fr.length||gb.length)?fr.map(f=>`<div class="hev"><span class="t" style="color:${f.t<0?'var(--red)':'var(--amb)'}">${f.t<0?'abgelaufen':f.t===0?'heute':'in '+f.t+' Tagen'}</span><b style="flex:1">${esc(f.o.titel)}</b>${f.o.wer?pchip(f.o.wer):''}<button class="tb" data-erl="${esc(f.o.key)}" aria-pressed="false">Erledigt</button></div>`).join('')+gb.map(b=>`<div class="hev"><span class="t" style="color:var(--red)">${b.n.tage===0?'heute':'in '+b.n.tage+' Tagen'}</span><b style="flex:1">${esc(b.name)}</b><span class="sub">Geburtstag</span></div>`).join(''):'<div class="sub">In den nächsten 30 Tagen läuft keine Frist ab, keine Geburtstage in den nächsten 14 Tagen.</div>';
+  const fr=AL.filter(a=>a.frist).map(a=>{const{ue,nae}=offen(a),o=ue||nae;return o&&{o,t:Math.round((dateOf(o.d)-dateOf(today))/864e5)}}).filter(x=>x&&x.t<=30&&!imHW.has('frist_'+x.o.key)).sort((a,b)=>a.t-b.t).slice(0,3);
+  const gb=B.map(b=>({...b,n:nextBd(b.tag)})).filter(b=>b.n&&b.n.tage<=14&&!imHW.has('geb_'+b.id+'_'+b.n.d.getFullYear())).sort((a,b)=>a.n.tage-b.n.tage).slice(0,3);
+  $('hFr').innerHTML=(fr.length||gb.length)?fr.map(f=>`<div class="hev"><span class="t" style="color:${f.t<0?'var(--red)':'var(--amb)'}">${f.t<0?'abgelaufen':f.t===0?'heute':'in '+f.t+' Tagen'}</span><b style="flex:1">${esc(f.o.titel)}</b>${f.o.wer?pchip(f.o.wer):''}<button class="tb" data-erl="${esc(f.o.key)}" aria-pressed="false">Erledigt</button></div>`).join('')+gb.map(b=>`<div class="hev"><span class="t" style="color:var(--red)">${b.n.tage===0?'heute':'in '+b.n.tage+' Tagen'}</span><b style="flex:1">${esc(b.name)}</b><span class="sub">Geburtstag</span></div>`).join(''):'<div class="sub">'+(imHW.size?'Sonst keine Fristen in den nächsten 30 Tagen und keine Geburtstage in den nächsten 14 Tagen.':'In den nächsten 30 Tagen läuft keine Frist ab, keine Geburtstage in den nächsten 14 Tagen.')+'</div>';
+  rCockpit();
 }
 const setIch=k=>{$('ich').value=k;$('ich').dispatchEvent(new Event('change'))};
 $('hPers').onclick=e=>{const b=e.target.closest('[data-ich]');if(b)setIch(b.dataset.ich)};
@@ -1244,7 +1377,7 @@ function tagCheck(){const t=berlinYmd();if(t===today)return;const alt=today;toda
   rAll()}
 setInterval(tagCheck,30e3);['focus','pageshow'].forEach(ev=>window.addEventListener(ev,tagCheck));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tagCheck()});
-function rAll(){rWun();rHome();rKal();rEssen();rEk();rRg();rAkte();rLern();rGeb();rAuf();rDok();rFix()}
+function rAll(){rWun();rHome();rKal();rEssen();rEk();rRg();rAkte();rLern();rGeb();rAuf();rDok();rFix();if(tab==='woche')rWoche();autoSync()}
 rAll();
 (async()=>{
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-blob]');if(b&&assets){const w=window.open('','_blank');try{const u=await assets.url(b.dataset.blob);if(w)w.location=u;else location.href=u}catch(err){if(w)w.close();fehler('Original nicht ladbar: '+(err.message||err))}}
@@ -1280,7 +1413,7 @@ rAll();
     $('aboSave').disabled=false;if(error){msg('aboMsg','Fehler: '+error.message);return}$('aboUrl').value='';$('aboName').value='';msg('aboMsg','Verbunden. Termine erscheinen gleich.');rAbo();ladeBelegt()};
   $('aboList').onclick=async e=>{const b=e.target.closest('[data-abodel]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}await FZ.sb.from('kalender_quellen').delete().eq('id',b.dataset.abodel);rAbo();ladeBelegt()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ladeBelegt()});
-  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>URL_=v.find(x=>x.id==='urlaub')||{});
+  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;URL_=v.find(x=>x.id==='urlaub')||{}});
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
   db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=d.data()||1);rAuf();rHome()},()=>{});sub('gerichte',v=>G=v);sub('wuensche',v=>WU=v);if(canFix){sub('rechnungen',v=>R=v);sub('gesundheit',v=>GD=v)}
@@ -1289,5 +1422,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=20').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=21').catch(()=>{})</script>
 </body></html>
