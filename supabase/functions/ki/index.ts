@@ -52,10 +52,13 @@ Deno.serve(async (req) => {
       const person = m.rolle === "eltern" ? String(body.person || "") : m.person;
       const fach = String(body.fach || "Lernen").slice(0, 40), titel = String(body.titel || "").slice(0, 80);
       const text = String(body.text || "").slice(0, 12000);
+      const klasse = String(body.klasse || "").replace(/[^0-9a-zA-Z ]/g, "").slice(0, 10);
       system = KINDERSCHUTZ;
       prompt = (body.art === "vok"
         ? `Erstelle Vokabel-Lernkarten (Fach: ${fach}). Übernimm ALLE Vokabeln aus den Fotos/dem Text genau so, wie sie dort stehen (Schreibweise nicht verändern). Vorderseite: deutsches Wort/Bedeutung. Rückseite: Wort in der Fremdsprache, bei Verben ggf. Formen aus der Vorlage. Erfinde keine Vokabeln dazu.`
         : `Erstelle Lernkarten (Frage vorne, kurze Antwort hinten) zur Vorbereitung auf eine Klassenarbeit im Fach ${fach}, Thema: ${titel}. Grundlage ist die Checkliste/der Lernstoff in den Fotos bzw. im Text. Decke jeden Punkt der Checkliste mit 1–3 Karten ab, kindgerecht und fachlich korrekt. Bei Rechenthemen konkrete Übungsaufgaben mit Lösung.`)
+        + (body.art === "uebung" ? `\nStatt Wissensfragen: Erstelle Übungsaufgaben zum Selberlösen (vorne die Aufgabe, hinten die Lösung mit kurzem Lösungsweg).` : "")
+        + (klasse ? `\nKlasse: ${klasse}. Passe Sprache, Schwierigkeit und Erklärungen an diese Klassenstufe an.` : "")
         + `\nHöchstens 80 Karten. Antworte NUR mit JSON: {"karten":[{"v":"Vorderseite","h":"Rückseite"}]}` + (text ? "\n\nText:\n" + text : "");
       if (!person) return out({ error: "Für wen?", code: "bad_request" }, 400);
     } else if (body.task === "prompt") {

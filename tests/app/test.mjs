@@ -53,7 +53,7 @@ async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device 
   return { ctx, page };
 }
 const ueberlauf = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'fix', 'verlauf'];
+const tabs = ['home', 'kal', 'essen', 'rg', 'akte', 'lern', 'geb', 'haus', 'doks', 'woche', 'schule', 'fix', 'verlauf'];
 
 const browser = await chromium.launch();
 try {
@@ -334,6 +334,70 @@ try {
     { const t = await D('termine', icsId); ok(t.von === '11:00' && t.fahrt === 'Daniel' && t.notiz === 'Kuchen mitbringen' && Object.keys(await page.evaluate(() => window.FAKE_CTL.docs.termine)).filter(k => k.startsWith('ics_finn_')).length === 1, 'erneuter Import aktualisiert die Zeit, behält Fahrdienst und Notiz, keine Dublette'); }
     await page.click('#kvW'); await page.screenshot({ path: join(OUT, 'iphone-kalender-woche.png'), fullPage: true });
   }
+  await ctx.close();
+
+  // 9) Phase 4b: Schulzentrale und Lernen
+  const VOK = { ls1: { person: 'finn', fach: 'Englisch', titel: 'Unit 3', art: 'vok', karten: [['Hund', 'dog'], ['Katze', 'cat'], ['Haus', 'house'], ['Baum', 'tree'], ['Buch', 'book']].map(([v, h]) => ({ v, h, box: 0 })) } };
+  ({ ctx, page } = await neueSeite(browser, { extra: { lernsets: VOK } }));
+  {
+    const D = (c, id) => page.evaluate(([c, id]) => (window.FAKE_CTL.docs[c] || {})[id], [c, id]);
+    const W = () => page.evaluate(() => window.FAKE_CTL.writes.map(w => [w[0], w[1], w[2]]));
+    await page.evaluate(() => document.querySelector('[data-tab="schule"]').click()); await page.waitForTimeout(100);
+    ok((await page.$$('#sKind button')).length === 2, 'Schule: Eltern wählen Finn oder Kjell');
+    await page.click('#sKind [data-sk="kjell"]');
+    ok((await page.textContent('#sInhalt')).includes('Klassenarbeit Mathe'), 'Klassenarbeit aus dem Kalender erscheint in der Schulzentrale');
+    await page.click('[data-slp="t3"]'); await page.waitForTimeout(250);
+    { const a = await page.evaluate(() => Object.entries(window.FAKE_CTL.docs.aufgaben).filter(([k]) => k.startsWith('auto_lernen_t3')).map(([k, v]) => [k, v.start, v.wer]).sort());
+      ok(a.length === 3 && a.every(x => x[2] === 'kjell') && JSON.stringify(a.map(x => x[1]).sort()) === '["2026-12-18","2026-12-19","2026-12-20"]', 'Lernplan: kurze Einheiten an jedem Tag bis zum Vortag'); }
+    await page.click('[data-slp]').catch(() => {}); ok((await page.textContent('#sInhalt')).includes('Lernplan steht'), 'Lernplan nur einmal');
+    await page.click('#sPlanBtn'); await page.fill('[data-pl="4_1"]', 'Mathe'); await page.fill('[data-pl="0_2"]', 'Englisch'); await page.click('#sPlanBtn'); await page.waitForTimeout(150);
+    ok((await D('schule', 'info_kjell')).plan['4_1'].f === 'Mathe' && (await page.textContent('.splan')).includes('Englisch'), 'Stundenplan speichern und anzeigen');
+    await page.click('summary:text-is("+ Hausaufgabe")'); await page.fill('#sHaT', 'Buch S. 42 Nr. 3'); await page.fill('#sHaF', 'Englisch'); await page.click('#sHaSave'); await page.waitForTimeout(150);
+    { const h = (await W()).find(w => w[0] === 'aufgaben' && w[2] && w[2].typ === 'hausaufgabe'); ok(h && h[2].wer === 'kjell' && h[2].start === '2026-12-19' && (await page.textContent('#sInhalt')).includes('Buch S. 42'), 'Hausaufgabe landet in der gemeinsamen Aufgabenverwaltung'); }
+    await page.click('summary:text-is("+ Klassenarbeit, Test oder Referat")'); await page.selectOption('#sKaTyp', 'Test'); await page.fill('#sKaF', 'Bio'); await page.fill('#sKaT', 'Zelle'); await page.fill('#sKaD', '2027-01-08'); await page.click('#sKaSave'); await page.waitForTimeout(250);
+    { const t = (await W()).find(w => w[0] === 'termine' && w[2] && w[2].fach === 'Bio'); ok(t && t[2].typ === 'Test' && t[2].art === 'Klassenarbeit' && JSON.stringify(t[2].wer) === '["kjell"]', 'Test als Kalendertermin für Kjell');
+      ok(!!(await D('aufgaben', 'auto_lernen_' + t[1])), 'mit Lernplan bis zum Test'); }
+    for (const [n, art, g] of [['2,5', 'Klassenarbeit', '2'], ['1', 'Test', '1']]) { await page.click('#sNoteD summary').catch(() => {}); if (!(await page.isVisible('#sNF'))) await page.click('#sNoteD summary');
+      await page.fill('#sNF', 'Mathe'); await page.fill('#sNN', n); await page.selectOption('#sNArt', art); await page.fill('#sNG', g); await page.click('#sNSave'); await page.waitForTimeout(150); }
+    ok((await page.textContent('#sInhalt')).includes('Ø 2,0'), 'Notenschnitt gewichtet (2,5×2 + 1×1) / 3 = 2,0');
+    ok((await W()).filter(w => w[0] === 'noten').every(w => w[2].person === 'kjell'), 'Noten gehören Kjell (Datenbank zeigt sie nur ihm und den Eltern)');
+    await page.click('summary:text-is("+ Ansprechpartner")'); await page.fill('#sKoN', 'Frau Beispiel'); await page.fill('#sKoR', 'Klassenleitung'); await page.fill('#sKoT', '040 123'); await page.click('#sKoSave'); await page.waitForTimeout(150);
+    ok((await page.textContent('#sInhalt')).includes('Frau Beispiel') && !!(await page.$('#sInhalt a[href="tel:040123"]')), 'Ansprechpartner mit Anruf-Knopf');
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen in der Schulzentrale');
+    await page.screenshot({ path: join(OUT, 'iphone-schule.png'), fullPage: true });
+    // Lernen
+    await page.evaluate(() => document.querySelector('[data-tab="lern"]').click()); await page.waitForTimeout(100);
+    ok((await page.textContent('#lFort')).includes('Fortschritt je Fach') && (await page.textContent('#lFort')).includes('0 von 5'), 'Fortschritt je Fach');
+    const karte = async () => (await page.textContent('#lQuiz .karte')).trim();
+    const loes = v => Object.fromEntries(VOK.ls1.karten.map(c => [c.v, c.h]))[v];
+    await page.click('[data-ls="ls1"] [data-lact="quiz"]');
+    await page.click('[data-qo="modus"] [data-v="tippen"]'); await page.click('[data-qo="richtung"] [data-v="vh"]'); await page.click('[data-q="los"]');
+    let v = await karte(); await page.fill('#qEin', loes(v).toUpperCase() + ' '); await page.click('#qForm button'); await page.waitForTimeout(150);
+    ok((await page.textContent('.qerg')).includes('Richtig'), 'Eintippen: Groß-/Kleinschreibung egal');
+    { const c = (await D('lernsets', 'ls1')).karten.find(c => c.v === v); ok(c.box === 1 && c.f === '2026-12-19' && c.x === false, 'richtig: nächste Wiederholung morgen'); }
+    await page.click('[data-q="weiter"]'); v = await karte(); await page.fill('#qEin', 'falsch'); await page.click('#qForm button'); await page.waitForTimeout(150);
+    { const c = (await D('lernsets', 'ls1')).karten.find(c => c.v === v); ok((await page.textContent('.qerg')).includes(loes(v)) && c.box === 0 && c.x === true, 'falsch: Lösung wird gezeigt, Karte kommt wieder'); }
+    await page.click('[data-q="x"]');
+    await page.click('[data-ls="ls1"] [data-lact="quiz"]'); await page.click('[data-qo="umfang"] [data-v="falsch"]'); await page.click('[data-qo="modus"] [data-v="mc"]'); await page.click('[data-qo="richtung"] [data-v="hv"]'); await page.click('[data-q="los"]');
+    ok((await page.textContent('#lQuiz')).includes('Karte 1 von 1'), 'nur die falsche Karte wird wiederholt');
+    { const en = await karte(), de = VOK.ls1.karten.find(c => c.h === en).v; ok((await page.$$('#lQuiz .mc button')).length === 4, 'Auswahl mit 4 Antworten (Richtung Hinten → Vorne)');
+      await page.click(`#lQuiz .mc button:text-is("${de}")`); await page.waitForTimeout(100); ok(await page.$eval(`#lQuiz .mc button:text-is("${de}")`, b => b.classList.contains('ok')), 'richtige Auswahl grün'); }
+    await page.click('[data-q="weiter"]'); ok((await page.textContent('#lQuiz')).includes('Fertig: 1 von 1'), 'Auswertung');
+    await page.click('[data-q="x"]');
+    await page.click('[data-ls="ls1"] [data-lact="quiz"]'); await page.click('[data-qo="umfang"] [data-v="pruefung"]'); await page.click('[data-qo="modus"] [data-v="mc"]'); await page.click('[data-q="los"]');
+    const vorher = JSON.stringify((await D('lernsets', 'ls1')).karten);
+    for (let i = 0; i < 5; i++) { ok(!(await page.$('#lQuiz .mc button.ok')), i === 0 ? 'Prüfung ohne Rückmeldung zwischendurch' : 'noch keine Rückmeldung'); if (i === 2) ok(JSON.stringify((await D('lernsets', 'ls1')).karten) === vorher, 'Prüfung speichert erst am Ende'); await page.click('#lQuiz .mc button >> nth=0'); await page.waitForTimeout(80); }
+    ok((await page.textContent('#lQuiz')).includes('Prüfung fertig'), 'Prüfungssimulation mit Auswertung');
+    await page.click('[data-q="x"]');
+    await page.click('[data-ls="ls1"] [data-lact="arch"]'); await page.waitForTimeout(150);
+    ok((await D('lernsets', 'ls1')).archiv === true && !(await page.$('#lSets [data-ls="ls1"]')), 'Set archiviert und ausgeblendet');
+    await page.click('[data-larch]'); ok(!!(await page.$('#lSets [data-ls="ls1"]')), 'Archiv zeigt es wieder');
+    await page.screenshot({ path: join(OUT, 'iphone-lernen.png'), fullPage: true });
+  }
+  await ctx.close();
+  ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
+  await page.evaluate(() => document.querySelector('[data-tab="schule"]').click()); await page.waitForTimeout(100);
+  ok((await page.$$('#sKind button')).length === 0 && (await page.textContent('#sInhalt')).includes('Noten sehen nur Finn und die Eltern'), 'Finn sieht nur seine eigene Schulzentrale');
   await ctx.close();
 
   // 5) iPad und Desktop

@@ -234,12 +234,17 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 .kwt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}.kwt.h{border:2px solid var(--pri2)}
 .kwk{border:0;background:none;font-weight:700;justify-content:flex-start;padding:2px 4px;min-height:36px}.kwe{justify-content:flex-start;white-space:normal;text-align:left;font-size:13px;min-height:36px;padding:4px 8px;gap:4px;flex-wrap:wrap}.kwe.konfl{border-color:var(--red)}.kwe .t{font-weight:700}.kwp{display:inline-flex;gap:2px;margin-left:auto}.kwp i{width:8px;height:8px;border-radius:50%}
 .mon button.sel{outline:2px solid var(--pri2)}.frei{margin:6px 0;color:var(--grn)}
+.splan{width:100%;table-layout:fixed;font-size:14px}.splan th,.splan td{padding:6px 4px;text-align:center;overflow:hidden;text-overflow:ellipsis}.splan .h{background:color-mix(in srgb,var(--pri2) 10%,transparent)}.splan input{min-height:36px;padding:4px;font-size:14px;text-align:center}
+.balken{width:90px;height:10px;border-radius:999px;background:var(--soft);overflow:hidden;flex:none}.balken i{display:block;height:100%;background:var(--grn)}
+.mc{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}@media (min-width:600px){.mc{grid-template-columns:1fr 1fr}}.mc button{white-space:normal;min-height:52px}.mc button.ok{background:var(--grn);color:#fff;border-color:var(--grn)}.mc button.no{background:var(--red);color:#fff;border-color:var(--red)}.mc button:disabled{opacity:1}
+.qerg{margin-top:8px;padding:10px 12px;border-radius:12px;text-align:center}.qerg.ok{background:color-mix(in srgb,var(--grn) 15%,var(--card))}.qerg.no{background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.seg button:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div class="app">
-<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
+<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v22</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v23</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
@@ -362,11 +367,12 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <section id="t-lern" hidden>
 <div class="sh"><h1><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</h1><div class="acts"><span class="sub">Karten werden von KI erstellt – bitte kurz prüfen.</span></div></div>
 <div class="card"><h3>Neue Lernkarten</h3>
-<div class="grid" style="margin-top:8px"><div><label>Für</label><select id="lP"></select></div><div><label>Fach</label><input id="lFach" placeholder="z. B. Englisch"></div><div><label>Thema</label><input id="lTitel" placeholder="z. B. Unit 3 Vokabeln"></div><div><label>Art</label><select id="lArt"><option value="vok">Vokabeln</option><option value="frage">Fragen zum Lernstoff</option></select></div></div>
+<div class="grid" style="margin-top:8px"><div><label>Für</label><select id="lP"></select></div><div><label>Fach</label><input id="lFach" placeholder="z. B. Englisch"></div><div><label>Thema</label><input id="lTitel" placeholder="z. B. Unit 3 Vokabeln"></div><div><label>Art</label><select id="lArt"><option value="vok">Vokabeln</option><option value="frage">Fragen zum Lernstoff</option><option value="uebung">Übungsaufgaben mit Lösung</option></select></div></div>
 <label style="margin-top:8px">Fotos vom Vokabelbuch oder der Checkliste der Lehrkraft (mehrere möglich)</label><input type="file" id="lFile" accept="image/*,application/pdf" multiple>
 <label style="margin-top:8px">oder Text einfügen</label><textarea id="lText" placeholder="z. B. Checkliste: Bruchrechnen kürzen, erweitern …"></textarea>
 <div class="row" style="margin-top:8px"><button class="pri" id="lGo">Karten erstellen</button><span class="sub" id="lMsg" aria-live="polite"></span></div></div>
 <div class="row" id="lFilt" style="margin-top:12px"></div>
+<div id="lFort"></div>
 <div class="lcols"><div id="lSets"></div>
 <div id="lQuiz"></div></div>
 </section>
@@ -422,6 +428,11 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="row" style="margin-top:8px"><input id="dkSuche" type="search" placeholder="Suchen …" style="max-width:320px"></div>
 <div id="dkList"></div>
 </section>
+<section id="t-schule" hidden>
+<div class="sh"><h1><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</h1><div class="acts"><button data-tab="lern">Lernkarten</button></div></div>
+<div class="row pers" id="sKind"></div>
+<div id="sInhalt"></div>
+</section>
 <section id="t-woche" hidden>
 <div class="sh"><h1><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</h1><div class="acts"><button id="wbDruck">Drucken / als PDF</button></div></div>
 <div class="row" id="wbNav" style="margin-top:8px;flex-wrap:nowrap"><button id="wbPrev" aria-label="Vorige Woche">‹</button><b id="wbLabel"></b><button id="wbNext" aria-label="Nächste Woche">›</button></div>
@@ -444,7 +455,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 </section>
 </div></div>
 <nav class="tabbar" aria-label="Schnellzugriff"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mehr</button></nav>
-<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Ablage</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
+<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-lern.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Ablage</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
 <div id="menu" role="menu" hidden></div>
 <button class="fab" id="fab" data-erf aria-label="Erfassen: Foto, PDF, Text oder Diktat">+</button>
 <div class="sheet" id="erf" hidden role="dialog" aria-modal="true" aria-labelledby="erfH"><div class="erfbox">
@@ -466,8 +477,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=22"></script>
-<script src="store.js?v=22"></script>
+<script src="config.js?v=23"></script>
+<script src="store.js?v=23"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -501,10 +512,10 @@ const setHeute=()=>{$('heute').textContent=dateOf(today).toLocaleDateString('de-
 $('ich').innerHTML='<option value="alle">Alle</option>'+P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');$('ich').value=ich;
 $('ich').onchange=()=>{ich=$('ich').value;try{localStorage.setItem('fam_ich',ich)}catch(e){};kFilt=new Set(ich==='alle'?[]:[ich]);rKal();rHome()};
 // Tabs
-const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Ablage',woche:'Wochenbericht',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
+const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Ablage',woche:'Wochenbericht',schule:'Schule',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
 let tab='home';try{tab=localStorage.getItem('fam_tab')||'home'}catch(e){}
 const showTab=t=>{if(!TABN[t])t='home';tab=t;document.querySelectorAll('[data-tab]').forEach(b=>{if(!b.classList.contains('logo'))b.setAttribute('aria-current',b.dataset.tab===t?'page':'false')});Object.keys(TABN).forEach(x=>$('t-'+x).hidden=x!==t);
-  $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t==='woche'?'kal':t}.png)`);if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();if(t==='woche'&&typeof rWoche==='function')rWoche();$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
+  $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t==='woche'?'kal':t==='schule'?'lern':t}.png)`);if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();if(t==='woche'&&typeof rWoche==='function')rWoche();if(t==='schule'&&typeof rSchule==='function')rSchule();$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
   try{localStorage.setItem('fam_tab',t)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);window.scrollTo(0,0);return}
   const o=e.target.closest('[data-open]');if(o){const d=$(o.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
@@ -1040,31 +1051,77 @@ $('ekClear').onclick=async()=>{for(const e of EK.filter(e=>e.ok))try{await db.do
 $('ekPlan').onclick=async()=>{const z=new Set();wDays().forEach(d=>{const g=gById(PL[d]?.gericht);if(g)(g.zutaten||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>z.add(x))});for(const t of z)try{await ekAdd(t)}catch(e){fehler(e)}};
 
 /* ---------- Lernen ---------- */
-let LS=[],lF='alle',quiz=null;
+// Karten: v (vorne), h (hinten), box 0–5, f (nächste Wiederholung, Datum), x (zuletzt falsch)
+let LS=[],lF='alle',quiz=null,lArchiv=false;
+const BOXTAGE=[0,1,2,4,7,14];
+const faellig=c=>!c.f||c.f<=today;
 $('lP').innerHTML=P.map(p=>`<option value="${p.k}" ${p.k==='finn'?'selected':''}>${p.n}</option>`).join('');
+const normA=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[.,;:!?"'„“()]/g,' ').replace(/^\s*(to|the|a|an|der|die|das|le|la|les|el)\s+/,'').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+const antwortOk=(ein,soll)=>{const a=normA(ein),alts=String(soll||'').split(/[\/;,]| oder /).map(normA).filter(Boolean);return!!a&&alts.concat(normA(soll)).some(s=>s===a||(s.length>4&&lev(a,s)<=1))};
+function fortschritt(l){const by={};l.forEach(s=>{const k=s.person+'|'+s.fach;const g=by[k]||(by[k]={p:s.person,f:s.fach,n:0,fit:0,due:0});(s.karten||[]).forEach(c=>{g.n++;if((c.box||0)>=3)g.fit++;if(faellig(c))g.due++})});return Object.values(by)}
 function rLern(){
-  $('lFilt').innerHTML=[{k:'alle',n:'Alle'},...P.filter(p=>LS.some(s=>s.person===p.k))].map(p=>`<button data-lf="${p.k}" aria-pressed="${lF===p.k}">${p.n}</button>`).join('');
-  const l=LS.filter(s=>lF==='alle'||s.person===lF).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
-  $('lSets').innerHTML=l.length?l.map(s=>{const k=s.karten||[];const fit=k.filter(c=>(c.box||0)>=3).length;return `<div class="card" data-ls="${esc(s.id)}" data-swipe="lernsets/${esc(s.id)}"><div class="ev"><div style="flex:1"><h3>${esc(s.fach)}: ${esc(s.titel)}</h3><div class="meta">${pchip(s.person)} ${k.length} Karten · ${fit} sitzen sicher</div><div style="margin-top:4px">${k.slice(0,60).map(c=>`<span class="box ${(c.box||0)>=3?'f':''}"></span>`).join('')}</div></div><div class="row"><button class="pri" data-lact="quiz">Abfragen</button><button data-lact="druck">Drucken</button><button data-lact="edit">Karten ansehen</button><button data-lact="del" aria-label="Set löschen">✕</button></div></div>${s.id===lEdit?`<div class="tw" style="margin-top:8px"><table><thead><tr><th>Vorne</th><th>Hinten</th><th></th></tr></thead><tbody>${k.map((c,i)=>`<tr><td><input data-ci="${i}" data-cf="v" value="${esc(c.v)}"></td><td><input data-ci="${i}" data-cf="h" value="${esc(c.h)}"></td><td><button data-cdel="${i}" aria-label="Karte löschen">✕</button></td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:8px"><button data-lact="addk">+ Karte</button><button class="pri" data-lact="savek">Änderungen speichern</button></div></div>`:''}</div>`}).join(''):'<div class="empty">Noch keine Lernkarten. Oben Fotos vom Vokabelbuch oder die Checkliste zur Klassenarbeit einlesen.</div>';
-  if(quiz){const s=LS.find(x=>x.id===quiz.id);const c=s&&s.karten[quiz.q[quiz.i]];
-    $('lQuiz').innerHTML=c?`<div class="card" style="border:2px solid var(--blue)"><div class="row" style="justify-content:space-between"><h3>${esc(s.fach)}: ${esc(s.titel)}</h3><span class="sub">Karte ${quiz.i+1} von ${quiz.q.length} · ${quiz.ok} gewusst</span></div><div class="card karte" id="qKarte" role="button" aria-label="Karte umdrehen">${esc(quiz.flip?c.h:c.v)}</div><div class="sub" style="text-align:center">${quiz.flip?'Rückseite':'Antwort überlegen, dann auf die Karte tippen'}</div><div class="row" style="justify-content:center;margin-top:8px">${quiz.flip?'<button class="not" data-q="0" style="background:var(--red)">Noch nicht</button><button class="pri" data-q="1" style="background:var(--grn);border-color:var(--grn)">Gewusst</button>':''}<button data-q="x">Beenden</button></div></div>`:`<div class="card"><h3>Fertig: ${quiz.ok} von ${quiz.q.length} gewusst.</h3><button data-q="x">Schließen</button></div>`;}
-  else $('lQuiz').innerHTML='';
-}
+  $('lFilt').innerHTML=[{k:'alle',n:'Alle'},...P.filter(p=>LS.some(s=>s.person===p.k))].map(p=>`<button data-lf="${p.k}" aria-pressed="${lF===p.k}">${p.n}</button>`).join('')+(LS.some(s=>s.archiv)?`<button data-larch="1" aria-pressed="${lArchiv}">Archiv (${LS.filter(s=>s.archiv).length})</button>`:'');
+  const l=LS.filter(s=>(lF==='alle'||s.person===lF)&&!!s.archiv===lArchiv).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
+  const fs=fortschritt(LS.filter(s=>(lF==='alle'||s.person===lF)&&!s.archiv));
+  $('lFort').innerHTML=fs.length&&!lArchiv?`<div class="card"><h3>Fortschritt je Fach</h3>${fs.sort((a,b)=>a.p.localeCompare(b.p)||a.f.localeCompare(b.f,'de')).map(g=>`<div class="hev"><span style="flex:1"><b>${esc(g.f)}</b>${lF==='alle'?' '+pchip(g.p):''}<span class="meta">${g.fit} von ${g.n} Karten sitzen${g.due?' · '+g.due+' heute fällig':''}</span></span><span class="balken" aria-hidden="true"><i style="width:${g.n?Math.round(100*g.fit/g.n):0}%"></i></span></div>`).join('')}</div>`:'';
+  $('lSets').innerHTML=l.length?l.map(s=>{const k=s.karten||[];const fit=k.filter(c=>(c.box||0)>=3).length,due=k.filter(faellig).length,fal=k.filter(c=>c.x).length;return `<div class="card" data-ls="${esc(s.id)}" data-swipe="lernsets/${esc(s.id)}"><div class="ev"><div style="flex:1"><h3>${esc(s.fach)}: ${esc(s.titel)}</h3><div class="meta">${pchip(s.person)} ${k.length} Karten · ${fit} sitzen sicher${due?' · '+due+' fällig':''}${fal?' · '+fal+' zuletzt falsch':''}</div><div style="margin-top:4px">${k.slice(0,60).map(c=>`<span class="box ${(c.box||0)>=3?'f':''}"></span>`).join('')}</div></div><div class="row">${s.archiv?'':`<button class="pri" data-lact="quiz">Üben</button>`}<button data-lact="druck">Drucken</button><button data-lact="edit">Karten ansehen</button><button data-lact="arch">${s.archiv?'Zurückholen':'Archivieren'}</button><button data-lact="del" aria-label="Set löschen">✕</button></div></div>${s.id===lEdit?`<div class="tw" style="margin-top:8px"><table><thead><tr><th>Vorne</th><th>Hinten</th><th></th></tr></thead><tbody>${k.map((c,i)=>`<tr><td><input data-ci="${i}" data-cf="v" value="${esc(c.v)}"></td><td><input data-ci="${i}" data-cf="h" value="${esc(c.h)}"></td><td><button data-cdel="${i}" aria-label="Karte löschen">✕</button></td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:8px"><button data-lact="addk">+ Karte</button><button class="pri" data-lact="savek">Änderungen speichern</button></div></div>`:''}</div>`}).join(''):(lArchiv?'<div class="empty">Archiv ist leer.</div>':'<div class="empty">Noch keine Lernkarten. Oben Fotos vom Vokabelbuch oder die Checkliste zur Klassenarbeit einlesen.</div>');
+  rQuiz()}
+function rQuiz(){if(!quiz){$('lQuiz').innerHTML='';return}const s=LS.find(x=>x.id===quiz.id);if(!s){quiz=null;$('lQuiz').innerHTML='';return}
+  if(quiz.start){const k=s.karten||[],due=k.filter(faellig).length,fal=k.filter(c=>c.x).length;
+    $('lQuiz').innerHTML=`<div class="card" style="border:2px solid var(--blue)"><h3>${esc(s.fach)}: ${esc(s.titel)} üben</h3>
+    <label>Was üben?</label><div class="row seg" data-qo="umfang">${[['faellig','Fällige ('+due+')'],['alle','Alle ('+k.length+')'],['falsch','Falsche ('+fal+')'],['pruefung','Prüfung']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${quiz.umfang===v}" ${v==='falsch'&&!fal?'disabled':''}>${n}</button>`).join('')}</div>
+    <label style="margin-top:8px">Wie?</label><div class="row seg" data-qo="modus">${[['karte','Karteikarte'],['tippen','Eintippen'],['mc','Auswahl']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${quiz.modus===v}" ${v==='mc'&&k.length<4?'disabled':''}>${n}</button>`).join('')}</div>
+    <label style="margin-top:8px">Richtung</label><div class="row seg" data-qo="richtung">${[['vh','Vorne → Hinten'],['hv','Hinten → Vorne'],['mix','Gemischt']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${quiz.richtung===v}">${n}</button>`).join('')}</div>
+    ${quiz.umfang==='pruefung'?'<div class="sub" style="margin-top:6px">Prüfung: bis zu 20 Karten ohne Rückmeldung, die Auswertung kommt am Ende.</div>':''}
+    <div class="row" style="margin-top:10px"><button class="pri" data-q="los">Los geht’s</button><button data-q="x">Abbrechen</button></div></div>`;return}
+  const qi=quiz.q[quiz.i];if(qi===undefined){const fal=quiz.falsch.map(i=>s.karten[i]).filter(Boolean);
+    $('lQuiz').innerHTML=`<div class="card" style="border:2px solid var(--blue)"><h3>${quiz.umfang==='pruefung'?'Prüfung fertig':'Fertig'}: ${quiz.ok} von ${quiz.q.length} richtig</h3>${quiz.umfang==='pruefung'?`<p class="sub">${quiz.ok/quiz.q.length>=.8?'Sehr gut vorbereitet.':quiz.ok/quiz.q.length>=.5?'Schon viel geschafft. Die falschen Karten noch einmal üben.':'Noch etwas üben, dann klappt das.'}</p>`:''}${fal.length?`<details${quiz.umfang==='pruefung'?' open':''}><summary>${fal.length} noch nicht gewusst</summary>${fal.map(c=>`<div class="hev"><b style="flex:1">${esc(c.v)}</b><span>${esc(c.h)}</span></div>`).join('')}</details>`:''}<div class="row" style="margin-top:8px">${fal.length?'<button class="pri" data-q="nochmal">Falsche üben</button>':''}<button data-q="x">Schließen</button></div></div>`;return}
+  const c=s.karten[qi],um=quiz.dir[quiz.i],fr=um?c.h:c.v,an=um?c.v:c.h;
+  let body='';
+  if(quiz.modus==='karte')body=`<div class="card karte" id="qKarte" role="button" aria-label="Karte umdrehen">${esc(quiz.flip?an:fr)}</div><div class="sub" style="text-align:center">${quiz.flip?'Rückseite':'Antwort überlegen, dann auf die Karte tippen'}</div><div class="row" style="justify-content:center;margin-top:8px">${quiz.flip?'<button class="not" data-q="0" style="background:var(--red)">Noch nicht</button><button class="pri" data-q="1" style="background:var(--grn);border-color:var(--grn)">Gewusst</button>':''}</div>`;
+  else if(quiz.modus==='tippen')body=`<div class="card karte">${esc(fr)}</div>${quiz.ergebnis?`<div class="qerg ${quiz.ergebnis.ok?'ok':'no'}">${quiz.ergebnis.ok?'Richtig!':'Leider nicht.'} Lösung: <b>${esc(an)}</b>${quiz.ergebnis.ok?'':'<br>Deine Antwort: '+esc(quiz.ergebnis.ein)}</div><div class="row" style="justify-content:center;margin-top:8px">${quiz.ergebnis.ok?'':'<button data-q="recht">Ich hatte recht</button>'}<button class="pri" data-q="weiter">Weiter</button></div>`:`<form id="qForm" class="row" style="margin-top:8px"><input id="qEin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Antwort eintippen" style="flex:1"><button class="pri">Prüfen</button></form>`}`;
+  else{const opt=quiz.opts[quiz.i];body=`<div class="card karte">${esc(fr)}</div><div class="mc">${opt.map((o,j)=>`<button data-mc="${j}" class="${quiz.ergebnis?(o===an?'ok':j===quiz.ergebnis.j?'no':''):''}" ${quiz.ergebnis?'disabled':''}>${esc(o)}</button>`).join('')}</div>${quiz.ergebnis?'<div class="row" style="justify-content:center;margin-top:8px"><button class="pri" data-q="weiter">Weiter</button></div>':''}`}
+  $('lQuiz').innerHTML=`<div class="card" style="border:2px solid var(--blue)"><div class="row" style="justify-content:space-between"><h3>${esc(s.fach)}: ${esc(s.titel)}</h3><span class="sub">Karte ${quiz.i+1} von ${quiz.q.length}${quiz.umfang==='pruefung'?' · Prüfung':' · '+quiz.ok+' richtig'}</span></div>${body}<div class="row" style="justify-content:center;margin-top:8px"><button data-q="x">Beenden</button></div></div>`;
+  if(quiz.modus==='tippen'&&!quiz.ergebnis)setTimeout(()=>$('qEin')?.focus({preventScroll:true}),30)}
 let lEdit='';
-$('lFilt').onclick=e=>{const b=e.target.closest('[data-lf]');if(b){lF=b.dataset.lf;rLern()}};
+$('lFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.larch){lArchiv=!lArchiv;rLern();return}if(b.dataset.lf){lF=b.dataset.lf;rLern()}};
 $('lSets').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;const card=b.closest('[data-ls]');const s=LS.find(x=>x.id===card.dataset.ls);if(!s)return;
-  if(b.dataset.cdel!==undefined){const k=[...s.karten];k.splice(+b.dataset.cdel,1);await db.doc('lernsets/'+s.id).update({karten:k});return}
+  try{if(b.dataset.cdel!==undefined){const k=[...s.karten];k.splice(+b.dataset.cdel,1);await db.doc('lernsets/'+s.id).update({karten:k});return}
   const a=b.dataset.lact;
   if(a==='edit'){lEdit=lEdit===s.id?'':s.id;rLern();return}
   if(a==='addk'){await db.doc('lernsets/'+s.id).update({karten:[...s.karten,{v:'',h:'',box:0}]});return}
   if(a==='savek'){const k=s.karten.map(c=>({...c}));card.querySelectorAll('[data-ci]').forEach(i=>{k[+i.dataset.ci][i.dataset.cf]=i.value.trim().slice(0,300)});await db.doc('lernsets/'+s.id).update({karten:k.filter(c=>c.v||c.h)});lEdit='';return}
+  if(a==='arch'){await db.doc('lernsets/'+s.id).update({archiv:!s.archiv});if(quiz?.id===s.id)quiz=null;return}
   if(a==='del'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}await db.doc('lernsets/'+s.id).delete();return}
-  if(a==='quiz'){const idx=s.karten.map((c,i)=>i).sort((x,y)=>((s.karten[x].box||0)-(s.karten[y].box||0))||Math.random()-.5).slice(0,20);quiz={id:s.id,q:idx,i:0,flip:false,ok:0};rLern();$('lQuiz').scrollIntoView({behavior:'smooth'});return}
-  if(a==='druck')druck(s,b)};
-$('lQuiz').onclick=async e=>{if(!quiz)return;if(e.target.closest('#qKarte')){quiz.flip=!quiz.flip;rLern();return}const b=e.target.closest('button[data-q]');if(!b)return;
-  if(b.dataset.q==='x'){quiz=null;rLern();return}
-  const s=LS.find(x=>x.id===quiz.id);const ci=quiz.q[quiz.i];const k=s.karten.map(c=>({...c}));k[ci].box=b.dataset.q==='1'?Math.min(5,(k[ci].box||0)+1):0;if(b.dataset.q==='1')quiz.ok++;
-  quiz.i++;quiz.flip=false;try{await db.doc('lernsets/'+s.id).update({karten:k})}catch(err){fehler(err)}rLern()};
+  if(a==='quiz'){const k=s.karten||[];quiz={id:s.id,start:true,umfang:k.some(faellig)?'faellig':'alle',modus:'karte',richtung:s.art==='vok'?'mix':'vh'};rQuiz();$('lQuiz').scrollIntoView({behavior:'smooth'});return}
+  if(a==='druck')druck(s,b)}catch(err){fehler(err)}};
+const mische=l=>{const a=[...l];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quizLos(s,idx){const k=s.karten;quiz.start=false;quiz.q=idx;quiz.i=0;quiz.ok=0;quiz.flip=false;quiz.ergebnis=null;quiz.falsch=[];quiz.antw=[];
+  quiz.dir=idx.map(()=>quiz.richtung==='hv'?1:quiz.richtung==='mix'?Math.random()<.5?1:0:0);
+  quiz.opts=idx.map((ci,n)=>{const um=quiz.dir[n],an=um?k[ci].v:k[ci].h;const andere=mische([...new Set(k.filter((_,j)=>j!==ci).map(c=>um?c.v:c.h).filter(x=>x&&x!==an))]).slice(0,3);return mische([an,...andere])});rQuiz()}
+async function quizAntwort(ok){const s=LS.find(x=>x.id===quiz.id);const ci=quiz.q[quiz.i];if(ok)quiz.ok++;else quiz.falsch.push(ci);quiz.antw.push({ci,ok});
+  if(quiz.umfang!=='pruefung'){const k=s.karten.map(c=>({...c}));const c=k[ci];c.box=ok?Math.min(5,(c.box||0)+1):0;c.f=plusTage(today,BOXTAGE[c.box]);c.x=!ok;try{await db.doc('lernsets/'+s.id).update({karten:k})}catch(err){fehler(err)}}}
+async function quizWeiter(){quiz.i++;quiz.flip=false;quiz.ergebnis=null;
+  if(quiz.i>=quiz.q.length&&quiz.umfang==='pruefung'){const s=LS.find(x=>x.id===quiz.id);const k=s.karten.map(c=>({...c}));quiz.antw.forEach(({ci,ok})=>{const c=k[ci];c.box=ok?Math.min(5,(c.box||0)+1):0;c.f=plusTage(today,BOXTAGE[c.box]);c.x=!ok});try{await db.doc('lernsets/'+s.id).update({karten:k})}catch(err){fehler(err)}}
+  rLern()}
+$('lQuiz').onclick=async e=>{if(!quiz)return;const s=LS.find(x=>x.id===quiz.id);if(!s)return;
+  const o=e.target.closest('[data-qo] button');if(o){quiz[o.parentElement.dataset.qo]=o.dataset.v;rQuiz();return}
+  if(e.target.closest('#qKarte')){quiz.flip=!quiz.flip;rQuiz();return}
+  const m=e.target.closest('[data-mc]');if(m&&!quiz.ergebnis){const um=quiz.dir[quiz.i],c=s.karten[quiz.q[quiz.i]],an=um?c.v:c.h;const ok=quiz.opts[quiz.i][+m.dataset.mc]===an;
+    if(quiz.umfang==='pruefung'){await quizAntwort(ok);await quizWeiter();return}quiz.ergebnis={ok,j:+m.dataset.mc};await quizAntwort(ok);rQuiz();return}
+  const b=e.target.closest('button[data-q]');if(!b)return;const q=b.dataset.q;
+  if(q==='x'){quiz=null;rLern();return}
+  if(q==='los'){const k=s.karten.map((c,i)=>({c,i})).filter(x=>x.c.v&&x.c.h);let l=quiz.umfang==='faellig'?k.filter(x=>faellig(x.c)):quiz.umfang==='falsch'?k.filter(x=>x.c.x):k;
+    if(!l.length){fehler('Gerade ist nichts fällig. „Alle“ üben?');return}
+    l=quiz.umfang==='pruefung'?mische(l).slice(0,20):l.sort((x,y)=>((x.c.box||0)-(y.c.box||0))||Math.random()-.5).slice(0,20);quizLos(s,l.map(x=>x.i));return}
+  if(q==='nochmal'){const f=[...new Set(quiz.falsch)];quiz.umfang='falsch';quizLos(s,f);return}
+  if(q==='0'||q==='1'){await quizAntwort(q==='1');await quizWeiter();return}
+  if(q==='recht'){quiz.ok++;quiz.falsch.pop();quiz.antw[quiz.antw.length-1].ok=true;const k=s.karten.map(c=>({...c}));const c=k[quiz.q[quiz.i]];c.box=Math.min(5,(c.box||0)+2);c.f=plusTage(today,BOXTAGE[c.box]);c.x=false;if(quiz.umfang!=='pruefung')try{await db.doc('lernsets/'+s.id).update({karten:k})}catch(err){fehler(err)}await quizWeiter();return}
+  if(q==='weiter'){await quizWeiter();return}};
+$('lQuiz').addEventListener('submit',async e=>{e.preventDefault();if(!quiz||quiz.modus!=='tippen')return;const s=LS.find(x=>x.id===quiz.id);const um=quiz.dir[quiz.i],c=s.karten[quiz.q[quiz.i]],an=um?c.v:c.h;const ein=$('qEin').value;const ok=antwortOk(ein,an);
+  if(quiz.umfang==='pruefung'){await quizAntwort(ok);await quizWeiter();return}quiz.ergebnis={ok,ein};await quizAntwort(ok);rQuiz()});
+
 async function druck(s,b){if(!downloads){b.textContent='Download nicht verfügbar';return}b.disabled=true;
   try{const{PDFDocument,StandardFonts,rgb}=PDFLib;const doc=await PDFDocument.create();const f=await doc.embedFont(StandardFonts.HelveticaBold),fs=await doc.embedFont(StandardFonts.Helvetica);
     const W=595,H=842,M=28,cols=2,rows=4,cw=(W-2*M)/cols,ch=(H-2*M)/rows;
@@ -1080,7 +1137,7 @@ $('lGo').onclick=async()=>{if(!sample){msg('lMsg','Claude ist hier nicht verfüg
   try{let imgs=[],text=txt;for(const f of files.slice(0,6)){if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const i=await pdfInfo(f);text+='\n'+i.text;if(i.img)imgs.push(i.img)}else imgs.push(await toJpeg(f))}
     msg('lMsg','Erstelle Karten …');
     const pr=art==='vok'?`Erstelle Vokabel-Lernkarten für ein Schulkind (Fach: ${fach}). Übernimm ALLE Vokabeln aus den Fotos/dem Text genau so, wie sie dort stehen (Schreibweise nicht verändern). Vorderseite: deutsches Wort/Bedeutung. Rückseite: Wort in der Fremdsprache, bei Verben ggf. Formen aus der Vorlage. Erfinde keine Vokabeln dazu.`:`Erstelle Lernkarten (Frage vorne, kurze Antwort hinten) für ein Schulkind zur Vorbereitung auf eine Klassenarbeit im Fach ${fach}, Thema: ${titel}. Grundlage ist die Checkliste/der Lernstoff in den Fotos bzw. im Text. Decke jeden Punkt der Checkliste mit 1–3 Karten ab, kindgerecht und fachlich korrekt. Bei Rechenthemen konkrete Übungsaufgaben mit Lösung.`;
-    const r=await sample.lernkarten({person,fach,titel,art,text:text.slice(0,12000)},imgs);
+    const r=await sample.lernkarten({person,fach,titel,art,klasse:sInfo(person).klasse||'',text:text.slice(0,12000)},imgs);
     const k=(r?.karten||[]).slice(0,120).map(c=>({v:String(c.v||'').slice(0,300),h:String(c.h||'').slice(0,300),box:0})).filter(c=>c.v&&c.h);
     if(!k.length)throw new Error('keine Karten erkannt');
     await db.collection('lernsets').add({person,fach:fach.slice(0,40),titel:titel.slice(0,80),art,karten:k,erstellt:Date.now()});
@@ -1119,6 +1176,65 @@ $('wuList').onclick=async e=>{const b=e.target.closest('button[data-wact]');if(!
   if(b.dataset.wact==='nein'){try{await db.doc('wuensche/'+id).update({status:'nein'})}catch(err){fehler(err)}return}
   if(b.dataset.wact==='plan'){try{if(!G.some(g=>g.name.toLowerCase()===w.text.toLowerCase()))await addGericht(w.text,'','');await db.doc('wuensche/'+id).update({status:'geplant'});msg('gMsg','„'+w.text+'“ steht jetzt bei den Gerichten und im Wochenplan auswählbar.')}catch(err){fehler(err)}}};
 
+/* ---------- Schulzentrale (Finn, Kjell) ---------- */
+let SCH=[],NO=[],sKind='';
+const SKINDER=()=>canFix?KINDER:KINDER.filter(k=>k===LOGIN);
+const sInfo=k=>SCH.find(x=>x.id==='info_'+k)||{};
+const WTK=['Mo','Di','Mi','Do','Fr'];
+const NOTART={Klassenarbeit:2,Test:1,'Mündlich':1,Referat:1,Sonstiges:1};
+let sPlanEdit=false;
+function lernplanAnlegen(t){const fach=t.fach||t.titel||'Klassenarbeit',wer=(t.wer||[])[0]||'',rest=Math.max(0,Math.min(5,tageBis(t.datum)-1));
+  const SCHRITTE=['Stoff sammeln und Lernkarten erstellen','Lernkarten üben (20 Minuten)','Übungsaufgaben rechnen bzw. schreiben','Falsche Karten wiederholen','Prüfungssimulation im Bereich Lernen'];
+  const wahl=rest>=5?[0,1,2,3,4]:rest===4?[0,1,3,4]:rest===3?[0,1,4]:rest===2?[0,4]:rest===1?[0]:[];
+  const jobs=wahl.map((si,i)=>{const d=plusTage(t.datum,-(wahl.length+1)+i);return['auto_lernen_'+t.id+'_'+(i+1),{titel:fach+': '+SCHRITTE[si],kategorie:'schule',wer,start:d,prio:'normal',teil:[],auto:{regel:'lernen',quelle:'termine/'+t.id,datum:t.datum,versatz:-(wahl.length+1)+i}}]});
+  jobs.push(['auto_lernen_'+t.id,{titel:'Lernen für '+fach,kategorie:'schule',wer,start:plusTage(t.datum,-1),prio:'hoch',teil:['Stoff und Aufgabenblätter sammeln','Lernkarten erstellen (Bereich Lernen)','Übungsaufgaben rechnen bzw. Karten üben','Falsche Karten wiederholen','Am Vortag kurz wiederholen, früh schlafen'],
+    notiz:'Lernplan bis '+dKurz(t.datum)+(wahl.length?': '+wahl.length+' kurze Lerneinheiten vorher.':'.')+' Lieber jeden Tag ein bisschen als alles am Ende.',auto:{regel:'lernen',quelle:'termine/'+t.id,datum:t.datum,versatz:-1}}]);
+  return(async()=>{let n=0;for(const[id,d]of jobs){if(auftragDa(id))continue;await db.doc('aufgaben/'+id).set({wdh:{art:'einmal'},quelle:'regel',erstellt:Date.now(),...d});n++}fehler(n?'Lernplan angelegt: '+n+' Aufgabe'+(n===1?'':'n'):'Lernplan gibt es schon.',true)})()}
+const notenSchnitt=l=>{const g=l.reduce((s,n)=>s+(+n.gewicht||1),0);return g?l.reduce((s,n)=>s+(+n.note)*(+n.gewicht||1),0)/g:null};
+function rSchule(){const ks=SKINDER();if(!ks.length){$('sKind').innerHTML='';$('sInhalt').innerHTML='<div class="empty">Die Schulzentrale ist für Finn und Kjell.</div>';return}
+  if(!ks.includes(sKind))sKind=ks.includes(ich)?ich:ks[0];
+  $('sKind').innerHTML=ks.length>1?ks.map(k=>`<button data-sk="${k}" aria-pressed="${sKind===k}">${PN(k)}</button>`).join(''):'';
+  const inf=sInfo(sKind),pl=inf.plan||{},maxS=Math.max(6,...Object.keys(pl).map(k=>+k.split('_')[1]||0));
+  const wd=wdIdx(today);
+  const plan=`<div class="tw"><table class="splan"><thead><tr><th></th>${WTK.map((t,i)=>`<th${i===wd?' class="h"':''}>${t}</th>`).join('')}</tr></thead><tbody>${[...Array(sPlanEdit?Math.min(10,maxS+2):maxS)].map((_,s)=>`<tr><th>${s+1}.</th>${WTK.map((_,d)=>{const c=pl[d+'_'+(s+1)]||{};return `<td${d===wd?' class="h"':''}>${sPlanEdit?`<input data-pl="${d}_${s+1}" value="${esc(c.f||'')}" aria-label="${WTK[d]} ${s+1}. Stunde" maxlength="20">`:esc(c.f||'')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // Hausaufgaben (gemeinsame Aufgabenverwaltung)
+  const ha=AUF().filter(a=>a.kategorie==='schule'&&a.typ==='hausaufgabe'&&a.wer===sKind).map(a=>({a,o:offen(a)})).filter(x=>x.o.ue||x.o.nae).map(x=>x.o.ue||x.o.nae).sort((a,b)=>a.d.localeCompare(b.d));
+  const kas=T.filter(t=>t.art==='Klassenarbeit'&&(t.wer||[]).includes(sKind)).sort((a,b)=>a.datum.localeCompare(b.datum));const kNeu=kas.filter(t=>t.datum>=today),kAlt=kas.filter(t=>t.datum<today).reverse().slice(0,10);
+  const kaZ=t=>{const lp=auftragDa('auto_lernen_'+t.id),n=NO.find(x=>x.termin===t.id);return `<div class="hev"><span class="t">${esc(dateOf(t.datum).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'}))}</span><div style="flex:1"><b>${esc((t.typ||'Klassenarbeit')+' '+(t.fach||''))}</b>${t.titel?`<div class="meta">${esc(t.titel)}</div>`:''}</div>${t.datum>=today?(lp?'<span class="chip">Lernplan steht</span>':`<button class="tb" data-slp="${esc(t.id)}">Lernplan</button>`):n?`<span class="chip">Note ${esc(String(n.note).replace('.',','))}</span>`:`<button class="tb" data-snote="${esc(t.id)}">Note</button>`}</div>`};
+  // Noten je Fach, gewichtet (nur das Kind selbst und die Eltern sehen sie)
+  const nl=NO.filter(n=>n.person===sKind),fae=[...new Set(nl.map(n=>n.fach))].sort((a,b)=>a.localeCompare(b,'de'));
+  const noten=fae.length?fae.map(f=>{const l=nl.filter(n=>n.fach===f).sort((a,b)=>(a.datum||'').localeCompare(b.datum||''));const s=notenSchnitt(l);
+    return `<details class="dx"><summary>${esc(f)}<span class="chip">Ø ${s?s.toFixed(1).replace('.',','):'–'}</span><span class="meta">${l.length} Note${l.length===1?'':'n'}</span></summary>${l.map(n=>`<div class="hev" data-swipe="noten/${esc(n.id)}"><span class="t">${esc(dKurz(n.datum).slice(0,6))}</span><b style="flex:1">${esc(n.art)}${n.thema?' · '+esc(n.thema):''}</b><span class="sub">×${esc(String(n.gewicht||1))}</span><b>${esc(String(n.note).replace('.',','))}</b></div>`).join('')}</details>`}).join(''):'<div class="sub">Noch keine Noten eingetragen.</div>';
+  const kon=SCH.filter(x=>x.typ==='kontakt'&&x.kind===sKind);
+  const doks=(typeof DK!=='undefined'?DK:[]).filter(x=>x.kategorie==='Schule'&&(!x.person||x.person===sKind)).slice(0,10);
+  $('sInhalt').innerHTML=`<div class="card"><div class="row"><label for="sKl" style="margin:0">Klasse</label><input id="sKl" value="${esc(inf.klasse||'')}" placeholder="z. B. 8b" style="width:90px"><button id="sKlSave">Speichern</button><span class="sub">Die KI passt Lernkarten und Übungsaufgaben an die Klassenstufe an.</span></div></div>
+  <h2>Stundenplan <button class="tb" id="sPlanBtn">${sPlanEdit?'Fertig':'Bearbeiten'}</button></h2>${Object.keys(pl).length||sPlanEdit?plan:'<div class="sub">Noch kein Stundenplan. „Bearbeiten“ antippen und Fächer eintragen.</div>'}
+  <h2>Hausaufgaben</h2>${ha.map(o=>aZeile(o,o.bis<today)).join('')||'<div class="sub">Keine offenen Hausaufgaben.</div>'}
+  <details><summary>+ Hausaufgabe</summary><div class="card"><div class="grid"><div><label for="sHaT">Was</label><input id="sHaT" placeholder="z. B. Buch S. 42 Nr. 3"></div><div><label for="sHaF">Fach</label><input id="sHaF" list="sFaecher"></div><div><label for="sHaD">Bis</label><input id="sHaD" type="date" value="${plusTage(today,1)}"></div></div><div class="row" style="margin-top:8px"><button class="pri" id="sHaSave">Speichern</button></div></div></details>
+  <h2>Klassenarbeiten, Tests, Referate</h2>${kNeu.map(kaZ).join('')||'<div class="sub">Nichts angekündigt.</div>'}${kAlt.length?`<details class="done-l"><summary>Vergangene (${kAlt.length})</summary>${kAlt.map(kaZ).join('')}</details>`:''}
+  <details><summary>+ Klassenarbeit, Test oder Referat</summary><div class="card"><div class="grid"><div><label for="sKaTyp">Art</label><select id="sKaTyp"><option>Klassenarbeit</option><option>Test</option><option>Referat</option></select></div><div><label for="sKaF">Fach</label><input id="sKaF" list="sFaecher"></div><div><label for="sKaT">Thema</label><input id="sKaT" placeholder="z. B. Bruchrechnung"></div><div><label for="sKaD">Datum</label><input id="sKaD" type="date"></div></div><label class="chkl"><input type="checkbox" id="sKaLp" checked> Lernplan bis dahin anlegen</label><div class="row" style="margin-top:8px"><button class="pri" id="sKaSave">Speichern</button></div></div></details>
+  <h2>Noten</h2>${noten}
+  <details id="sNoteD"><summary>+ Note eintragen</summary><div class="card"><div class="grid"><div><label for="sNF">Fach</label><input id="sNF" list="sFaecher"></div><div><label for="sNN">Note (1–6, z. B. 2,5)</label><input id="sNN" inputmode="decimal"></div><div><label for="sNArt">Art</label><select id="sNArt">${Object.keys(NOTART).map(a=>`<option>${a}</option>`).join('')}</select></div><div><label for="sNG">Gewichtung</label><input id="sNG" type="number" min="0.5" max="5" step="0.5" value="2"></div><div><label for="sND">Datum</label><input id="sND" type="date" value="${today}"></div><div><label for="sNT">Thema (optional)</label><input id="sNT"></div></div><input type="hidden" id="sNTermin"><div class="row" style="margin-top:8px"><button class="pri" id="sNSave">Speichern</button><span class="sub">Noten sehen nur ${esc(PN(sKind))} und die Eltern.</span></div></div></details>
+  <h2>Ansprechpartner</h2>${kon.map(c=>`<div class="hev" data-swipe="schule/${esc(c.id)}"><div style="flex:1"><b>${esc(c.name)}</b><div class="meta">${esc(c.rolle||'')}</div></div>${c.tel?`<a class="btn" href="tel:${esc(c.tel.replace(/[^+\d]/g,''))}">Anrufen</a>`:''}${/^[^@\s]+@[^@\s]+$/.test(c.mail||'')?`<a class="btn" href="mailto:${esc(c.mail)}">E-Mail</a>`:''}</div>`).join('')||'<div class="sub">Noch keine Ansprechpartner.</div>'}
+  <details><summary>+ Ansprechpartner</summary><div class="card"><div class="grid"><div><label for="sKoN">Name</label><input id="sKoN"></div><div><label for="sKoR">Rolle</label><input id="sKoR" placeholder="z. B. Klassenleitung, Mathe"></div><div><label for="sKoT">Telefon</label><input id="sKoT" inputmode="tel"></div><div><label for="sKoM">E-Mail</label><input id="sKoM" inputmode="email"></div></div><div class="row" style="margin-top:8px"><button class="pri" id="sKoSave">Speichern</button></div></div></details>
+  <h2>Elternbriefe und Unterlagen</h2>${doks.map(x=>`<div class="hev"><div style="flex:1"><b>${esc(x.name||'Dokument')}</b><div class="meta">${x.erstellt?esc(dKurz(berlinYmd(x.erstellt))):''}</div></div><button data-dok="${esc(x.id)}">Öffnen</button></div>`).join('')||'<div class="sub">Schul-Dokumente aus „Erfassen“ (Kategorie Schule) erscheinen hier.</div>'}
+  <datalist id="sFaecher">${[...new Set([...Object.values(pl).map(c=>c.f),...nl.map(n=>n.fach),'Deutsch','Mathe','Englisch'].filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist>`}
+const sv=id=>($(id)?.value||'').trim();
+$('sKind').onclick=e=>{const b=e.target.closest('[data-sk]');if(b){sKind=b.dataset.sk;sPlanEdit=false;rSchule()}};
+$('sInhalt').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;
+  try{if(b.id==='sPlanBtn'){if(sPlanEdit){const plan={};document.querySelectorAll('#sInhalt [data-pl]').forEach(i=>{const v=i.value.trim().slice(0,20);if(v)plan[i.dataset.pl]={f:v}});await db.doc('schule/info_'+sKind).set({...sInfo(sKind),plan,kind:sKind})}sPlanEdit=!sPlanEdit;rSchule();return}
+    if(b.id==='sKlSave'){await db.doc('schule/info_'+sKind).set({...sInfo(sKind),kind:sKind,klasse:sv('sKl').slice(0,10)});fehler('Klasse gespeichert.',true);return}
+    if(b.id==='sHaSave'){const t=sv('sHaT');if(!t){fehler('Bitte eintragen, was zu tun ist.');return}await db.collection('aufgaben').add({titel:(sv('sHaF')?sv('sHaF')+': ':'')+t.slice(0,120),fach:sv('sHaF').slice(0,40),typ:'hausaufgabe',kategorie:'schule',wer:sKind,wdh:{art:'einmal'},start:$('sHaD').value||plusTage(today,1),prio:'normal',teil:[],quelle:'manuell',erstellt:Date.now()});fehler('Hausaufgabe gespeichert.',true);return}
+    if(b.id==='sKaSave'){const d=$('sKaD').value,f=sv('sKaF');if(!d||!f){fehler('Bitte Fach und Datum angeben.');return}const ref=await db.collection('termine').add({titel:sv('sKaT').slice(0,160),art:'Klassenarbeit',typ:$('sKaTyp').value,fach:f.slice(0,40),datum:d,von:'',bis:'',ort:'',fahrt:'',notiz:'',wer:[sKind],erstellt:Date.now()});
+      if($('sKaLp').checked&&tageBis(d)>=1)await lernplanAnlegen({id:ref.id,datum:d,fach:f,titel:sv('sKaT'),wer:[sKind]});else fehler('Gespeichert.',true);return}
+    if(b.dataset.slp){const t=T.find(x=>x.id===b.dataset.slp);if(t)await lernplanAnlegen(t);return}
+    if(b.dataset.snote){const t=T.find(x=>x.id===b.dataset.snote);if(!t)return;$('sNoteD').open=true;$('sNF').value=t.fach||'';$('sNArt').value=NOTART[t.typ]?t.typ:'Klassenarbeit';$('sNG').value=NOTART[t.typ]||2;$('sND').value=t.datum;$('sNT').value=t.titel||'';$('sNTermin').value=t.id;$('sNN').focus();return}
+    if(b.id==='sNSave'){const n=parseFloat(sv('sNN').replace(',','.'));if(!sv('sNF')||!(n>=1&&n<=6)){fehler('Bitte Fach und eine Note zwischen 1 und 6 angeben.');return}
+      await db.collection('noten').add({person:sKind,fach:sv('sNF').slice(0,40),note:Math.round(n*100)/100,art:$('sNArt').value,gewicht:Math.max(.5,Math.min(5,+$('sNG').value||1)),datum:$('sND').value||today,thema:sv('sNT').slice(0,80),termin:$('sNTermin').value||'',erstellt:Date.now()});fehler('Note gespeichert.',true);return}
+    if(b.id==='sKoSave'){if(!sv('sKoN')){fehler('Bitte einen Namen angeben.');return}await db.collection('schule').add({typ:'kontakt',kind:sKind,name:sv('sKoN').slice(0,80),rolle:sv('sKoR').slice(0,80),tel:sv('sKoT').slice(0,40),mail:sv('sKoM').slice(0,120),erstellt:Date.now()});fehler('Gespeichert.',true);return}
+  }catch(err){fehler(err)}};
+$('sInhalt').onchange=e=>{if(e.target.id==='sNArt')$('sNG').value=NOTART[e.target.value]||1};
+
 /* ---------- Cockpit: Regeln, Hinweise, Wochenvorschau ---------- */
 // Jede Regel liefert Hinweise mit stabilem Schlüssel. Aktionen legen Datensätze mit festen IDs an
 // (auto_<regel>_<quelle>), deshalb entstehen auch bei mehrfachem Auslösen keine Doppelungen.
@@ -1146,8 +1262,7 @@ function hinweise(){const out=[],mich=w=>ich==='alle'||!w||w===ich,mitMir=l=>ich
   // 4) Klassenarbeiten (14 Tage) mit Lernplan-Vorschlag
   for(const t of T){if(t.art!=='Klassenarbeit'||!t.datum||t.datum<today)continue;const tg=tageBis(t.datum);if(tg>14||!mitMir(t.wer))continue;const id='auto_lernen_'+t.id,da=auftragDa(id);
     out.push({key:'ka_'+t.id+'_'+t.datum,prio:tg<=3?1:2,titel:'Klassenarbeit '+(t.fach||t.titel||''),sub:inTagen(tg)+((t.wer||[]).length?' · '+t.wer.map(PN).join(', '):'')+(da?' · Lernplan steht':''),geh:['kal',`[data-swipe="termine/${t.id}"]`],
-      akt:da||tg<2?[]:[{t:'Lernplan anlegen',f:()=>autoAufgabe(id,{titel:'Lernen für '+(t.fach||t.titel||'die Klassenarbeit'),kategorie:'schule',wer:(t.wer||[])[0]||'',start:plusTage(t.datum,-1),prio:'hoch',
-        teil:['Stoff und Aufgabenblätter sammeln','Lernkarten erstellen (Bereich Lernen)','Übungsaufgaben rechnen bzw. Karten üben','Falsche Karten wiederholen','Am Vortag kurz wiederholen, früh schlafen'],auto:{regel:'lernen',quelle:'termine/'+t.id,datum:t.datum,versatz:-1}})}]})}
+      akt:da||tg<2?[]:[{t:'Lernplan anlegen',f:()=>lernplanAnlegen(t)}]})}
   // 5) Geburtstage (14 Tage), Geschenk noch offen. Nie für den eigenen Geburtstag.
   for(const b of B){const n=nextBd(b.tag);if(!n||n.tage>14||istEigener(b))continue;const g=geschenkVon(b);if(g&&GESCHENK_FERTIG.includes(g.status))continue;const jahr=n.d.getFullYear(),id='auto_geschenk_'+b.id+'_'+jahr,da=auftragDa(id);
     out.push({key:'geb_'+b.id+'_'+jahr,prio:n.tage<=3?1:2,titel:'Geburtstag '+b.name,sub:inTagen(n.tage)+' · '+(da?'Geschenk-Aufgabe steht':'Geschenk noch offen'),geh:['geb',`[data-b="${b.id}"]`],
@@ -1429,7 +1544,7 @@ async function erfUebernehmen(btn){const r=ERF.res;const idx=[...$('erfVorschau'
   catch(err){msg('erfMsg2',fehlerText(err)+(fertig.length?' (bereits gespeichert: '+fertig.join(', ')+')':''));btn.disabled=false}}
 
 /* ---------- Zuletzt gelöscht (Änderungsverlauf, 90 Tage) ---------- */
-const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',gesundheit:'Diagnose',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten'};
+const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',gesundheit:'Diagnose',noten:'Note',schule:'Schul-Eintrag',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten'};
 const VT=(c,d)=>c==='rechnungen'?(d.absender||'Rechnung')+(d.betrag?' · '+eur(d.betrag):''):c==='lernsets'?(d.fach||'')+': '+(d.titel||''):(d.titel||d.text||d.name||d.was||d.empfaenger||d.idee||'(ohne Titel)');
 async function rVerlauf(){if(!db||!window.FZ)return;$('vList').innerHTML='<div class="sub">Lade …</div>';
   const{data,error}=await FZ.sb.from('docs_verlauf').select('nr,coll,id,data_alt,von,zeit').eq('aktion','delete').in('coll',Object.keys(VN)).order('zeit',{ascending:false}).limit(80);
@@ -1449,7 +1564,7 @@ function tagCheck(){const t=berlinYmd();if(t===today)return;const alt=today;toda
 setInterval(tagCheck,30e3);['focus','pageshow'].forEach(ev=>window.addEventListener(ev,tagCheck));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tagCheck()});
 setInterval(()=>{if(tab==='home'&&db)rHome()},60e3);
-function rAll(){rWun();rHome();rKal();rEssen();rEk();rRg();rAkte();rLern();rGeb();rAuf();rDok();rFix();if(tab==='woche')rWoche();autoSync()}
+function rAll(){rWun();rHome();rKal();rEssen();rEk();rRg();rAkte();rLern();rGeb();rAuf();rDok();rFix();if(tab==='woche')rWoche();if(tab==='schule')rSchule();autoSync()}
 rAll();
 (async()=>{
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-blob]');if(b&&assets){const w=window.open('','_blank');try{const u=await assets.url(b.dataset.blob);if(w)w.location=u;else location.href=u}catch(err){if(w)w.close();fehler('Original nicht ladbar: '+(err.message||err))}}
@@ -1485,7 +1600,7 @@ rAll();
     $('aboSave').disabled=false;if(error){msg('aboMsg','Fehler: '+error.message);return}$('aboUrl').value='';$('aboName').value='';msg('aboMsg','Verbunden. Termine erscheinen gleich.');rAbo();ladeBelegt()};
   $('aboList').onclick=async e=>{const b=e.target.closest('[data-abodel]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}await FZ.sb.from('kalender_quellen').delete().eq('id',b.dataset.abodel);rAbo();ladeBelegt()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ladeBelegt()});
-  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;URL_=v.find(x=>x.id==='urlaub')||{}});
+  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('schule',v=>SCH=v);sub('noten',v=>NO=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;URL_=v.find(x=>x.id==='urlaub')||{}});
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
   db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=d.data()||1);rAuf();rHome()},()=>{});sub('gerichte',v=>G=v);sub('wuensche',v=>WU=v);if(canFix){sub('rechnungen',v=>R=v);sub('gesundheit',v=>GD=v)}
@@ -1494,5 +1609,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=22').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=23').catch(()=>{})</script>
 </body></html>
