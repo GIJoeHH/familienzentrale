@@ -11,7 +11,7 @@ create or replace function pg_temp.ok(bed boolean, text text) returns void langu
 begin if bed is not true then raise exception 'FEHLER: %', text; end if; raise notice 'ok: %', text; end $$;
 
 -- Migration selbst (als Admin)
-select pg_temp.ok((select count(*) from docs_sicherung_20261218) = 11, 'Sicherungskopie mit allen 11 Datensätzen');
+select pg_temp.ok((select count(*) from docs_sicherung_20261218) = 18, 'Sicherungskopie mit allen 18 Datensätzen');
 select pg_temp.ok(not exists(select 1 from docs where coll='geburtstage' and (data ? 'ideen' or data ? 'geschenk')), 'Geschenkfelder aus geburtstage entfernt');
 select pg_temp.ok((select data->>'person' from docs where id='b1') = 'finn', 'Finn als Familienmitglied erkannt');
 select pg_temp.ok(coalesce((select data->>'person' from docs where id='b3'),'') = '', 'Finn Müller (Freund) nicht als Familienmitglied erkannt');

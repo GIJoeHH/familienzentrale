@@ -3,7 +3,10 @@
 (() => {
   const F = window.FAKE || {}; const docs = F.docs || {}; const subs = [];
   let realtimeOk = true;
-  window.FAKE_CTL = { setRealtime(v) { realtimeOk = v; }, docs, writes: [] };
+  const ver = {}; const V = (c, id) => (ver[c + '/' + id] = ver[c + '/' + id] || 1);
+  window.FAKE_CTL = { setRealtime(v) { realtimeOk = v; }, docs, writes: [], uploads: [], ki: [], ver,
+    // simuliert eine Änderung durch jemand anderen (neue Version, ohne Realtime-Ereignis)
+    fremd(c, id, patch) { docs[c][id] = { ...docs[c][id], ...patch }; ver[c + '/' + id] = V(c, id) + 1; } };
   const emit = (ev, row, old) => subs.forEach(cb => cb({ eventType: ev, new: row, old: old || row }));
   function q(table) {
     const st = { table, filters: [], op: 'select', row: null };
@@ -18,7 +21,7 @@
       then(ok, no) { return Promise.resolve(run()).then(ok, no); }
     };
     function rows() {
-      if (table === 'docs') return Object.entries(docs).flatMap(([coll, m]) => Object.entries(m).map(([id, data]) => ({ coll, id, data })));
+      if (table === 'docs') return Object.entries(docs).flatMap(([coll, m]) => Object.entries(m).map(([id, data]) => ({ coll, id, data, version: V(coll, id) })));
       if (table === 'mitglieder') return [{ user_id: 'u1', person: F.person, rolle: F.rolle }];
       if (table === 'kalender_quellen') return [];
       return null;
@@ -29,12 +32,12 @@
         if (table !== 'docs') return { error: null };
         const { coll, id, data } = st.row;
         if ((F.fail || {})[coll]) return { error: { message: 'new row violates row-level security policy for table "docs"', code: '42501' } };
-        const neu = !(docs[coll] || {})[id]; (docs[coll] = docs[coll] || {})[id] = data; window.FAKE_CTL.writes.push([coll, id, data]);
-        setTimeout(() => emit(neu ? 'INSERT' : 'UPDATE', { coll, id, data }), 10); return { error: null };
+        const neu = !(docs[coll] || {})[id]; (docs[coll] = docs[coll] || {})[id] = data; window.FAKE_CTL.writes.push([coll, id, data]); ver[coll + '/' + id] = neu ? 1 : V(coll, id) + 1;
+        setTimeout(() => emit(neu ? 'INSERT' : 'UPDATE', { coll, id, data, version: V(coll, id) }), 10); return { error: null };
       }
       let r = rows(); if (!r) return { data: [], error: null };
       r = r.filter(x => st.filters.every(f => f(x)));
-      if (st.op === 'delete') { r.forEach(x => { delete docs[x.coll][x.id]; setTimeout(() => emit('DELETE', null, { coll: x.coll, id: x.id }), 10); }); return { error: null }; }
+      if (st.op === 'delete') { if (r.some(x => (F.fail || {})[x.coll])) return { error: { message: 'permission denied', code: '42501' } }; r.forEach(x => { delete docs[x.coll][x.id]; delete ver[x.coll + '/' + x.id]; window.FAKE_CTL.writes.push([x.coll, x.id, null]); setTimeout(() => emit('DELETE', null, { coll: x.coll, id: x.id }), 10); }); return { error: null }; }
       return st.single ? { data: r[0] || null, error: null } : { data: r, error: null };
     }
     return api;
@@ -50,13 +53,20 @@
         from: q,
         async rpc(name, a) {
           if (name === 'doc_update') { const m = docs[a.p_coll] || {}; if (m[a.p_id]) { m[a.p_id] = { ...m[a.p_id], ...a.p_patch }; setTimeout(() => emit('UPDATE', { coll: a.p_coll, id: a.p_id, data: m[a.p_id] }), 10); } return { error: null }; }
+          if (name === 'doc_update_v') {
+            const m = docs[a.p_coll] || {}; if (!m[a.p_id]) return { data: null, error: { message: 'nicht gefunden', code: 'P0002' } };
+            if ((F.fail || {})[a.p_coll]) return { data: null, error: { message: 'permission denied', code: '42501' } };
+            if (a.p_version != null && a.p_version !== V(a.p_coll, a.p_id)) return { data: null, error: { message: 'Versionskonflikt', code: '40001' } };
+            m[a.p_id] = { ...m[a.p_id], ...a.p_patch }; const v = ver[a.p_coll + '/' + a.p_id] = V(a.p_coll, a.p_id) + 1; window.FAKE_CTL.writes.push([a.p_coll, a.p_id, m[a.p_id]]);
+            setTimeout(() => emit('UPDATE', { coll: a.p_coll, id: a.p_id, data: m[a.p_id], version: v }), 10); return { data: v, error: null };
+          }
           return { error: { message: 'unbekannt' } };
         },
         channel() { const ch = { on(_e, _f, cb) { subs.push(cb); return ch; }, subscribe(cb) { setTimeout(() => cb('SUBSCRIBED'), 30); return ch; } }; return ch; },
         async removeChannel() {},
         realtime: { isConnected: () => realtimeOk && navigator.onLine },
-        functions: { async invoke() { return { data: { bloecke: [] }, error: null }; } },
-        storage: { from: () => ({ async upload() { return {}; }, async remove() {}, async createSignedUrl() { return { data: { signedUrl: '#' } }; }, async download() { return { data: new Blob() }; } }) }
+        functions: { async invoke(name, o) { if (name === 'ki') { window.FAKE_CTL.ki.push(o.body); return { data: { json: F.ki || null }, error: null }; } return { data: { bloecke: [] }, error: null }; } },
+        storage: { from: b => ({ async upload(id, blob, o) { window.FAKE_CTL.uploads.push([b, id, o && o.contentType]); return {}; }, async remove() {}, async createSignedUrl() { return { data: { signedUrl: '#' } }; }, async download() { return { data: new Blob() }; } }) }
       };
     }
   };

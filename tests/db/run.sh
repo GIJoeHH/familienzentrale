@@ -11,3 +11,6 @@ $PSQL -d fztest -f "$R/supabase/migrations/2026-12-18_phase1_berechtigungen.sql"
 $PSQL -d fztest -f "$R/supabase/migrations/2026-12-18_phase1_berechtigungen.sql"   # zweiter Lauf: muss gefahrlos sein
 $PSQL -d fztest -c "grant select on public.docs_verlauf to authenticated"
 $PSQL -d fztest -f "$D/pruefungen.sql"
+$PSQL -d fztest -f "$R/supabase/migrations/2026-12-18_phase2_aufgaben_dokumente.sql"
+$PSQL -d fztest -f "$R/supabase/migrations/2026-12-18_phase2_aufgaben_dokumente.sql"
+$PSQL -d fztest -f "$D/pruefungen2.sql"

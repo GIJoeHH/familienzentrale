@@ -35,6 +35,7 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
    ```
 
 8. **Phase 1 (v17):** `supabase/migrations/2026-12-18_phase1_berechtigungen.sql` im SQL Editor ausführen (legt zuerst eine Sicherungskopie an, mehrfach ausführbar). Details in `docs/phase-1.md`.
+9. **Phase 2 (v19):** `supabase/migrations/2026-12-18_phase2_aufgaben_dokumente.sql` im SQL Editor ausführen (setzt Phase 1 voraus, mehrfach ausführbar). Übernimmt Ämter und Fristen in die neue Aufgabenverwaltung und legt den Speicher `dokumente` an. Details in `docs/phase-2.md`.
 
 9. Kalender-Abos: `supabase/kalender.sql` ausführen und Funktion `belegt` deployen; danach in der App unter Kalender › „Kalender verbinden“ Links eintragen. Alternativ/zusätzlich: In Outlook Web den Kalender mit „Kann sehen, wann ich beschäftigt bin“ veröffentlichen, den ICS-Link als Secret `BELEGT_ICS` hinterlegen, z. B. `{"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://…icloud.com/published/…"]}` (mehrere Kalender pro Person möglich, auch iCloud). Mit Details statt nur „Belegt“, z. B. SpielerPlus: `{"finn":[{"url":"webcal://…","details":true,"art":"Handball"}]}`, und die Funktion `belegt` deployen. Der Link kommt nie ins Repo. Die App zeigt nur graue „Belegt“-Blöcke, ohne Titel und Ort.
 
