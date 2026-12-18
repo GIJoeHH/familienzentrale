@@ -16,6 +16,8 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 |---|---|---|
 | Kalender, Essen, Einkauf, Haushalt, Fristen, Geburtstage | sehen und bearbeiten | sehen und bearbeiten |
 | Lernkarten | alle | nur die eigenen |
+| Geschenkideen | ja, außer für sich selbst | ja, außer für sich selbst |
+| Einträge mit Freigabe „privat“ | nur eigene | nur eigene |
 | Rechnungen, Krankenakte, Fixkosten | ja | nein (auch serverseitig gesperrt) |
 | KI | alle Funktionen | nur Lernkarten, Prompt baut der Server |
 
@@ -32,7 +34,13 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
    supabase functions deploy ki
    ```
 
-8. Kalender-Abos: `supabase/kalender.sql` ausführen und Funktion `belegt` deployen; danach in der App unter Kalender › „Kalender verbinden“ Links eintragen. Alternativ/zusätzlich: In Outlook Web den Kalender mit „Kann sehen, wann ich beschäftigt bin“ veröffentlichen, den ICS-Link als Secret `BELEGT_ICS` hinterlegen, z. B. `{"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://…icloud.com/published/…"]}` (mehrere Kalender pro Person möglich, auch iCloud). Mit Details statt nur „Belegt“, z. B. SpielerPlus: `{"finn":[{"url":"webcal://…","details":true,"art":"Handball"}]}`, und die Funktion `belegt` deployen. Der Link kommt nie ins Repo. Die App zeigt nur graue „Belegt“-Blöcke, ohne Titel und Ort.
+8. **Phase 1 (v17):** `supabase/migrations/2026-12-18_phase1_berechtigungen.sql` im SQL Editor ausführen (legt zuerst eine Sicherungskopie an, mehrfach ausführbar). Details in `docs/phase-1.md`.
+
+9. Kalender-Abos: `supabase/kalender.sql` ausführen und Funktion `belegt` deployen; danach in der App unter Kalender › „Kalender verbinden“ Links eintragen. Alternativ/zusätzlich: In Outlook Web den Kalender mit „Kann sehen, wann ich beschäftigt bin“ veröffentlichen, den ICS-Link als Secret `BELEGT_ICS` hinterlegen, z. B. `{"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://…icloud.com/published/…"]}` (mehrere Kalender pro Person möglich, auch iCloud). Mit Details statt nur „Belegt“, z. B. SpielerPlus: `{"finn":[{"url":"webcal://…","details":true,"art":"Handball"}]}`, und die Funktion `belegt` deployen. Der Link kommt nie ins Repo. Die App zeigt nur graue „Belegt“-Blöcke, ohne Titel und Ort.
 
 ## Auf das iPad
 Safari öffnen, App-Adresse aufrufen, Teilen › „Zum Home-Bildschirm“. Einmal anmelden, die Anmeldung bleibt gespeichert.
+
+## Tests
+- Datenbankregeln: `tests/db/run.sh` (braucht ein lokales PostgreSQL; nutzt nur Beispieldaten)
+- Oberfläche: `node tests/app/test.mjs` (Playwright, Beispieldaten, kein Netz)

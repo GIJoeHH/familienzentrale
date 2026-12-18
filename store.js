@@ -10,7 +10,14 @@ const fail = e => { const x = new Error(e?.message || String(e)); x.code = e?.co
 /* ---------- Daten (wie früher db.collection / db.doc) ---------- */
 const cache = {};          // coll -> Map(id -> data)
 const subs = {};           // coll -> [callback]
-let channel = null, onStatus = () => {};
+let channel = null, onStatus = () => {}, kanalOk = false, letzter = '', ausSeit = 0;
+// Status nur "live", wenn der Echtzeit-Kanal bestätigt ist UND die Verbindung tatsächlich steht
+const verbunden = () => { try { return typeof sb.realtime.isConnected !== 'function' || sb.realtime.isConnected(); } catch (e) { return false; } };
+function melde() {
+  const st = !navigator.onLine ? 'offline' : (kanalOk && verbunden() ? 'live' : 'verbinde');
+  if (st !== 'live' && !ausSeit) ausSeit = Date.now(); if (st === 'live') ausSeit = 0;
+  if (st !== letzter) { letzter = st; onStatus(st); }
+}
 const snap = c => ({ docs: [...(cache[c] || new Map()).entries()].map(([id, d]) => ({ id, data: () => d })) });
 const emit = c => (subs[c] || []).forEach(f => { try { f(snap(c)) } catch (e) { console.error(e) } });
 async function load(c) {
@@ -29,11 +36,15 @@ function live() {
       if (p.eventType === 'DELETE') m.delete(r.id); else m.set(r.id, r.data);
       emit(c);
     })
-    .subscribe(s => { onStatus(s === 'SUBSCRIBED'); if (s === 'SUBSCRIBED') reloadAll(); });
+    .subscribe(s => { kanalOk = s === 'SUBSCRIBED'; melde(); if (kanalOk) reloadAll(); });
 }
+// Hängt die Verbindung länger als 20 s (z. B. nach dem Standby), Kanal neu aufbauen
+function neuVerbinden() { if (!channel) return; const alt = channel; channel = null; kanalOk = false; sb.removeChannel(alt).catch(() => {}); live(); }
+setInterval(() => { melde(); if (channel && navigator.onLine && letzter !== 'live' && ausSeit && Date.now() - ausSeit > 20000) { ausSeit = Date.now(); neuVerbinden(); } }, 5000);
+window.addEventListener('offline', melde);
 // iPad aus dem Standby: sicherheitshalber neu laden
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reloadAll() });
-window.addEventListener('online', reloadAll);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { reloadAll(); melde(); if (channel && !verbunden()) neuVerbinden(); } });
+window.addEventListener('online', () => { melde(); reloadAll(); });
 
 // lokale Änderung sofort anzeigen, Server bestätigt per Live-Abgleich
 const local = (c, id, d) => { if (!subs[c]) return; const m = cache[c] || (cache[c] = new Map()); d === null ? m.delete(id) : m.set(id, d); emit(c); };
@@ -102,7 +113,7 @@ async function mitglied() {
 window.FZ = {
   sb, db, assets, sample, downloads, mitglied,
   async belegt() { const { data, error } = await sb.functions.invoke('belegt', { body: {} }); return error ? null : (data?.bloecke || []); },
-  onStatus(f) { onStatus = f },
+  onStatus(f) { onStatus = f; letzter = ''; melde(); },
   async login(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) fail(error); return mitglied(); },
   async logout() { await sb.auth.signOut(); try { localStorage.removeItem('fam_ich') } catch (e) {} location.reload(); },
   async reset(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (error) fail(error); },
