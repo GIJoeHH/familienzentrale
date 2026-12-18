@@ -225,6 +225,15 @@ try {
   await page.evaluate(() => document.querySelector('[data-tab="doks"]').click()); await page.waitForTimeout(100);
   ok((await page.textContent('#dkList')).includes('Elternbrief 8b'), 'Ablage listet das Dokument');
   await page.screenshot({ path: join(OUT, 'iphone-ablage.png'), fullPage: true });
+  // Krankenakte: Diagnose von Hand
+  await page.evaluate(() => document.querySelector('[data-tab="akte"]').click()); await page.click('#pTabs [data-p="finn"]');
+  await page.click('#dxNeuD summary'); await page.fill('#dxT', 'Heuschnupfen'); await page.selectOption('#dxR', 'kopf'); await page.fill('#dxS', '2025-04-01'); await page.check('#dxD');
+  await page.click('#dxSave'); await page.waitForTimeout(150);
+  { const g = (await W()).find(w => w[0] === 'gesundheit' && w[2]); ok(g && g[2].person === 'finn' && g[2].text === 'Heuschnupfen' && g[2].region === 'kopf' && g[2].dauerM === true, 'Diagnose von Hand gespeichert (nur Eltern-Sammlung)');
+    const t = await page.textContent('#dxList'); ok(t.includes('Heuschnupfen') && t.includes('von Hand') && t.includes('Bronchitis'), 'eigene Diagnose steht neben denen aus Rechnungen');
+    ok((await page.textContent('#fig .zl')).includes('Kopf 1'), 'Körperfigur zählt die eigene Diagnose');
+    await page.click('#dxList details[data-k="heuschnupfen"] summary'); await page.click('[data-dxdel="heuschnupfen"]'); await page.click('[data-dxdel="heuschnupfen"]'); await page.waitForTimeout(150);
+    ok(!(await page.textContent('#dxList')).includes('Heuschnupfen'), 'eigene Diagnose löschbar (mit Rückfrage)'); }
   await ctx.close();
   // Kind: Erfassen ohne KI-Analyse
   ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));

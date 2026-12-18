@@ -225,7 +225,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Ablage</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v19</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v20</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
@@ -330,7 +330,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="sh"><h1><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</h1></div>
 <div class="row" id="pTabs"></div>
 <div class="akte" style="margin-top:10px">
-<div><div class="fig" id="fig"></div><div id="dxList"></div></div>
+<div><div class="fig" id="fig"></div><div id="dxList"></div><details id="dxNeuD"><summary>+ Diagnose von Hand eintragen</summary><div class="card"><div class="grid"><div><label for="dxT">Diagnose</label><input id="dxT" placeholder="z. B. Heuschnupfen, Laktoseintoleranz"></div><div><label for="dxR">Körperbereich</label><select id="dxR"></select></div><div><label for="dxS">Seit / festgestellt am</label><input id="dxS" type="date"></div><div><label for="dxA">Arzt / Praxis (optional)</label><input id="dxA"></div></div><label for="dxN" style="margin-top:8px">Notiz (optional)</label><textarea id="dxN" style="min-height:56px" placeholder="z. B. Allergiepass liegt in der Ablage"></textarea><label class="chkl"><input type="checkbox" id="dxD"> Dauerdiagnose</label><div class="row" style="margin-top:8px"><button class="pri" id="dxSave">Speichern</button><span class="sub" id="dxM" aria-live="polite"></span></div></div></details></div>
 <div><div id="zoneInfo"></div><h2 style="margin-top:6px">Einreichen</h2><div id="einr"></div><h2>Alle Arztrechnungen</h2><div class="tw" id="aTab"></div></div>
 </div>
 </section>
@@ -436,8 +436,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=19"></script>
-<script src="store.js?v=19"></script>
+<script src="config.js?v=20"></script>
+<script src="store.js?v=20"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -667,7 +667,8 @@ $('rgFertig').onclick=()=>{const t=SEITEN;SEITEN=[];rSeiten();rgUp([t])};
 $('rgVerw').onclick=()=>{SEITEN=[];rSeiten();msg('rgStat','Verworfen.')};
 
 /* ---------- Krankenakte ---------- */
-let akteP='finn',zone='';
+let akteP='finn',zone='',GD=[];
+const dxEigen=()=>GD.filter(g=>g.person===akteP&&g.text);
 const ANCH={kopf:[100,10],augen:[84,30],ohren:[124,34],zaehne:[100,50],hals:[100,72],brust:[100,112],bauch:[100,178],arme:[156,140],haende:[17,240],beine:[75,310],fuesse:[70,430],ruecken:[300,128],haut:[362,182],psyche:[301,26],allgemein:[300,196]};
 const ZR=[['arme',22,92,38,136],['arme',140,92,38,136],['haende',0,225,42,50],['haende',158,225,42,50],['kopf',72,0,56,64],['hals',86,62,28,20],['brust',58,82,84,63],['bauch',62,145,76,70],['beine',55,215,90,200],['fuesse',45,412,110,38],
   ['arme',222,92,38,136],['arme',340,92,38,136],['haende',200,225,42,50],['haende',358,225,42,50],['psyche',272,0,56,64],['ruecken',255,82,90,133],['beine',255,215,90,200],['fuesse',245,412,110,38]];
@@ -682,9 +683,9 @@ function figSvg(counts){
 function rAkte(){
   $('pTabs').innerHTML=P.map(p=>`<button data-p="${p.k}" aria-pressed="${akteP===p.k}">${p.n}</button>`).join('');
   const pr=P.find(p=>p.k===akteP); const mine=R.filter(r=>r.person===akteP&&r.art==='arzt').sort((a,b)=>(b.rdatum||'').localeCompare(a.rdatum||''));
-  const counts={};mine.forEach(r=>(r.diagnosen||[]).forEach(d=>counts[d.region]=(counts[d.region]||0)+1));
+  const counts={};mine.forEach(r=>(r.diagnosen||[]).forEach(d=>counts[d.region]=(counts[d.region]||0)+1));dxEigen().forEach(g=>counts[g.region]=(counts[g.region]||0)+1);
   $('fig').innerHTML=figSvg(counts)+`<div class="zl" aria-label="Körperbereiche">${Object.entries(ZONES).map(([k,v])=>`<button data-z="${k}" aria-pressed="${zone===k}">${esc(v)}${counts[k]?` <b>${counts[k]}</b>`:''}</button>`).join('')}</div>`;
-  const zl=zone?mine.flatMap(r=>(r.diagnosen||[]).filter(d=>d.region===zone).map(d=>({...d,r}))):[];
+  const zl=zone?mine.flatMap(r=>(r.diagnosen||[]).filter(d=>d.region===zone).map(d=>({...d,r}))).concat(dxEigen().filter(g=>g.region===zone).map(g=>({text:g.text,r:{rdatum:g.seit,absender:g.arzt||'eigener Eintrag'}}))):[];
   $('zoneInfo').innerHTML=zone?`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(ZONES[zone])}</h3><button data-zclose="1">✕</button></div>${zl.length?'<ul>'+zl.map(x=>`<li><b>${esc(x.text)}</b> <span class="meta">· ${esc(dKurz(x.r.rdatum))} · ${esc(x.r.absender)}</span></li>`).join('')+'</ul>':'<p class="sub">Keine Einträge in diesem Bereich.</p>'}</div>`:`<div class="sub">${mine.length} Arztrechnung${mine.length===1?'':'en'} für ${esc(pr.n)}${pr.bh?' · Beihilfe + private KV':' · private KV'}</div>`;
   const ziele=pr.bh?[['pkv','Versicherung (PKV)'],['bh','Beihilfe']]:[['pkv','Versicherung (PKV)']];
   $('einr').innerHTML=ziele.map(([z,l])=>{const o=mine.filter(r=>!r[z]);return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${l}</h3><span class="sub">${o.length} offen · ${eur(o.reduce((s,r)=>s+(+r.betrag||0),0))}</span></div><div class="row" style="margin-top:8px"><button class="pri" data-pdf="${z}" ${o.length&&downloads?'':'disabled'}>Sammel-PDF mit Deckblatt</button><button data-mark="${z}" ${o.length?'':'disabled'}>Alle ${o.length} als eingereicht markieren</button></div></div>`}).join('');
@@ -696,24 +697,27 @@ function dxKey(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').trim()}
 let dxBusy=false,dxMsg='';
 function dxGruppen(){
   const m={};R.filter(r=>r.person===akteP&&r.art==='arzt').forEach(r=>(r.diagnosen||[]).forEach(d=>{const k=dxKey(d.text);if(!k)return;
-    const g=m[k]||(m[k]={k,text:d.text,region:d.region,n:0,last:'',info:null,dauerM:null,praxen:new Set()});
+    const g=m[k]||(m[k]={k,text:d.text,region:d.region,n:0,last:'',info:null,dauerM:null,praxen:new Set(),man:[]});
     g.n++;if((r.rdatum||'')>=g.last){g.last=r.rdatum||'';g.region=d.region}if(r.absender)g.praxen.add(r.absender);if(d.info&&!g.info)g.info=d.info;if(typeof d.dauerM==='boolean'&&g.dauerM===null)g.dauerM=d.dauerM}));
+  dxEigen().forEach(d=>{const k=dxKey(d.text);const g=m[k]||(m[k]={k,text:d.text,region:d.region,n:0,last:'',info:null,dauerM:null,praxen:new Set(),man:[]});
+    g.n++;g.man.push(d.id);if((d.seit||'')>=g.last){g.last=d.seit||g.last;g.region=d.region}if(d.arzt)g.praxen.add(d.arzt);if(d.info&&!g.info)g.info=d.info;if(typeof d.dauerM==='boolean'&&g.dauerM===null)g.dauerM=d.dauerM});
   return Object.values(m).map(g=>({...g,dauer:g.dauerM!==null?g.dauerM:!!(g.info&&g.info.dauer)}))
     .sort((a,b)=>(b.dauer-a.dauer)||(b.last||'').localeCompare(a.last||''));
 }
 function rDx(){const el=$('dxList');if(!el)return;const pr=P.find(p=>p.k===akteP);const G=dxGruppen();const fehlt=G.filter(g=>!g.info).length;const auf=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.k));
   el.innerHTML=`<h2 style="margin-top:16px">Diagnosen von ${esc(pr.n)}</h2>`+(G.length?
     `<div class="row" style="margin:4px 0 6px">${fehlt?`<button class="pri" data-dxgo="1" ${dxBusy?'disabled':''}>${dxBusy?'Erstelle Erläuterungen …':'Erläuterungen erstellen ('+fehlt+')'}</button>`:''}<span class="sub" aria-live="polite">${esc(dxMsg)}</span></div>`+
-    G.map(g=>{const i=g.info||{};return `<details class="dx" data-k="${esc(g.k)}" ${auf.has(g.k)?'open':''}><summary>${esc(g.text)}${g.dauer?' <span class="chip dauer">Dauerdiagnose</span>':''}<span class="meta">${esc(ZONES[g.region]||'')} · zuletzt ${esc(dKurz(g.last))} · ${g.n}× · ${esc([...g.praxen].slice(0,2).join(', '))}</span></summary>`+
+    G.map(g=>{const i=g.info||{};return `<details class="dx" data-k="${esc(g.k)}" ${auf.has(g.k)?'open':''}><summary>${esc(g.text)}${g.dauer?' <span class="chip dauer">Dauerdiagnose</span>':''}<span class="meta">${esc(ZONES[g.region]||'')} · ${g.last?'zuletzt '+esc(dKurz(g.last))+' · ':''}${g.n}×${g.praxen.size?' · '+esc([...g.praxen].slice(0,2).join(', ')):''}${g.man.length?' · von Hand':''}</span></summary>`+
       (g.info?`${i.was?`<h4>Was ist das?</h4><p>${esc(i.was)}</p>`:''}${(i.alltag||[]).length?`<h4>${g.dauer?'Im Alltag gut im Griff behalten':'Im Alltag darauf achten'}</h4><ul>${i.alltag.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${i.arzt?`<h4>Wann zum Arzt?</h4><p>${esc(i.arzt)}</p>`:''}`
         :'<p class="sub">Noch keine Erläuterung. Oben auf „Erläuterungen erstellen“ tippen.</p>')+
-      `<div class="row" style="margin:8px 0 10px"><button data-dxdauer="${esc(g.k)}" data-v="${g.dauer?'0':'1'}">${g.dauer?'Keine Dauerdiagnose':'Als Dauerdiagnose markieren'}</button>${g.info?`<button data-dxneu="${esc(g.k)}">Neu erklären</button>`:''}</div></details>`}).join('')+
+      `<div class="row" style="margin:8px 0 10px"><button data-dxdauer="${esc(g.k)}" data-v="${g.dauer?'0':'1'}">${g.dauer?'Keine Dauerdiagnose':'Als Dauerdiagnose markieren'}</button>${g.info?`<button data-dxneu="${esc(g.k)}">Neu erklären</button>`:''}${g.man.length?`<button data-dxdel="${esc(g.k)}">Eigenen Eintrag löschen</button>`:''}</div>${(GD.filter(x=>g.man.includes(x.id)&&x.notiz)).map(x=>`<p class="sub" style="white-space:pre-wrap">${esc(x.notiz)}</p>`).join('')}</details>`}).join('')+
     '<p class="sub">Allgemeine Infos von der KI. Sie ersetzen keine ärztliche Beratung.</p>'
-    :'<div class="sub">Noch keine Diagnosen. Sie werden aus den Arztrechnungen übernommen.</div>');
+    :'<div class="sub">Noch keine Diagnosen. Sie werden aus den Arztrechnungen übernommen oder unten von Hand eingetragen.</div>');
 }
 async function dxSetze(k,felder){
   for(const r of R.filter(r=>r.person===akteP&&r.art==='arzt'&&(r.diagnosen||[]).some(d=>dxKey(d.text)===k))){
     await db.doc('rechnungen/'+r.id).update({diagnosen:r.diagnosen.map(d=>dxKey(d.text)===k?{...d,...felder}:d)})}
+  for(const g of dxEigen().filter(g=>dxKey(g.text)===k))await db.doc('gesundheit/'+g.id).update(felder);
 }
 async function dxErklaeren(G){
   if(!G.length||dxBusy)return;dxBusy=true;dxMsg='';rDx();
@@ -738,7 +742,12 @@ Sachlich, nicht beunruhigend, keine Diagnose stellen. Antworte NUR mit JSON: {"l
 $('dxList').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;
   if(b.dataset.dxgo){dxErklaeren(dxGruppen().filter(g=>!g.info).slice(0,15));return}
   if(b.dataset.dxneu){const g=dxGruppen().find(g=>g.k===b.dataset.dxneu);if(g)dxErklaeren([g]);return}
+  if(b.dataset.dxdel){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}b.disabled=true;try{for(const g of dxEigen().filter(g=>dxKey(g.text)===b.dataset.dxdel))await db.doc('gesundheit/'+g.id).delete()}catch(err){fehler(err)}return}
   if(b.dataset.dxdauer){b.disabled=true;try{await dxSetze(b.dataset.dxdauer,{dauerM:b.dataset.v==='1'})}catch(err){dxMsg='Fehler: '+(err.code||err);rDx()}}};
+$('dxR').innerHTML=Object.entries(ZONES).map(([k,v])=>`<option value="${k}" ${k==='allgemein'?'selected':''}>${esc(v)}</option>`).join('');
+$('dxSave').onclick=async()=>{const text=$('dxT').value.trim();if(!text){msg('dxM','Bitte die Diagnose eintragen.');return}if(!db)return;$('dxSave').disabled=true;
+  try{await db.collection('gesundheit').add({person:akteP,text:text.slice(0,160),region:$('dxR').value,seit:$('dxS').value||'',arzt:$('dxA').value.trim().slice(0,120),notiz:$('dxN').value.trim().slice(0,1000),dauerM:$('dxD').checked,quelle:'manuell',erstellt:Date.now()});
+    ['dxT','dxS','dxA','dxN'].forEach(i=>$(i).value='');$('dxD').checked=false;$('dxR').value='allgemein';msg('dxM','Gespeichert für '+PN(akteP)+'.')}catch(err){fehler(err)}$('dxSave').disabled=false};
 $('pTabs').onclick=e=>{const b=e.target.closest('button[data-p]');if(b){akteP=b.dataset.p;zone='';rAkte()}};
 $('fig').onclick=e=>{const z=e.target.closest('[data-z]');if(z){zone=zone===z.dataset.z?'':z.dataset.z;rAkte()}};
 $('zoneInfo').onclick=e=>{if(e.target.closest('[data-zclose]')){zone='';rAkte()}};
@@ -1216,7 +1225,7 @@ async function erfUebernehmen(btn){const r=ERF.res;const idx=[...$('erfVorschau'
   catch(err){msg('erfMsg2',fehlerText(err)+(fertig.length?' (bereits gespeichert: '+fertig.join(', ')+')':''));btn.disabled=false}}
 
 /* ---------- Zuletzt gelöscht (Änderungsverlauf, 90 Tage) ---------- */
-const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten'};
+const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',gesundheit:'Diagnose',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten'};
 const VT=(c,d)=>c==='rechnungen'?(d.absender||'Rechnung')+(d.betrag?' · '+eur(d.betrag):''):c==='lernsets'?(d.fach||'')+': '+(d.titel||''):(d.titel||d.text||d.name||d.was||d.empfaenger||d.idee||'(ohne Titel)');
 async function rVerlauf(){if(!db||!window.FZ)return;$('vList').innerHTML='<div class="sub">Lade …</div>';
   const{data,error}=await FZ.sb.from('docs_verlauf').select('nr,coll,id,data_alt,von,zeit').eq('aktion','delete').in('coll',Object.keys(VN)).order('zeit',{ascending:false}).limit(80);
@@ -1274,11 +1283,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
   sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>URL_=v.find(x=>x.id==='urlaub')||{});
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
-  db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=d.data()||1);rAuf();rHome()},()=>{});sub('gerichte',v=>G=v);sub('wuensche',v=>WU=v);if(canFix)sub('rechnungen',v=>R=v);
+  db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=d.data()||1);rAuf();rHome()},()=>{});sub('gerichte',v=>G=v);sub('wuensche',v=>WU=v);if(canFix){sub('rechnungen',v=>R=v);sub('gesundheit',v=>GD=v)}
   db.collection('plan').onSnapshot(s=>{PL={};s.docs.forEach(d=>PL[d.id]=d.data());rEssen()},()=>{});
 })();
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=19').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=20').catch(()=>{})</script>
 </body></html>
