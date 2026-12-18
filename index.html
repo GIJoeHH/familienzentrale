@@ -89,6 +89,7 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
 .fig .zone:hover,.fig .zone.sel{fill:var(--pri2);fill-opacity:.22}
 .fig .pin{fill:var(--red);stroke:var(--card);stroke-width:2}.fig .pinT{fill:#fff;font:700 11px system-ui;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .fig .cap{fill:var(--mut);font:600 12px system-ui;text-anchor:middle}
+.dx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 14px;margin:8px 0;box-shadow:var(--sh)}.dx>summary{margin:8px 0;color:inherit;flex-wrap:wrap;gap:6px}.dx>summary .meta{flex-basis:100%;font-weight:400}.dx p,.dx ul{margin:6px 0}.dx ul{padding-left:20px}.dx h4{margin:10px 0 2px;font-size:14px}.chip.dauer{background:var(--pri2);color:#fff}
 .zl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .zl button{min-height:36px;padding:4px 12px;font-size:13px;border-radius:999px}
 .zl button b{background:var(--red);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
@@ -193,7 +194,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haushalt</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="abm" data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v15</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v16</span></div><label class="ichw" style="margin:0 0 0 auto">Ich bin <select id="ich"></select></label></header>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
 <section id="t-home" hidden>
@@ -297,7 +298,7 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="sh"><h1><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</h1></div>
 <div class="row" id="pTabs"></div>
 <div class="akte" style="margin-top:10px">
-<div class="fig" id="fig"></div>
+<div><div class="fig" id="fig"></div><div id="dxList"></div></div>
 <div><div id="zoneInfo"></div><h2 style="margin-top:6px">Einreichen</h2><div id="einr"></div><h2>Alle Arztrechnungen</h2><div class="tw" id="aTab"></div></div>
 </div>
 </section>
@@ -351,8 +352,8 @@ details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);m
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=15"></script>
-<script src="store.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="store.js?v=16"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -510,7 +511,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-r] b
   if(a==='del'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich löschen?';return}try{await db.doc('rechnungen/'+id).delete();if(r.asset&&assets)assets.delete(r.asset).catch(()=>{})}catch(err){msg('stat','Fehler: '+(err.code||err))}edit=null;return}
   if(a==='save'){const v={};card.querySelectorAll('[data-f]').forEach(i=>v[i.dataset.f]=i.value.trim());
     const d={absender:v.absender,betrag:parseFloat(String(v.betrag).replace(/\./g,'').replace(',','.'))||parseFloat(v.betrag)||0,faellig:v.faellig,rdatum:v.rdatum,iban:v.iban.replace(/\s/g,'').toUpperCase(),bic:v.bic.replace(/\s/g,'').toUpperCase(),zweck:v.zweck,person:v.person,art:v.art,
-      diagnosen:v.diag.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[t,z]=l.split('|');return{text:t.trim().slice(0,200),region:zoneKey(z)}})};
+      diagnosen:v.diag.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[t,z]=l.split('|');const alt=(r.diagnosen||[]).find(o=>dxKey(o.text)===dxKey(t));return{...(alt||{}),text:t.trim().slice(0,200),region:zoneKey(z)}})};
     if(String(v.betrag).includes(',')) d.betrag=parseFloat(String(v.betrag).replace(/\./g,'').replace(',','.'))||0; else d.betrag=parseFloat(v.betrag)||0;
     try{await db.doc('rechnungen/'+id).update(d);edit=null}catch(err){msg('stat','Fehler: '+(err.code||err))}}
 });
@@ -583,7 +584,56 @@ function rAkte(){
   const ziele=pr.bh?[['pkv','Versicherung (PKV)'],['bh','Beihilfe']]:[['pkv','Versicherung (PKV)']];
   $('einr').innerHTML=ziele.map(([z,l])=>{const o=mine.filter(r=>!r[z]);return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${l}</h3><span class="sub">${o.length} offen · ${eur(o.reduce((s,r)=>s+(+r.betrag||0),0))}</span></div><div class="row" style="margin-top:8px"><button class="pri" data-pdf="${z}" ${o.length&&downloads?'':'disabled'}>Sammel-PDF mit Deckblatt</button><button data-mark="${z}" ${o.length?'':'disabled'}>Alle ${o.length} als eingereicht markieren</button></div></div>`}).join('');
   $('aTab').innerHTML=mine.length?`<table><thead><tr><th>Datum</th><th>Praxis</th><th>Diagnosen</th><th class="n">Betrag</th><th>PKV</th>${pr.bh?'<th>Beihilfe</th>':''}</tr></thead><tbody>${mine.map(r=>`<tr><td>${esc(dKurz(r.rdatum))}</td><td>${esc(r.absender)}</td><td>${(r.diagnosen||[]).map(d=>esc(d.text)).join('<br>')||'–'}</td><td class="n">${eur(r.betrag)}</td><td>${r.pkv?'✓ '+esc(dKurz(r.pkv)):'–'}</td>${pr.bh?`<td>${r.bh?'✓ '+esc(dKurz(r.bh)):'–'}</td>`:''}</tr>`).join('')}</tbody></table>`:'<div class="empty">Noch keine Arztrechnungen für '+esc(pr.n)+'. Unter „Rechnungen“ hochladen.</div>';
+  rDx();
 }
+/* Diagnosen-Liste mit Erklärung und Alltagstipps */
+function dxKey(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').trim()}
+let dxBusy=false,dxMsg='';
+function dxGruppen(){
+  const m={};R.filter(r=>r.person===akteP&&r.art==='arzt').forEach(r=>(r.diagnosen||[]).forEach(d=>{const k=dxKey(d.text);if(!k)return;
+    const g=m[k]||(m[k]={k,text:d.text,region:d.region,n:0,last:'',info:null,dauerM:null,praxen:new Set()});
+    g.n++;if((r.rdatum||'')>=g.last){g.last=r.rdatum||'';g.region=d.region}if(r.absender)g.praxen.add(r.absender);if(d.info&&!g.info)g.info=d.info;if(typeof d.dauerM==='boolean'&&g.dauerM===null)g.dauerM=d.dauerM}));
+  return Object.values(m).map(g=>({...g,dauer:g.dauerM!==null?g.dauerM:!!(g.info&&g.info.dauer)}))
+    .sort((a,b)=>(b.dauer-a.dauer)||(b.last||'').localeCompare(a.last||''));
+}
+function rDx(){const el=$('dxList');if(!el)return;const pr=P.find(p=>p.k===akteP);const G=dxGruppen();const fehlt=G.filter(g=>!g.info).length;const auf=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.k));
+  el.innerHTML=`<h2 style="margin-top:16px">Diagnosen von ${esc(pr.n)}</h2>`+(G.length?
+    `<div class="row" style="margin:4px 0 6px">${fehlt?`<button class="pri" data-dxgo="1" ${dxBusy?'disabled':''}>${dxBusy?'Erstelle Erläuterungen …':'Erläuterungen erstellen ('+fehlt+')'}</button>`:''}<span class="sub" aria-live="polite">${esc(dxMsg)}</span></div>`+
+    G.map(g=>{const i=g.info||{};return `<details class="dx" data-k="${esc(g.k)}" ${auf.has(g.k)?'open':''}><summary>${esc(g.text)}${g.dauer?' <span class="chip dauer">Dauerdiagnose</span>':''}<span class="meta">${esc(ZONES[g.region]||'')} · zuletzt ${esc(dKurz(g.last))} · ${g.n}× · ${esc([...g.praxen].slice(0,2).join(', '))}</span></summary>`+
+      (g.info?`${i.was?`<h4>Was ist das?</h4><p>${esc(i.was)}</p>`:''}${(i.alltag||[]).length?`<h4>${g.dauer?'Im Alltag gut im Griff behalten':'Im Alltag darauf achten'}</h4><ul>${i.alltag.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${i.arzt?`<h4>Wann zum Arzt?</h4><p>${esc(i.arzt)}</p>`:''}`
+        :'<p class="sub">Noch keine Erläuterung. Oben auf „Erläuterungen erstellen“ tippen.</p>')+
+      `<div class="row" style="margin:8px 0 10px"><button data-dxdauer="${esc(g.k)}" data-v="${g.dauer?'0':'1'}">${g.dauer?'Keine Dauerdiagnose':'Als Dauerdiagnose markieren'}</button>${g.info?`<button data-dxneu="${esc(g.k)}">Neu erklären</button>`:''}</div></details>`}).join('')+
+    '<p class="sub">Allgemeine Infos von der KI. Sie ersetzen keine ärztliche Beratung.</p>'
+    :'<div class="sub">Noch keine Diagnosen. Sie werden aus den Arztrechnungen übernommen.</div>');
+}
+async function dxSetze(k,felder){
+  for(const r of R.filter(r=>r.person===akteP&&r.art==='arzt'&&(r.diagnosen||[]).some(d=>dxKey(d.text)===k))){
+    await db.doc('rechnungen/'+r.id).update({diagnosen:r.diagnosen.map(d=>dxKey(d.text)===k?{...d,...felder}:d)})}
+}
+async function dxErklaeren(G){
+  if(!G.length||dxBusy)return;dxBusy=true;dxMsg='';rDx();
+  const pr=P.find(p=>p.k===akteP);
+  try{
+    const r=await sample.json(`Erkläre diese ärztlichen Diagnosen für eine Familie in einfacher, ruhiger Sprache (Deutsch). Betroffene Person: ${pr.n}${pr.k==='finn'||pr.k==='kjell'?' (Kind/Jugendlicher)':' (Erwachsener)'}.
+Diagnosen:
+${G.map((g,i)=>(i+1)+'. '+g.text).join('\n')}
+Für jede Diagnose:
+- "was": 2–3 Sätze, was das ist (ICD-Codes in Klartext übersetzen).
+- "dauer": true, wenn es typischerweise eine dauerhafte/chronische oder immer wiederkehrende Erkrankung ist, sonst false.
+- "alltag": 3–5 kurze, konkrete Tipps, worauf man im täglichen Leben achten kann (bei Dauerdiagnosen: wie man sie gut im Griff behält). Keine Medikamentendosierungen.
+- "arzt": 1 Satz, bei welchen Anzeichen man zum Arzt sollte.
+Sachlich, nicht beunruhigend, keine Diagnose stellen. Antworte NUR mit JSON: {"liste":[{"nr":1,"was":"","dauer":false,"alltag":[""],"arzt":""}]}`,{modelTier:'default'});
+    const L=(r&&Array.isArray(r.liste))?r.liste:[];let n=0;
+    for(let i=0;i<G.length;i++){const x=L.find(o=>+o.nr===i+1)||L[i];if(!x||!x.was)continue;
+      await dxSetze(G[i].k,{info:{was:String(x.was).slice(0,600),dauer:!!x.dauer,alltag:(Array.isArray(x.alltag)?x.alltag:[]).slice(0,6).map(t=>String(t).slice(0,240)),arzt:String(x.arzt||'').slice(0,300)}});n++}
+    dxMsg=n?'':'Keine Erläuterung erhalten.';
+  }catch(err){dxMsg='Fehler: '+(err.message||err.code||err)}
+  dxBusy=false;rDx();
+}
+$('dxList').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;
+  if(b.dataset.dxgo){dxErklaeren(dxGruppen().filter(g=>!g.info).slice(0,15));return}
+  if(b.dataset.dxneu){const g=dxGruppen().find(g=>g.k===b.dataset.dxneu);if(g)dxErklaeren([g]);return}
+  if(b.dataset.dxdauer){b.disabled=true;try{await dxSetze(b.dataset.dxdauer,{dauerM:b.dataset.v==='1'})}catch(err){dxMsg='Fehler: '+(err.code||err);rDx()}}};
 $('pTabs').onclick=e=>{const b=e.target.closest('button[data-p]');if(b){akteP=b.dataset.p;zone='';rAkte()}};
 $('fig').onclick=e=>{const z=e.target.closest('[data-z]');if(z){zone=zone===z.dataset.z?'':z.dataset.z;rAkte()}};
 $('zoneInfo').onclick=e=>{if(e.target.closest('[data-zclose]')){zone='';rAkte()}};
@@ -854,5 +904,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=15').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=16').catch(()=>{})</script>
 </body></html>
