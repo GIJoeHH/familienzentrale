@@ -447,6 +447,45 @@ try {
   ok((await page.$$('#sKind button')).length === 0 && (await page.textContent('#sInhalt')).includes('Noten sehen nur Finn und die Eltern'), 'Finn sieht nur seine eigene Schulzentrale');
   await ctx.close();
 
+  // 9b) Stundenplan aus Untis (freier Zugang der Schule, Edge Function „untis“)
+  ({ ctx, page } = await neueSeite(browser, { extra: { schule: { info_finn: { kind: 'finn', klasse: '8', plan: { '0_1': { f: 'Mathe' }, '2_6': { f: 'Alt' } } } } } }));
+  {
+    const S = (d, von, std, fach, fachLang, x = {}) => ({ datum: d, von, bis: '', std, fach, fachLang, raum: 'R1', status: 'normal', text: '', klassen: 1, ...x });
+    await page.evaluate(st => { window.FAKE_CTL.untis = {
+      suche: { schulen: [{ name: 'Beispiel-Gymnasium', adresse: '20000 Hamburg', server: 'bsp.webuntis.com', schule: 'bsp1' }] },
+      plan: { klasse: '8.1', stand: '2026-12-18T08:00:00Z', wochen: [{ start: '2026-12-14', ok: true }, { start: '2026-12-21', ok: false }], stunden: st } }; }, [
+      S('2026-12-16', '08:00', 1, 'Firma', 'Schülerfirma'), S('2026-12-16', '08:00', 1, 'KüWe', 'Künstlerische Werkstatt'),
+      S('2026-12-16', '08:00', 1, 'Handball', 'Handball', { status: 'vertretung', ueber: '8.5' }),
+      S('2026-12-16', '09:50', 3, 'Bio', 'Biologie'), S('2026-12-16', '11:40', 5, 'Eng', 'Englisch'), S('2026-12-17', '08:00', 1, 'Che', 'Chemie'),
+      S('2026-12-18', '08:00', 1, 'Deu', 'Deutsch'), S('2026-12-18', '09:50', 3, 'Lat', 'Latein', { status: 'entfall' }), S('2026-12-18', '09:50', 3, 'Frz1', 'Französisch', { status: 'entfall' }),
+      S('2026-12-18', '09:50', 0, '', '', { status: 'ereignis', text: 'Weihnachtsfeier', raum: '' })]);
+    const D = () => page.evaluate(() => window.FAKE_CTL.docs.schule.info_finn);
+    await page.evaluate(() => document.querySelector('[data-tab="schule"]').click()); await page.waitForTimeout(100);
+    await page.click('#sKind [data-sk="finn"]');
+    ok((await page.textContent('#sUntis')).includes('ohne Login'), 'Untis: Hinweis und Schulsuche, solange keine Schule gewählt ist');
+    await page.fill('#sUSuche', 'Beispiel Hamburg'); await page.click('#sUSuchen'); await page.waitForTimeout(100);
+    await page.click('[data-usch="0"]'); await page.waitForTimeout(150);
+    ok((await D()).untis.schule === 'bsp1' && (await D()).untis.server === 'bsp.webuntis.com' && (await D()).plan['0_1'].f === 'Mathe', 'Untis: Schule gespeichert, Stundenplan bleibt');
+    await page.fill('#sUKl', '8.1'); await page.fill('#sUEx', '8.5'); await page.click('#sULaden'); await page.waitForTimeout(200);
+    { const a = await page.evaluate(() => window.FAKE_CTL.untisAufrufe.at(-1)); ok(a.klasse === '8.1' && JSON.stringify(a.extra) === '["8.5"]' && a.schule === 'bsp1', 'Untis: Abruf mit Klasse und Zusatzklasse'); }
+    const box = () => page.textContent('#sUntis');
+    { let alle = true; for (const f of ['Firma', 'KüWe', 'Handball', 'Lat', 'Frz1']) alle = alle && !!(await page.$(`[data-ukurs="${f}"][aria-pressed="false"]`));
+      ok(alle && !!(await page.$('[data-ukurs="Bio"][aria-pressed="true"]')), 'Untis: parallele Kurse sind Wahlkurse (aus), Pflichtfächer an'); }
+    ok(await page.$$eval('#sUntis .hev', l => { const t = l.map(x => x.textContent).join('|'); return t.includes('Biologie') && !t.includes('Latein') && t.includes('Weihnachtsfeier'); }), 'Untis: Woche zeigt Pflichtfächer und Hinweise, keine abgewählten Kurse');
+    await page.click('[data-ukurs="Lat"]'); await page.waitForTimeout(120); await page.click('[data-ukurs="Handball"]'); await page.waitForTimeout(120);
+    ok((await D()).untis.kurse.Lat === true && (await D()).untis.kurse.Handball === true, 'Untis: Kurswahl gespeichert');
+    { const t = await box(); ok(t.includes('Latein') && t.includes('Entfall') && t.includes('Vertretung') && t.includes('über 8.5'), 'Untis: Ausfall und Vertretung sichtbar, Kurs über andere Klasse'); }
+    await page.click('#sUPlan'); await page.waitForTimeout(150);
+    { const pl = (await D()).plan, f = k => pl[k] && pl[k].f;
+      ok(f('0_1') === 'Mathe' && f('2_1') === 'Handball' && f('2_3') === 'Biologie' && f('2_5') === 'Englisch' && !pl['2_6'] && f('3_1') === 'Chemie' && f('4_1') === 'Deutsch' && f('4_3') === 'Latein', 'Untis: Stundenplan übernommen (Mo bleibt, Mi–Fr neu, nur gewählte Kurse)');
+      ok(!Object.values(pl).some(c => /Französisch|Schülerfirma|Werkstatt/.test(c.f)), 'Untis: nicht gewählte Kurse fehlen im Stundenplan'); }
+    ok(await ueberlauf(page) <= 0, 'iPhone: kein horizontales Scrollen mit Untis');
+    await page.screenshot({ path: join(OUT, 'iphone-schule-untis.png'), fullPage: true });
+    await page.evaluate(() => { window.FAKE_CTL.untis.plan = { error: 'Klasse 8.9 gibt es in Untis nicht.' }; }); await page.fill('#sUKl', '8.9'); await page.click('#sULaden'); await page.waitForTimeout(150);
+    ok((await box()).includes('gibt es in Untis nicht'), 'Untis: Fehlermeldung sichtbar');
+  }
+  await ctx.close();
+
   // 10) Phase 5: Zahlungen, Erstattungen, Gesundheitsakte, Fixkosten
   {
     const PNG = join(ROOT, 'img', 'app-64.png');

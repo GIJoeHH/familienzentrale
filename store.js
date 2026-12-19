@@ -142,6 +142,14 @@ window.FZ = {
   async belegt() { const { data, error } = await sb.functions.invoke('belegt', { body: {} }); return error ? null : (data?.bloecke || []); },
   // Kalender-Link prüfen (null = Prüfung nicht möglich, z. B. alte Function-Version)
   async belegtPruefen(url, details) { const { data, error } = await sb.functions.invoke('belegt', { body: { pruefen: url, details: !!details } }); return error ? null : (data?.pruefung || null); },
+  // Stundenplan aus dem freien WebUntis-Zugang der Schule ({server, schule, klasse})
+  async untis(cfgU) {
+    const { data, error } = await sb.functions.invoke('untis', { body: cfgU });
+    if (!error) return data;
+    let msg = '';
+    try { msg = (await error.context.json()).error || ''; } catch (e) {}
+    return { error: msg || (String(error.message || '').includes('404') || error.context?.status === 404 ? 'Die Funktion „untis“ ist noch nicht in Supabase eingespielt.' : 'Untis gerade nicht erreichbar.') };
+  },
   onStatus(f) { onStatus = f; letzter = ''; melde(); },
   async login(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) fail(error); return mitglied(); },
   async logout() { await sb.auth.signOut(); try { localStorage.removeItem('fam_ich') } catch (e) {} location.reload(); },

@@ -4,7 +4,7 @@
   const F = window.FAKE || {}; const docs = F.docs || {}; const subs = [];
   let realtimeOk = true;
   const ver = {}; const V = (c, id) => (ver[c + '/' + id] = ver[c + '/' + id] || 1);
-  window.FAKE_CTL = { setRealtime(v) { realtimeOk = v; }, docs, writes: [], uploads: [], ki: [], ver, quellen: [], pruefung: null, pruefungen: [],
+  window.FAKE_CTL = { setRealtime(v) { realtimeOk = v; }, docs, writes: [], uploads: [], ki: [], ver, quellen: [], pruefung: null, pruefungen: [], untis: null, untisAufrufe: [],
     // simuliert eine Änderung durch jemand anderen (neue Version, ohne Realtime-Ereignis)
     fremd(c, id, patch) { docs[c][id] = { ...docs[c][id], ...patch }; ver[c + '/' + id] = V(c, id) + 1; } };
   const emit = (ev, row, old) => subs.forEach(cb => cb({ eventType: ev, new: row, old: old || row }));
@@ -66,7 +66,7 @@
         channel() { const ch = { on(_e, _f, cb) { subs.push(cb); return ch; }, subscribe(cb) { setTimeout(() => cb('SUBSCRIBED'), 30); return ch; } }; return ch; },
         async removeChannel() {},
         realtime: { isConnected: () => realtimeOk && navigator.onLine },
-        functions: { async invoke(name, o) { if (name === 'ki') { window.FAKE_CTL.ki.push(o.body); return { data: { json: F.ki || null }, error: null }; } if (o.body && o.body.pruefen) { window.FAKE_CTL.pruefungen.push(o.body); return { data: { pruefung: window.FAKE_CTL.pruefung }, error: null }; } return { data: { bloecke: [] }, error: null }; } },
+        functions: { async invoke(name, o) { if (name === 'untis') { const U = window.FAKE_CTL.untis || {}; window.FAKE_CTL.untisAufrufe.push(o.body); return { data: o.body.suche != null ? U.suche : U.plan, error: null }; } if (name === 'ki') { window.FAKE_CTL.ki.push(o.body); return { data: { json: F.ki || null }, error: null }; } if (o.body && o.body.pruefen) { window.FAKE_CTL.pruefungen.push(o.body); return { data: { pruefung: window.FAKE_CTL.pruefung }, error: null }; } return { data: { bloecke: [] }, error: null }; } },
         storage: { from: b => ({ async upload(id, blob, o) { window.FAKE_CTL.uploads.push([b, id, o && o.contentType]); return {}; }, async remove() {}, async createSignedUrl() { return { data: { signedUrl: '#' } }; }, async download() { return { data: new Blob() }; } }) }
       };
     }
