@@ -258,11 +258,25 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 .rsd{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}.rsd h3{margin:12px 0 4px;font-size:15px}
 .pw.wichtig{border-color:var(--red)}.pwopt{display:flex;flex-direction:column;gap:6px;margin-top:6px}.pwopt button{position:relative;display:flex;justify-content:space-between;overflow:hidden;text-align:left}.pwopt button i{position:absolute;left:0;top:0;bottom:0;background:var(--soft);z-index:0}.pwopt button span,.pwopt button b{position:relative;z-index:1}.pwopt button[aria-pressed=true]{border-color:var(--pri)}
 #tgBox .balken{width:100%;margin-top:6px}
+/* Tageswetter mit Tipps für die Kinder */
+.hcard h2 .wxh{color:var(--pri2);flex:none}
+.wxkopf{display:flex;align-items:center;gap:14px;margin:2px 0 8px}
+.wxkopf .wxi{width:52px;height:52px;flex:none;color:var(--pri2)}
+.wxkopf .big{font-size:34px;line-height:1}
+.wxkopf .wxt{flex:1;min-width:0}
+.wxtipp{border-radius:14px;padding:4px 12px 8px;background:var(--bg)}
+.wxtipp .wxwer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 2px;font-size:14px;color:var(--mut)}
+.wxz{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.wxz:first-of-type{border-top:0}
+.wxz>svg{width:26px;height:26px;flex:none;color:var(--pri2)}
+.wxz .wxl{flex:1;min-width:0}.wxz .wxl b{display:block}.wxz .meta{font-size:13px;color:var(--mut)}
+.wxs{--wc:var(--grn);display:inline-flex;align-items:center;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;background:color-mix(in srgb,var(--wc) 16%,var(--card));color:color-mix(in srgb,var(--wc) 78%,var(--ink))}
+.wxl .wxs{margin:4px 0 2px}.wxs.warn{--wc:var(--amb)}.wxs.drin{--wc:var(--red);background:var(--wc);color:#fff}
 </style>
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Dokumente</button><button data-tab="assist" class=par><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Assistent</button><button data-tab="pinn"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Pinnwand</button><button data-tab="reise"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Reisen</button><button data-tab="dinge"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haus &amp; Fahrzeuge</button><button data-tab="geld"><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Taschengeld</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v28</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v29</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
@@ -270,6 +284,7 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <h1 class="hallo" id="hallo">Moin!</h1><div class="sub" id="hDatum"></div>
 <div class="pers" id="hPers"></div>
 <div class="card hcard" id="hAuf" data-karte="auf" style="margin-top:10px"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Deine Aufmerksamkeit ist gefragt</h2><div id="hAufL"></div></div>
+<div class="card hcard" id="hWetter" data-karte="wetter" style="margin-top:14px"><h2><svg class="wxh" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v1.5M3.5 8H5M4.8 4.8l1 1M12.2 5.8l1-1"/><path d="M5.6 11.2A3.5 3.5 0 1 1 11.4 7"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8.5 20Z"/></svg><span id="wxTitel">Wetter in Hamburg</span><span class="sub" id="wxWann" style="margin-left:auto;font-size:13px;font-weight:600"></span></h2><div id="hWx"><div class="sub">Wetter wird geladen …</div></div></div>
 <div class="card hcard" id="meinTag" style="margin-top:14px;border:2px solid color-mix(in srgb,var(--pri2) 35%,var(--line))"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span><span id="mtTitel">Mein Tag</span></h2><div class="sub" style="margin-bottom:4px">Aufgaben heute</div><div id="mtHaus"></div><div class="sub" style="margin:12px 0 4px">Termine heute</div><div id="mtKal"></div></div>
 <div class="card hcard" data-karte="woche" style="margin-top:14px"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Die nächsten 7 Tage<button data-tab="woche">Wochenbericht</button></h2><div id="hWoche"></div></div>
 <div class="hgrid" style="margin-top:14px">
@@ -563,8 +578,8 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=28"></script>
-<script src="store.js?v=28"></script>
+<script src="config.js?v=29"></script>
+<script src="store.js?v=29"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1391,7 +1406,7 @@ function rCockpit(){
   // Karten ein-/ausblenden
   const aus=new Set(COCK().aus||[]);document.querySelectorAll('#t-home [data-karte]').forEach(k=>k.hidden=aus.has(k.dataset.karte)||(k.classList.contains('par')&&!canFix));
   $('hAnpL').innerHTML=KARTEN.filter(k=>canFix||!k.par).map(k=>`<label class="chkl"><input type="checkbox" data-kk="${k.k}" ${aus.has(k.k)?'':'checked'}> ${esc(k.n)}</label>`).join('')+`<label class="chkl" style="margin-top:12px"><input type="checkbox" id="hWbOn" ${COCK().wochenbericht!==false?'checked':''}> Am Wochenende auf den Wochenbericht hinweisen</label><div class="sub">Gilt nur für dich (${esc(PN(LOGIN))}) und wird mit deinem Konto gespeichert.</div>`}
-const KARTEN=[{k:'auf',n:'Deine Aufmerksamkeit ist gefragt'},{k:'woche',n:'Wochenvorschau'},{k:'kal',n:'Als Nächstes (Termine)'},{k:'essen',n:'Essen und Einkauf'},{k:'haus',n:'Rest der Woche (Aufgaben)'},{k:'wun',n:'Essenwünsche',par:1},{k:'rg',n:'Zu bezahlen',par:1},{k:'fr',n:'Fristen und Geburtstage'}];
+const KARTEN=[{k:'auf',n:'Deine Aufmerksamkeit ist gefragt'},{k:'woche',n:'Wochenvorschau'},{k:'wetter',n:'Wetter und Tipps für Finn und Kjell'},{k:'kal',n:'Als Nächstes (Termine)'},{k:'essen',n:'Essen und Einkauf'},{k:'haus',n:'Rest der Woche (Aufgaben)'},{k:'wun',n:'Essenwünsche',par:1},{k:'rg',n:'Zu bezahlen',par:1},{k:'fr',n:'Fristen und Geburtstage'}];
 async function cockSetze(p){if(!db||!LOGIN)return;const c=COCK();const weg={...(c.weg||{})};Object.keys(weg).forEach(k=>{if(weg[k]<today)delete weg[k]});
   await db.doc('einstellungen/cockpit_'+LOGIN).set({aus:c.aus||[],wochenbericht:c.wochenbericht!==false,...c,weg,...p,_sicht:'privat'})}
 function geh(tab,sel,vor){if(vor)vor();showTab(tab);if(tab==='kal'&&kFilt.size){kFilt.clear();rKal()}
@@ -1488,11 +1503,99 @@ function rHome(){
   const fr=AL.filter(a=>a.frist).map(a=>{const{ue,nae}=offen(a),o=ue||nae;return o&&{o,t:Math.round((dateOf(o.d)-dateOf(today))/864e5)}}).filter(x=>x&&x.t<=30&&!imHW.has('frist_'+x.o.key)).sort((a,b)=>a.t-b.t).slice(0,3);
   const gb=B.map(b=>({...b,n:nextBd(b.tag)})).filter(b=>b.n&&b.n.tage<=14&&!imHW.has('geb_'+b.id+'_'+b.n.d.getFullYear())).sort((a,b)=>a.n.tage-b.n.tage).slice(0,3);
   $('hFr').innerHTML=(fr.length||gb.length)?fr.map(f=>`<div class="hev"><span class="t" style="color:${f.t<0?'var(--red)':'var(--amb)'}">${f.t<0?'abgelaufen':f.t===0?'heute':'in '+f.t+' Tagen'}</span><b style="flex:1">${esc(f.o.titel)}</b>${f.o.wer?pchip(f.o.wer):''}<button class="tb" data-erl="${esc(f.o.key)}" aria-pressed="false">Erledigt</button></div>`).join('')+gb.map(b=>`<div class="hev"><span class="t" style="color:var(--red)">${b.n.tage===0?'heute':'in '+b.n.tage+' Tagen'}</span><b style="flex:1">${esc(b.name)}</b><span class="sub">Geburtstag</span></div>`).join(''):'<div class="sub">'+(imHW.size?'Sonst keine Fristen in den nächsten 30 Tagen und keine Geburtstage in den nächsten 14 Tagen.':'In den nächsten 30 Tagen läuft keine Frist ab, keine Geburtstage in den nächsten 14 Tagen.')+'</div>';
+  rWetter();wxLaden();
   rCockpit();
 }
 const setIch=k=>{$('ich').value=k;$('ich').dispatchEvent(new Event('change'))};
 $('hPers').onclick=e=>{const b=e.target.closest('[data-ich]');if(b)setIch(b.dataset.ich)};
 $('wPers').onclick=e=>{const b=e.target.closest('[data-ich]');if(!b)return;setIch(b.dataset.ich);$('welcome').hidden=true;showTab('home')};
+
+/* ---------- Tageswetter mit Tipps für Finn und Kjell (Open-Meteo, ohne Schlüssel, keine persönlichen Daten) ---------- */
+const WX_ORT={n:'Hamburg',lat:53.55,lon:10.0};
+const WX_URL=`https://api.open-meteo.com/v1/forecast?latitude=${WX_ORT.lat}&longitude=${WX_ORT.lon}&timezone=Europe%2FBerlin&forecast_days=3`+
+  '&current=temperature_2m,apparent_temperature,weather_code'+
+  '&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,weather_code,wind_gusts_10m'+
+  '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max';
+let WXD=null,WXT=0,WXL=false,WXF=false;
+try{const c=JSON.parse(localStorage.getItem('fam_wx')||'null');if(c&&c.d){WXD=c.d;WXT=c.t||0}}catch(e){}
+async function wxLaden(){
+  if(WXL||(WXD&&Date.now()-WXT<30*60e3))return;
+  WXL=true;const ac=typeof AbortController==='function'?new AbortController():null,to=setTimeout(()=>ac&&ac.abort(),10e3);
+  try{const r=await fetch(WX_URL,ac?{signal:ac.signal}:{});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.hourly||!j.hourly.time)throw new Error('Format');
+    WXD=j;WXT=Date.now();WXF=false;try{localStorage.setItem('fam_wx',JSON.stringify({t:WXT,d:j}))}catch(e){}}
+  catch(e){WXF=true;WXT=Date.now()-25*60e3} // nach 5 Minuten neu versuchen
+  finally{clearTimeout(to);WXL=false;rWetter()}
+}
+const WMO=c=>c===0?'Sonnig':c===1?'Überwiegend sonnig':c===2?'Teils bewölkt':c===3?'Bedeckt':c===45||c===48?'Nebel':c>=51&&c<=55?'Nieselregen':c===56||c===57?'Gefrierender Niesel':c===61?'Leichter Regen':c===63?'Regen':c===65?'Starker Regen':c===66||c===67?'Gefrierender Regen':c===71?'Leichter Schneefall':c===73?'Schneefall':c===75?'Starker Schneefall':c===77?'Schneegriesel':c>=80&&c<=82?'Regenschauer':c===85||c===86?'Schneeschauer':c===95?'Gewitter':c===96||c===99?'Gewitter mit Hagel':'Wechselhaft';
+const WX_SVG=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const WXI={
+  sonne:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  teils:'<path d="M8 3v1.5M3.5 8H5M4.8 4.8l1 1M12.2 5.8l1-1"/><path d="M5.6 11.2A3.5 3.5 0 1 1 11.4 7"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8.5 20Z"/>',
+  wolke:'<path d="M7 19h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 19Z"/>',
+  nebel:'<path d="M4 9h16M3 13h18M5 17h14"/>',
+  regen:'<path d="M7 15h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15Z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
+  schnee:'<path d="M7 14h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14Z"/><path d="M8 18h.01M12 20h.01M16 18h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/>',
+  gewitter:'<path d="M7 14h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14Z"/><path d="m12.5 15-2.5 4h3l-2 3.5"/>',
+  rad:'<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h6l3.5 7.5M9 9l3.5 7.5L15 9M8 6h3M15 9l-1-3h2.5"/>',
+  bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01" /><path d="M8 6.5h8"/>',
+  jacke:'<path d="M9 3h6l5 3.5-1.8 4.5L16 10v11H8V10l-2.2 1L4 6.5Z"/><path d="M12 6v15M9 3c.5 2 1.5 3 3 3s2.5-1 3-3"/>',
+  muetze:'<path d="M5 16a7 7 0 0 1 14 0"/><rect x="4" y="16" width="16" height="4" rx="2"/><circle cx="12" cy="6" r="2"/>'
+};
+const wxIcon=c=>c<=1?'sonne':c===2?'teils':c===3?'wolke':c===45||c===48?'nebel':(c>=71&&c<=77)||c===85||c===86?'schnee':c>=95?'gewitter':c>=51?'regen':'wolke';
+const gradT=x=>(Math.round(x)===0?0:Math.round(x)).toString().replace('-','−')+'°';
+// Stundenwerte eines Tages zwischen zwei Uhrzeiten (einschließlich)
+function wxStunden(d,tag,von,bis){const H=d.hourly,out=[];H.time.forEach((t,i)=>{if(t.slice(0,10)!==tag)return;const h=+t.slice(11,13);if(h>=von&&h<=bis)out.push({h,t:H.temperature_2m[i],g:H.apparent_temperature[i],pop:H.precipitation_probability?.[i]??0,pr:H.precipitation?.[i]??0,sn:H.snowfall?.[i]??0,c:H.weather_code?.[i]??0,b:H.wind_gusts_10m?.[i]??0})});return out}
+/* Regeln (bewusst einfach und nachvollziehbar):
+   Bus statt Fahrrad bei Gewitter, Glätte (Schnee, gefrierender Regen, Nässe bei ≤ 1 °C), Sturmböen ab 55 km/h oder kräftigem Regen.
+   Jacke und Mütze/Schal/Handschuhe nach der gefühlten Temperatur auf dem Weg; auf dem Fahrrad 3 Grad kälter gerechnet (Fahrtwind). */
+function wxTipp(hin,rueck){
+  const alle=[...hin,...rueck];if(!alle.length)return null;
+  const max=(a,k)=>Math.max(...a.map(x=>x[k])),min=(a,k)=>Math.min(...a.map(x=>x[k])),sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
+  const gr=[],teil=a=>a===hin?'morgens':'mittags';
+  let bus=false;
+  for(const a of [hin,rueck]){if(!a.length)continue;
+    const gew=a.some(x=>x.c>=95),frz=a.some(x=>[56,57,66,67].includes(x.c)),sn=sum(a,'sn'),pr=sum(a,'pr'),pop=max(a,'pop'),tl=min(a,'t'),b=max(a,'b');
+    if(gew){bus=true;gr.push('Gewitter '+teil(a))}
+    if(frz||sn>=0.2||(tl<=1&&pr>=0.2)){bus=true;gr.push((sn>=0.2?'Schnee':'Glättegefahr')+' '+teil(a))}
+    if(b>=55){bus=true;gr.push('Sturmböen bis '+Math.round(b)+' km/h '+teil(a))}
+    if(pr>=2||(pop>=70&&pr>=0.8)){bus=true;gr.push('kräftiger Regen '+teil(a))}}
+  const nass=max(alle,'pop')>=40||sum(alle,'pr')>=0.2;
+  const glatt=!bus&&min(alle,'t')<=0;
+  const gef=min(alle,'g')-(bus?0:3);
+  const jacke=gef<5?'Winterjacke':gef<11?'Warme Jacke':gef<16?'Leichte Jacke oder Pulli':'Keine Jacke nötig';
+  const jackeZ=nass?(gef<16?'am besten wasserdicht':'Regenjacke einpacken'):'';
+  const msh=gef<=1?{s:'drin',t:'Dringend empfohlen',z:'Gefühlt um den Gefrierpunkt, ohne wird es richtig kalt'}:gef<=6?{s:'warn',t:'Empfohlen',z:bus?'Mütze und Handschuhe, Schal bei Wind':'Vor allem Handschuhe auf dem Fahrrad'}:gef<=9&&!bus?{s:'warn',t:'Handschuhe',z:'Für das Fahrrad reichen Handschuhe'}:{s:'',t:'Nicht nötig',z:'Zu warm dafür'};
+  const weg=bus?{t:'Lieber Bus',z:gr.join(', ').replace(/^./,c=>c.toUpperCase())}:{t:'Fahrrad passt',z:glatt?'Achtung, morgens kann es glatt sein':nass?'Regenschauer möglich, Regenhose mitnehmen':'Trocken und kein starker Wind'};
+  return {bus,weg,jacke,jackeZ,msh,gef,nass};
+}
+window.wxTipp=wxTipp; // für die Oberflächentests
+function rWetter(){
+  const el=$('hWx');if(!el)return;
+  if(!WXD){el.innerHTML=`<div class="sub">${WXF?'Wetter gerade nicht erreichbar. Neuer Versuch in ein paar Minuten.':'Wetter wird geladen …'}</div>`;$('wxWann').textContent='';return}
+  const jetzt=berlin(),morgen=plusTage(today,1),h=+jetzt.t.slice(0,2);
+  const tag=h>=17?morgen:today,istMorgen=tag!==today;
+  const schule=wdIdx(tag)<5&&!urlaubAn(tag);
+  const hin=wxStunden(WXD,tag,schule?7:10,schule?8:12),rueck=wxStunden(WXD,tag,schule?13:13,schule?16:17);
+  const tp=wxTipp(hin,rueck);
+  const D=WXD.daily||{},di=(D.time||[]).indexOf(tag);
+  const cur=WXD.current&&!istMorgen?WXD.current:null;
+  const code=cur?cur.weather_code:(di>=0?D.weather_code[di]:(hin[0]||{}).c||0);
+  const tBig=cur?cur.temperature_2m:(hin.length?hin[0].t:(di>=0?D.temperature_2m_max[di]:null));
+  const alt=Date.now()-WXT>3*3600e3;
+  if(!tp||tBig==null){el.innerHTML=`<div class="sub">Für ${istMorgen?'morgen':'heute'} liegt noch keine Vorhersage vor.</div>`;return}
+  $('wxTitel').textContent=`Wetter in ${WX_ORT.n}`;
+  $('wxWann').textContent=istMorgen?'Tipp für morgen':'Heute';
+  const spanne=di>=0?`${gradT(D.temperature_2m_min[di])} bis ${gradT(D.temperature_2m_max[di])}`+(D.precipitation_probability_max?.[di]!=null?` · Regen ${D.precipitation_probability_max[di]} %`:''):'';
+  const wegT=a=>a.length?`${a[0].h}–${a.at(-1).h} Uhr ${gradT(Math.min(...a.map(x=>x.t)))}, gefühlt ${gradT(Math.min(...a.map(x=>x.g)))}`:'';
+  const kind=['finn','kjell'].includes(ich);
+  const wer=kind?`<b style="color:var(--ink)">Dein Tipp${istMorgen?' für morgen':''}</b>`:`<span>Tipp für</span>${pchip('finn')}${pchip('kjell')}`;
+  el.innerHTML=`<div class="wxkopf"><span class="wxi">${WX_SVG(WXI[wxIcon(code)])}</span><div class="wxt"><div class="big">${gradT(tBig)}</div></div><div class="wxt" style="flex:2"><b>${esc(WMO(code))}</b><div class="sub">${cur?'Jetzt · ':istMorgen?'Morgen früh · ':''}${esc(spanne)}</div></div></div>
+  <div class="wxtipp" id="wxTipp"><div class="wxwer">${wer}${schule?'':`<span class="sub">· ${istMorgen?'morgen':'heute'} keine Schule</span>`}</div>
+  <div class="wxz" data-wx="weg">${WX_SVG(WXI[tp.bus?'bus':'rad'])}<div class="wxl"><b>${esc(tp.weg.t)}</b><div class="meta">${esc(tp.weg.z)}</div></div></div>
+  <div class="wxz" data-wx="jacke">${WX_SVG(WXI.jacke)}<div class="wxl"><b>${esc(tp.jacke)}</b><div class="meta">${esc([tp.jackeZ,schule?'Hinweg '+wegT(hin):wegT(hin)].filter(Boolean).join(' · '))}</div></div></div>
+  <div class="wxz" data-wx="msh">${WX_SVG(WXI.muetze)}<div class="wxl"><b>Mütze, Schal, Handschuhe</b><span class="wxs ${tp.msh.s}">${esc(tp.msh.t)}</span><div class="meta">${esc(tp.msh.z)}</div></div></div></div>
+  <div class="sub" style="margin-top:6px;font-size:12px">${alt?'Stand '+new Date(WXT).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+(WXF?', gerade keine Verbindung':'')+' · ':''}Daten: Open-Meteo</div>`;
+}
 
 
 /* ---------- Aktionsmenü (Bearbeiten, Übertragen, Löschen …) ---------- */
@@ -2345,5 +2448,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=28').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=29').catch(()=>{})</script>
 </body></html>
