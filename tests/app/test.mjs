@@ -35,7 +35,16 @@ const daten = () => ({
   wuensche: {}, gerichte: { g1: { name: 'Lasagne', zutaten: 'Nudeln, Hack', mag: ['finn'] } }, plan: {}, lernsets: {}
 });
 
-async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device = devices['iPhone 13'], tz = 'Europe/Berlin', zeit = '2026-12-18T09:00:00+01:00', fail = {}, ki = null, extra = {} } = {}) {
+
+// Beispiel-Wetter im Format von Open-Meteo (3 Tage stündlich ab 18.12.); f(tag, stunde) liefert Abweichungen
+const wetterDaten = (f = () => ({})) => {
+  const tage = ['2026-12-18', '2026-12-19', '2026-12-20'], H = { time: [], temperature_2m: [], apparent_temperature: [], precipitation_probability: [], precipitation: [], snowfall: [], weather_code: [], wind_gusts_10m: [] };
+  for (const d of tage) for (let h = 0; h < 24; h++) { const w = { t: 2, g: -1, pop: 10, pr: 0, sn: 0, c: 2, b: 20, ...f(d, h) };
+    H.time.push(`${d}T${String(h).padStart(2, '0')}:00`); H.temperature_2m.push(w.t); H.apparent_temperature.push(w.g); H.precipitation_probability.push(w.pop); H.precipitation.push(w.pr); H.snowfall.push(w.sn); H.weather_code.push(w.c); H.wind_gusts_10m.push(w.b); }
+  return { current: { temperature_2m: 3, apparent_temperature: 0, weather_code: 2 }, hourly: H,
+    daily: { time: tage, weather_code: [2, 3, 61], temperature_2m_max: [5, 6, 9], temperature_2m_min: [0, 1, 4], precipitation_probability_max: [10, 20, 80] } };
+};
+async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device = devices['iPhone 13'], tz = 'Europe/Berlin', zeit = '2026-12-18T09:00:00+01:00', fail = {}, ki = null, extra = {}, wetter = wetterDaten() } = {}) {
   const ctx = await browser.newContext({ ...device, timezoneId: tz, locale: 'de-DE', serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', e => { console.log('JS-Fehler:', e.message); fehler++; });
@@ -44,6 +53,7 @@ async function neueSeite(browser, { person = 'daniel', rolle = 'eltern', device 
   await ctx.route('**/*', route => {
     const u = new URL(route.request().url());
     if (u.hostname === 'cdn.jsdelivr.net') return route.fulfill({ contentType: TYP.js, body: readFileSync(join(HERE, 'fake-supabase.js')) });
+    if (u.hostname === 'api.open-meteo.com') return wetter ? route.fulfill({ contentType: 'application/json', body: JSON.stringify(wetter) }) : route.abort();
     if (u.hostname === 'cdnjs.cloudflare.com') return route.fulfill({ contentType: TYP.js, body: '' });
     if (u.hostname === 'fz.test') { const f = u.pathname === '/' ? 'index.html' : u.pathname.slice(1); try { return route.fulfill({ contentType: TYP[f.split('.').pop()] || 'application/octet-stream', body: readFileSync(join(ROOT, f)) }); } catch { return route.fulfill({ status: 404, body: '' }); } }
     return route.abort();
@@ -75,6 +85,31 @@ try {
   ok((await page.textContent('#hKal')).includes('Auswärtsspiel'), '„Als Nächstes“ zeigt kommende Termine');
   ok(fg.includes('TÜV Camper') && !fg.includes('Finn') && (await page.textContent('#hAufL')).includes('Geburtstag Finn'), 'Frist in eigener Karte, Geburtstag mit offenem Geschenk nur unter Aufmerksamkeit');
   await page.screenshot({ path: join(OUT, 'iphone-uebersicht.png'), fullPage: true });
+  // Wetter mit Tipps für Finn und Kjell
+  {
+    const wx = () => page.textContent('#hWetter');
+    let x = await wx();
+    ok(x.includes('Wetter in Hamburg') && x.includes('3°') && x.includes('Teils bewölkt') && x.includes('0° bis 5°'), 'Wetter: Karte mit Temperatur, Lage und Spanne');
+    ok(x.includes('Tipp für') && x.includes('Finn') && x.includes('Kjell') && x.includes('Fahrrad passt'), 'Wetter: trocken, Fahrrad passt, Tipp für beide Kinder');
+    ok((await page.textContent('[data-wx="msh"]')).includes('Dringend empfohlen') && (await page.textContent('[data-wx="jacke"]')).includes('Winterjacke'), 'Wetter: bei gefühlt −1° Winterjacke, Mütze/Schal/Handschuhe dringend');
+    ok((await page.textContent('[data-wx="jacke"]')).includes('Hinweg 7–8 Uhr'), 'Wetter: Hinweg-Temperatur angegeben');
+    const T = (o, r = {}) => page.evaluate(([o, r]) => { const s = (a, b, w) => { const out = []; for (let h = a; h <= b; h++) out.push({ h, t: 10, g: 10, pop: 0, pr: 0, sn: 0, c: 1, b: 15, ...w }); return out; }; return wxTipp(s(7, 8, o), s(13, 16, r)); }, [o, r]);
+    let k = await T({ pr: 1.5, pop: 90, c: 63 });
+    ok(k.bus && k.weg.z.includes('Regen') && k.weg.z.includes('morgens'), 'Regel: kräftiger Regen morgens → Bus');
+    k = await T({}, { b: 62 }); ok(k.bus && k.weg.z.includes('62 km/h') && k.weg.z.includes('mittags'), 'Regel: Sturmböen nachmittags → Bus (Rad muss auch heim)');
+    k = await T({}, { c: 95 }); ok(k.bus && k.weg.z.includes('Gewitter'), 'Regel: Gewitter → Bus');
+    k = await T({ t: 0, g: -3, pr: 0.3, pop: 60, c: 71, sn: 0.5 }); ok(k.bus && k.weg.z.includes('Schnee') && k.msh.s === 'drin' && k.jacke === 'Winterjacke', 'Regel: Schnee → Bus, Winterjacke, dringend Mütze/Schal/Handschuhe');
+    k = await T({ t: 1, g: -1, pr: 0.4, pop: 60, c: 61 }); ok(k.bus && k.weg.z.includes('Glätte'), 'Regel: Nässe bei 1° → Glättegefahr, Bus');
+    k = await T({ t: 21, g: 21 }, { t: 23, g: 23 }); ok(!k.bus && k.jacke === 'Keine Jacke nötig' && k.msh.t === 'Nicht nötig', 'Regel: 21° trocken → Fahrrad, keine Jacke, nichts davon nötig');
+    k = await T({ t: 9, g: 8 }); ok(!k.bus && k.jacke === 'Warme Jacke' && k.msh.s === 'warn', 'Regel: 8° gefühlt auf dem Rad → warme Jacke, Handschuhe empfohlen');
+    k = await T({ t: 14, g: 14, pop: 50, pr: 0.3, c: 80 }); ok(!k.bus && k.nass && k.jackeZ === 'am besten wasserdicht' && k.weg.z.includes('Regenhose'), 'Regel: leichte Schauer → Fahrrad mit Regensachen');
+    k = await T({ t: -1, g: -4 }); ok(!k.bus && k.weg.z.includes('glatt'), 'Regel: trockener Frost → Fahrrad mit Glätte-Hinweis');
+    await page.click('#hAnp summary'); await page.uncheck('#hAnpL [data-kk="wetter"]'); await page.waitForTimeout(150);
+    ok(!(await page.isVisible('#hWetter')), 'Wetter-Karte lässt sich ausblenden');
+    await page.check('#hAnpL [data-kk="wetter"]'); await page.waitForTimeout(150);
+    ok(await page.isVisible('#hWetter'), 'Wetter-Karte lässt sich wieder einblenden');
+    await page.$eval('#hWetter', e => e.scrollIntoView()); await page.screenshot({ path: join(OUT, 'iphone-wetter.png') });
+  }
   for (const t of tabs) {
     await page.evaluate(t => document.querySelector(`[data-tab="${t}"]`)?.click(), t);
     await page.waitForTimeout(150);
@@ -115,6 +150,18 @@ try {
   await page.fill('#ekNeu', 'Brot'); await page.click('#ekAdd'); await page.waitForTimeout(100);
   const w = await page.evaluate(() => window.FAKE_CTL.writes.find(x => x[0] === 'einkauf'));
   ok(w && w[2].von === 'daniel', 'Einkauf wird mit angemeldeter Person gespeichert, nicht mit der Ansicht');
+  await ctx.close();
+
+  // Wetter: Kind, abends Tipp für morgen (Samstag, Regen) und ohne Verbindung
+  ({ ctx, page } = await neueSeite(browser, { person: 'kjell', rolle: 'kind', zeit: '2026-12-18T19:00:00+01:00', wetter: wetterDaten((d, h) => d === '2026-12-19' && h >= 10 && h <= 12 ? { pr: 1.2, pop: 85, c: 63, t: 6, g: 3 } : {}) }));
+  { const x = await page.textContent('#hWetter');
+    ok(x.includes('Dein Tipp für morgen') && x.includes('Tipp für morgen') && x.includes('keine Schule'), 'Wetter: abends Tipp für morgen, Kind sieht „Dein Tipp“, Samstag ohne Schule');
+    ok(x.includes('Lieber Bus') && x.includes('Regen'), 'Wetter morgen: Regen → Bus');
+    ok(await ueberlauf(page) <= 0, 'Wetter: kein horizontales Scrollen');
+    await page.$eval('#hWetter', e => e.scrollIntoView()); await page.screenshot({ path: join(OUT, 'iphone-wetter-kind-morgen.png') }); }
+  await ctx.close();
+  ({ ctx, page } = await neueSeite(browser, { wetter: null }));
+  ok((await page.textContent('#hWetter')).includes('nicht erreichbar'), 'Wetter ohne Verbindung: verständlicher Hinweis, kein Fehler');
   await ctx.close();
 
   // 2) Gerät in anderer Zeitzone: trotzdem Berliner Datum

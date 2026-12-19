@@ -43,6 +43,7 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 13. **Phase 6 (v25):** `supabase/migrations/2026-12-18_phase6_dokumente.sql` im SQL Editor ausführen (Dateien folgen der Freigabe ihres Dokuments). Details in `docs/phase-6.md`.
 14. **Phase 7 (v26):** kein SQL, kein Deploy. Details in `docs/phase-7.md`.
 15. **Phase 8 (v27):** `supabase/migrations/2026-12-18_phase8_taschengeld.sql` im SQL Editor ausführen. Details in `docs/phase-8.md`. Gesamtreihenfolge und Prüfliste: `docs/einspielen.md`.
+16. **Tageswetter (v29):** kein SQL, kein Deploy. Details in `docs/wetter.md`.
 
 16. **Stundenplan aus Untis (v30):** Edge Function `untis` deployen, kein SQL, kein Secret. Details in `docs/untis.md`.
 
