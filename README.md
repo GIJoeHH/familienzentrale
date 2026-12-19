@@ -10,6 +10,7 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 - `config.js`: Adresse und öffentlicher Schlüssel des Supabase-Projekts
 - `supabase/schema.sql`: Datenbank und Zugriffsregeln
 - `supabase/functions/ki/`: Server-Funktion für die KI (Anthropic-Schlüssel liegt nur dort)
+- `supabase/functions/untis/`: liest Stundenpläne aus dem freien WebUntis-Zugang der Schule
 
 ## Wer sieht was
 | Bereich | Daniel, Swantje | Finn, Kjell |
@@ -42,6 +43,8 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 13. **Phase 6 (v25):** `supabase/migrations/2026-12-18_phase6_dokumente.sql` im SQL Editor ausführen (Dateien folgen der Freigabe ihres Dokuments). Details in `docs/phase-6.md`.
 14. **Phase 7 (v26):** kein SQL, kein Deploy. Details in `docs/phase-7.md`.
 15. **Phase 8 (v27):** `supabase/migrations/2026-12-18_phase8_taschengeld.sql` im SQL Editor ausführen. Details in `docs/phase-8.md`. Gesamtreihenfolge und Prüfliste: `docs/einspielen.md`.
+
+16. **Stundenplan aus Untis (v30):** Edge Function `untis` deployen, kein SQL, kein Secret. Details in `docs/untis.md`.
 
 9. Kalender-Abos: `supabase/kalender.sql` ausführen und Funktion `belegt` deployen; danach in der App unter Kalender › „Kalender verbinden“ Links eintragen. Alternativ/zusätzlich: In Outlook Web den Kalender mit „Kann sehen, wann ich beschäftigt bin“ veröffentlichen, den ICS-Link als Secret `BELEGT_ICS` hinterlegen, z. B. `{"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://…icloud.com/published/…"]}` (mehrere Kalender pro Person möglich, auch iCloud). Mit Details statt nur „Belegt“, z. B. SpielerPlus: `{"finn":[{"url":"webcal://…","details":true,"art":"Handball"}]}`, und die Funktion `belegt` deployen. Der Link kommt nie ins Repo. Die App zeigt nur graue „Belegt“-Blöcke, ohne Titel und Ort.
 

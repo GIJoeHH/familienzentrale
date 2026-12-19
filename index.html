@@ -61,6 +61,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600}
 button.not{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:17px}
 button[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}
+button[aria-pressed=true] .meta{color:inherit;opacity:.8}
 button:disabled{opacity:.5;cursor:default}
 input,select,textarea{font:inherit;font-size:16px;min-height:44px;width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=file]{padding:8px;background:var(--card)}
@@ -262,7 +263,7 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="app">
 <aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Dokumente</button><button data-tab="assist" class=par><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Assistent</button><button data-tab="pinn"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Pinnwand</button><button data-tab="reise"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Reisen</button><button data-tab="dinge"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haus &amp; Fahrzeuge</button><button data-tab="geld"><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Taschengeld</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v28</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v30</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
@@ -563,8 +564,8 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=28"></script>
-<script src="store.js?v=28"></script>
+<script src="config.js?v=30"></script>
+<script src="store.js?v=30"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1282,9 +1283,51 @@ function lernplanAnlegen(t){const fach=t.fach||t.titel||'Klassenarbeit',wer=(t.w
     notiz:'Lernplan bis '+dKurz(t.datum)+(wahl.length?': '+wahl.length+' kurze Lerneinheiten vorher.':'.')+' Lieber jeden Tag ein bisschen als alles am Ende.',auto:{regel:'lernen',quelle:'termine/'+t.id,datum:t.datum,versatz:-1}}]);
   return(async()=>{let n=0;for(const[id,d]of jobs){if(auftragDa(id))continue;await db.doc('aufgaben/'+id).set({wdh:{art:'einmal'},quelle:'regel',erstellt:Date.now(),...d});n++}fehler(n?'Lernplan angelegt: '+n+' Aufgabe'+(n===1?'':'n'):'Lernplan gibt es schon.',true)})()}
 const notenSchnitt=l=>{const g=l.reduce((s,n)=>s+(+n.gewicht||1),0);return g?l.reduce((s,n)=>s+(+n.note)*(+n.gewicht||1),0)/g:null};
+// Untis: Stundenplan aus dem freien WebUntis-Zugang der Schule (Edge Function „untis“)
+const UNT={},UNTL={},UNTS={};let untSuche=null;
+const UNT_ST={entfall:'Entfall',vertretung:'Vertretung',zusatz:'Zusatz',pruefung:'Prüfung',ereignis:'Hinweis'};
+const untCfg=k=>sInfo(k).untis||null;
+// Kurse der geladenen Wochen: Pflicht (läuft allein) oder Wahl (parallel zu anderen, klassenübergreifend ab 3 Klassen oder aus anderer Klasse)
+function untKurse(d){const m=new Map(),slot=new Map();
+  for(const x of d.stunden||[]){if(!x.fach)continue;const s=x.datum+x.von;(slot.get(s)||slot.set(s,new Set()).get(s)).add(x.fach);
+    const k=m.get(x.fach)||{fach:x.fach,lang:x.fachLang||x.fach,raeume:new Set(),ueber:x.ueber||'',wahl:!!x.ueber||(x.klassen||1)>=3,tage:new Set()};if(x.raum)k.raeume.add(x.raum);k.tage.add(WTK[wdIdx(x.datum)]);m.set(x.fach,k)}
+  for(const s of slot.values())if(s.size>1)s.forEach(f=>{const k=m.get(f);if(k)k.wahl=true});
+  return [...m.values()].sort((a,b)=>(a.wahl-b.wahl)||a.lang.localeCompare(b.lang,'de'))}
+const untHat=(k,x,kurse)=>{if(!x.fach)return true;const c=untCfg(k)?.kurse||{};if(x.fach in c)return !!c[x.fach];const ku=kurse.find(y=>y.fach===x.fach);return ku?!ku.wahl:true};
+async function untisLaden(k,cc){const c=cc||untCfg(k);if(!c||!window.FZ?.untis)return;UNTL[k]=true;rSchuleSoft();
+  try{const r=await FZ.untis({server:c.server,schule:c.schule,klasse:c.klasse,extra:c.extra||[]});if(r?.error){UNT[k]={error:r.error}}else UNT[k]=r||{error:'Keine Antwort von Untis.'}}
+  catch(e){UNT[k]={error:'Untis gerade nicht erreichbar.'}}
+  UNTL[k]=false;rSchuleSoft()}
+function rSchuleSoft(){if($('sInhalt')&&document.getElementById('sUntis'))rSchule()}
+function untisBox(k){const c=untCfg(k),d=UNT[k];
+  if(!c){const r=untSuche;return `<div class="card" id="sUntis"><div class="sub">Stundenplan direkt aus Untis holen, ohne Login. Dafür einmal die Schule suchen.</div><div class="row" style="margin-top:8px"><input id="sUSuche" placeholder="Schulname und Ort" style="flex:1;min-width:180px"><button id="sUSuchen">Suchen</button></div>${r?r.hinweis?`<div class="sub">${esc(r.hinweis)}</div>`:(r.schulen||[]).map((s,i)=>`<div class="hev"><div style="flex:1"><b>${esc(s.name)}</b><div class="meta">${esc(s.adresse||'')}</div></div><button class="tb" data-usch="${i}">Wählen</button></div>`).join('')||'<div class="sub">Keine Schule gefunden.</div>':''}</div>`}
+  const head=`<div class="row"><span class="chip">${esc(c.name||c.schule)}</span><label for="sUKl" style="margin:0">Klasse</label><input id="sUKl" value="${esc(c.klasse||'')}" placeholder="z. B. 8.1" style="width:80px"><label for="sUEx" style="margin:0">Kurse auch aus</label><input id="sUEx" value="${esc((c.extra||[]).join(', '))}" placeholder="z. B. 8.5" style="width:80px"><button id="sULaden"${UNTL[k]?' disabled':''}>${UNTL[k]?'Lädt …':'Aus Untis laden'}</button><button class="tb" id="sUWeg">Schule ändern</button></div>`;
+  if(!d)return `<div class="card" id="sUntis">${head}</div>`;
+  if(d.error)return `<div class="card" id="sUntis">${head}<div class="sub" role="alert" style="margin-top:8px">${esc(d.error)}</div></div>`;
+  const kurse=untKurse(d),wahl=kurse.filter(x=>x.wahl),pfl=kurse.filter(x=>!x.wahl);
+  const ks=(c.kurse||{});
+  const kursBtn=x=>{const an=x.fach in ks?!!ks[x.fach]:!x.wahl;return `<button class="tb" data-ukurs="${esc(x.fach)}" aria-pressed="${an}" title="${esc([...x.raeume].join(', '))}">${esc(x.lang)}${x.lang!==x.fach?` <span class="meta">${esc(x.fach)}</span>`:''}${x.ueber?` <span class="meta">über ${esc(x.ueber)}</span>`:''} <span class="meta">${esc([...x.tage].join(' '))}</span></button>`};
+  const st=(d.stunden||[]).filter(x=>untHat(k,x,kurse)&&x.datum>=plusTage(today,-3));
+  const tage=[...new Set(st.map(x=>x.datum))].sort();
+  const woche=tage.map(t=>`<div class="sub" style="margin-top:10px"><b>${esc(dLong(t))}</b>${t===today?' · heute':''}</div>${st.filter(x=>x.datum===t).map(x=>{const aus=x.status==='entfall';return `<div class="hev"${aus?' style="opacity:.7"':''}><span class="t">${esc(x.von)}</span><b style="flex:1;${aus?'text-decoration:line-through;color:var(--mut)':''}">${esc(x.fachLang||x.text||'–')}</b>${x.raum?`<span class="meta">${esc(x.raum)}</span>`:''}${UNT_ST[x.status]?`<span class="chip">${UNT_ST[x.status]}</span>`:''}${x.text&&x.fachLang?`<div class="meta" style="flex-basis:100%">${esc(x.text)}</div>`:''}</div>`}).join('')}`).join('');
+  const fehlt=(d.wochen||[]).some(w=>!w.ok);
+  return `<div class="card" id="sUntis">${head}
+  ${wahl.length?`<div class="sub" style="margin-top:10px">Welche Kurse hat ${esc(PN(k))}? Antippen zum An- und Abwählen.</div><div class="row" style="flex-wrap:wrap;gap:6px">${wahl.map(kursBtn).join('')}</div>`:''}
+  ${pfl.length?`<details style="margin-top:6px"><summary class="sub">Pflichtfächer (${pfl.length})</summary><div class="row" style="flex-wrap:wrap;gap:6px">${pfl.map(kursBtn).join('')}</div></details>`:''}
+  ${woche||'<div class="sub" style="margin-top:8px">In den sichtbaren Tagen kein Unterricht (z. B. Ferien).</div>'}
+  <div class="row" style="margin-top:10px"><button class="pri" id="sUPlan"${st.some(x=>x.std&&x.fach)?'':' disabled'}>In den Stundenplan übernehmen</button><span class="sub">${fehlt?'Untis zeigt ohne Login nur wenige Tage um heute. ':''}Stand ${esc(new Date(d.stand||Date.now()).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}</span></div></div>`}
+// Fester Stundenplan aus den geladenen Stunden: je Wochentag der erste Tag mit Unterricht, Ausfälle zählen mit (sind nur vorübergehend)
+function untisPlan(k){const d=UNT[k];if(!d?.stunden)return null;const kurse=untKurse(d),neu={},tagVon={};
+  for(const x of d.stunden){if(!x.fach||!x.std||x.status==='zusatz'||x.status==='ereignis'||!untHat(k,x,kurse))continue;const wd=wdIdx(x.datum);if(wd>4)continue;
+    if(tagVon[wd]&&tagVon[wd]!==x.datum)continue;tagVon[wd]=x.datum;const key=wd+'_'+x.std,f=(x.fachLang||x.fach);
+    const alt=neu[key]?.f;neu[key]={f:(alt&&!alt.split('/').includes(f)?alt+'/'+f:alt||f).slice(0,20)}}
+  const tage=Object.keys(tagVon).map(Number);if(!tage.length)return null;
+  const plan=Object.fromEntries(Object.entries(sInfo(k).plan||{}).filter(([key])=>!tage.includes(+key.split('_')[0])));
+  return {plan:{...plan,...neu},tage}}
 function rSchule(){const ks=SKINDER();if(!ks.length){$('sKind').innerHTML='';$('sInhalt').innerHTML='<div class="empty">Die Schulzentrale ist für Finn und Kjell.</div>';return}
   if(!ks.includes(sKind))sKind=ks.includes(ich)?ich:ks[0];
   $('sKind').innerHTML=ks.length>1?ks.map(k=>`<button data-sk="${k}" aria-pressed="${sKind===k}">${PN(k)}</button>`).join(''):'';
+  if(untCfg(sKind)&&!(sKind in UNT)&&!UNTL[sKind]&&db)setTimeout(()=>untisLaden(sKind),0);
   const inf=sInfo(sKind),pl=inf.plan||{},maxS=Math.max(6,...Object.keys(pl).map(k=>+k.split('_')[1]||0));
   const wd=wdIdx(today);
   const plan=`<div class="tw"><table class="splan"><thead><tr><th></th>${WTK.map((t,i)=>`<th${i===wd?' class="h"':''}>${t}</th>`).join('')}</tr></thead><tbody>${[...Array(sPlanEdit?Math.min(10,maxS+2):maxS)].map((_,s)=>`<tr><th>${s+1}.</th>${WTK.map((_,d)=>{const c=pl[d+'_'+(s+1)]||{};return `<td${d===wd?' class="h"':''}>${sPlanEdit?`<input data-pl="${d}_${s+1}" value="${esc(c.f||'')}" aria-label="${WTK[d]} ${s+1}. Stunde" maxlength="20">`:esc(c.f||'')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -1300,6 +1343,7 @@ function rSchule(){const ks=SKINDER();if(!ks.length){$('sKind').innerHTML='';$('
   const doks=(typeof DK!=='undefined'?DK:[]).filter(x=>x.kategorie==='Schule'&&(!x.person||x.person===sKind)).slice(0,10);
   $('sInhalt').innerHTML=`<div class="card"><div class="row"><label for="sKl" style="margin:0">Klasse</label><input id="sKl" value="${esc(inf.klasse||'')}" placeholder="z. B. 8b" style="width:90px"><button id="sKlSave">Speichern</button><span class="sub">Die KI passt Lernkarten und Übungsaufgaben an die Klassenstufe an.</span></div></div>
   <h2>Stundenplan <button class="tb" id="sPlanBtn">${sPlanEdit?'Fertig':'Bearbeiten'}</button></h2>${Object.keys(pl).length||sPlanEdit?plan:'<div class="sub">Noch kein Stundenplan. „Bearbeiten“ antippen und Fächer eintragen.</div>'}
+  <h2>Untis</h2>${untisBox(sKind)}
   <h2>Hausaufgaben</h2>${ha.map(o=>aZeile(o,o.bis<today)).join('')||'<div class="sub">Keine offenen Hausaufgaben.</div>'}
   <details><summary>+ Hausaufgabe</summary><div class="card"><div class="grid"><div><label for="sHaT">Was</label><input id="sHaT" placeholder="z. B. Buch S. 42 Nr. 3"></div><div><label for="sHaF">Fach</label><input id="sHaF" list="sFaecher"></div><div><label for="sHaD">Bis</label><input id="sHaD" type="date" value="${plusTage(today,1)}"></div></div><div class="row" style="margin-top:8px"><button class="pri" id="sHaSave">Speichern</button></div></div></details>
   <h2>Klassenarbeiten, Tests, Referate</h2>${kNeu.map(kaZ).join('')||'<div class="sub">Nichts angekündigt.</div>'}${kAlt.length?`<details class="done-l"><summary>Vergangene (${kAlt.length})</summary>${kAlt.map(kaZ).join('')}</details>`:''}
@@ -1313,7 +1357,13 @@ function rSchule(){const ks=SKINDER();if(!ks.length){$('sKind').innerHTML='';$('
 const sv=id=>($(id)?.value||'').trim();
 $('sKind').onclick=e=>{const b=e.target.closest('[data-sk]');if(b){sKind=b.dataset.sk;sPlanEdit=false;rSchule()}};
 $('sInhalt').onclick=async e=>{const b=e.target.closest('button');if(!b||!db)return;
-  try{if(b.id==='sPlanBtn'){if(sPlanEdit){const plan={};document.querySelectorAll('#sInhalt [data-pl]').forEach(i=>{const v=i.value.trim().slice(0,20);if(v)plan[i.dataset.pl]={f:v}});await db.doc('schule/info_'+sKind).set({...sInfo(sKind),plan,kind:sKind})}sPlanEdit=!sPlanEdit;rSchule();return}
+  try{if(b.id==='sUSuchen'){const q=sv('sUSuche');if(q.length<3){fehler('Bitte Schulname und Ort eingeben.');return}b.disabled=true;const r=await FZ.untis({suche:q});untSuche=r?.error?{hinweis:r.error}:r;rSchule();return}
+    if(b.dataset.usch){const s=untSuche?.schulen?.[+b.dataset.usch];if(!s)return;const kl=(sInfo(sKind).klasse||'').trim();await db.doc('schule/info_'+sKind).set({...sInfo(sKind),kind:sKind,untis:{name:s.name,server:s.server,schule:s.schule,klasse:/\d/.test(kl)&&kl.length>1?kl:'',extra:[],kurse:{}}});untSuche=null;delete UNT[sKind];fehler('Schule gespeichert. Jetzt die Klasse eintragen.',true);return}
+    if(b.id==='sUWeg'){const c=untCfg(sKind);if(c){const i={...sInfo(sKind)};delete i.untis;await db.doc('schule/info_'+sKind).set({...i,kind:sKind})}delete UNT[sKind];return}
+    if(b.id==='sULaden'){const kl=sv('sUKl').slice(0,20);if(!kl){fehler('Bitte die Klasse eintragen, z. B. 8.1');return}const ex=sv('sUEx').split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,3);const c={...untCfg(sKind),klasse:kl,extra:ex};await db.doc('schule/info_'+sKind).set({...sInfo(sKind),kind:sKind,untis:c});await untisLaden(sKind,c);return}
+    if(b.dataset.ukurs){const c=untCfg(sKind),f=b.dataset.ukurs,an=b.getAttribute('aria-pressed')!=='true';await db.doc('schule/info_'+sKind).set({...sInfo(sKind),kind:sKind,untis:{...c,kurse:{...(c.kurse||{}),[f]:an}}});return}
+    if(b.id==='sUPlan'){const r=untisPlan(sKind);if(!r){fehler('Keine Stunden zum Übernehmen.');return}await db.doc('schule/info_'+sKind).set({...sInfo(sKind),kind:sKind,plan:r.plan});fehler('Stundenplan übernommen: '+r.tage.sort().map(i=>WTK[i]).join(', ')+'.',true);return}
+    if(b.id==='sPlanBtn'){if(sPlanEdit){const plan={};document.querySelectorAll('#sInhalt [data-pl]').forEach(i=>{const v=i.value.trim().slice(0,20);if(v)plan[i.dataset.pl]={f:v}});await db.doc('schule/info_'+sKind).set({...sInfo(sKind),plan,kind:sKind})}sPlanEdit=!sPlanEdit;rSchule();return}
     if(b.id==='sKlSave'){await db.doc('schule/info_'+sKind).set({...sInfo(sKind),kind:sKind,klasse:sv('sKl').slice(0,10)});fehler('Klasse gespeichert.',true);return}
     if(b.id==='sHaSave'){const t=sv('sHaT');if(!t){fehler('Bitte eintragen, was zu tun ist.');return}await db.collection('aufgaben').add({titel:(sv('sHaF')?sv('sHaF')+': ':'')+t.slice(0,120),fach:sv('sHaF').slice(0,40),typ:'hausaufgabe',kategorie:'schule',wer:sKind,wdh:{art:'einmal'},start:$('sHaD').value||plusTage(today,1),prio:'normal',teil:[],quelle:'manuell',erstellt:Date.now()});fehler('Hausaufgabe gespeichert.',true);return}
     if(b.id==='sKaSave'){const d=$('sKaD').value,f=sv('sKaF');if(!d||!f){fehler('Bitte Fach und Datum angeben.');return}const ref=await db.collection('termine').add({titel:sv('sKaT').slice(0,160),art:'Klassenarbeit',typ:$('sKaTyp').value,fach:f.slice(0,40),datum:d,von:'',bis:'',ort:'',fahrt:'',notiz:'',wer:[sKind],erstellt:Date.now()});
@@ -2345,5 +2395,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=28').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=30').catch(()=>{})</script>
 </body></html>
