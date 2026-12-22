@@ -80,6 +80,11 @@ const docRef = path => {
 };
 const db = {
   doc: docRef,
+  // Mehrere Einträge in einem Schritt speichern: entweder alle oder keiner
+  async setAlle(c, eintraege) {
+    const { error } = await sb.from('docs').upsert(eintraege.map(([id, data]) => ({ coll: c, id, data, updated_at: new Date().toISOString() }))); if (error) fail(error);
+    if (!subs[c]) return; const m = cache[c] || (cache[c] = new Map()); eintraege.forEach(([id, d]) => m.set(id, d)); emit(c);
+  },
   collection: c => ({
     async add(d) { const ref = docRef(c + '/' + rid()); await ref.set(d); return ref; },
     onSnapshot(cb, err) { (subs[c] = subs[c] || []).push(cb); load(c).catch(e => err && err(e)); live(); return () => { subs[c] = subs[c].filter(f => f !== cb) }; }

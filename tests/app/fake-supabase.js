@@ -31,10 +31,11 @@
       if (st.op === 'upsert' || st.op === 'insert') {
         if (table === 'kalender_quellen') { window.FAKE_CTL.quellen.push({ id: 'q' + window.FAKE_CTL.quellen.length, ...st.row }); return { error: null }; }
         if (table !== 'docs') return { error: null };
-        const { coll, id, data } = st.row;
-        if ((F.fail || {})[coll]) return { error: { message: 'new row violates row-level security policy for table "docs"', code: '42501' } };
-        const neu = !(docs[coll] || {})[id]; (docs[coll] = docs[coll] || {})[id] = data; window.FAKE_CTL.writes.push([coll, id, data]); ver[coll + '/' + id] = neu ? 1 : V(coll, id) + 1;
-        setTimeout(() => emit(neu ? 'INSERT' : 'UPDATE', { coll, id, data, version: V(coll, id) }), 10); return { error: null };
+        const zeilen = Array.isArray(st.row) ? st.row : [st.row];
+        if (zeilen.some(z => (F.fail || {})[z.coll])) return { error: { message: 'new row violates row-level security policy for table "docs"', code: '42501' } };
+        for (const { coll, id, data } of zeilen) { const neu = !(docs[coll] || {})[id]; (docs[coll] = docs[coll] || {})[id] = data; window.FAKE_CTL.writes.push([coll, id, data]); ver[coll + '/' + id] = neu ? 1 : V(coll, id) + 1;
+        setTimeout(() => emit(neu ? 'INSERT' : 'UPDATE', { coll, id, data, version: V(coll, id) }), 10); }
+        return { error: null };
       }
       let r = rows(); if (!r) return { data: [], error: null };
       r = r.filter(x => st.filters.every(f => f(x)));
