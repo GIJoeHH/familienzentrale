@@ -49,6 +49,7 @@ Familien-App der Familie Häusler für iPad, iPhone und Mac: Kalender, Essen und
 17. **Monatsaktion und Tage tauschen (v31):** kein SQL, kein Deploy. Details in `docs/monatsaktion.md`.
 18. **Eigene Icons und Kachelbeschriftung (v32):** kein SQL, kein Deploy. Neue Icons `ic-aufg`, `ic-assist`, `ic-pinn`, `ic-dinge`.
 19. **Weitere eigene Icons (v33):** kein SQL, kein Deploy. `ic-schule`, `ic-doks`, `ic-geld`, `ic-reise`, `ic-woche`; jeder Bereich hat jetzt ein eigenes Icon.
+20. **„Mehr“ scrollt, Kacheln verschiebbar (v34):** kein SQL, kein Deploy. Kachel lange drücken und ziehen (oder „Anordnen“ tippen); die Reihenfolge gilt je Person und steht in `einstellungen/cockpit_<person>` im Feld `kacheln`.
 
 9. Kalender-Abos: `supabase/kalender.sql` ausführen und Funktion `belegt` deployen; danach in der App unter Kalender › „Kalender verbinden“ Links eintragen. Alternativ/zusätzlich: In Outlook Web den Kalender mit „Kann sehen, wann ich beschäftigt bin“ veröffentlichen, den ICS-Link als Secret `BELEGT_ICS` hinterlegen, z. B. `{"daniel":["https://outlook.office365.com/.../calendar.ics","webcal://…icloud.com/published/…"]}` (mehrere Kalender pro Person möglich, auch iCloud). Mit Details statt nur „Belegt“, z. B. SpielerPlus: `{"finn":[{"url":"webcal://…","details":true,"art":"Handball"}]}`, und die Funktion `belegt` deployen. Der Link kommt nie ins Repo. Die App zeigt nur graue „Belegt“-Blöcke, ohne Titel und Ort.
 
@@ -57,4 +58,4 @@ Safari öffnen, App-Adresse aufrufen, Teilen › „Zum Home-Bildschirm“. Einm
 
 ## Tests
 - Datenbankregeln: `tests/db/run.sh` (braucht ein lokales PostgreSQL; nutzt nur Beispieldaten)
-- Oberfläche: `node tests/app/test.mjs` und `node tests/app/test-monat.mjs` (Playwright, Beispieldaten, kein Netz)
+- Oberfläche: `node tests/app/test.mjs`, `node tests/app/test-monat.mjs` und `node tests/app/test-mehr.mjs` (Playwright, Beispieldaten, kein Netz)

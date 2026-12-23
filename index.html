@@ -43,6 +43,19 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.02em}h2{font-size:19
 .sheet{position:fixed;inset:0;z-index:30;background:rgba(10,25,20,.35);display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.15)}
 .sheet h2{margin:0 0 12px}
+/* „Mehr“: nie höher als der sichtbare Bereich, Kopfzeile bleibt stehen, der Rest scrollt */
+#more>div{max-height:calc(100% - env(safe-area-inset-top,0px) - 10px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:0}
+html:has(#more:not([hidden])),body:has(#more:not([hidden])){overflow:hidden}
+.mkopf{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;background:var(--bg);margin:0 -16px;padding:14px 16px 10px}
+.mkopf h2{flex:1;margin:0}
+#more .tiles{position:relative}
+#more .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#more .tile img{pointer-events:none}
+#more.ordnen .tile{cursor:grab;animation:wackeln .32s ease-in-out infinite alternate}
+#more.ordnen .tile:nth-child(2n){animation-delay:-.16s;animation-duration:.36s}
+#more.ordnen .tile.zieh{animation:none;z-index:7;cursor:grabbing;box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:.96}
+@keyframes wackeln{from{rotate:-1.3deg}to{rotate:1.3deg}}
+@media (prefers-reduced-motion:reduce){#more.ordnen .tile{animation:none;border-style:dashed}}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px;min-height:96px;font-size:13px;font-weight:600;white-space:normal;text-align:center;box-shadow:var(--sh)}
 .tile img{width:34px;height:34px}
@@ -580,7 +593,7 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 </section>
 </div></div>
 <nav class="tabbar" aria-label="Schnellzugriff"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mehr</button></nav>
-<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile" data-tab="monat"><img src="img/ic-monat.png" alt="">Monats&shy;aktion</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rech&shy;nungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Kranken&shy;akte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-schule.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburts&shy;tage</button><button class="tile" data-tab="haus"><img src="img/ic-aufg.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-doks.png" alt="">Doku&shy;mente</button><button class="tile par" data-tab="assist"><img src="img/ic-assist.png" alt="">Assistent</button><button class="tile" data-tab="pinn"><img src="img/ic-pinn.png" alt="">Pinnwand</button><button class="tile" data-tab="reise"><img src="img/ic-reise.png" alt="">Reisen</button><button class="tile" data-tab="dinge"><img src="img/ic-dinge.png" alt="">Haus &amp; Fahrzeuge</button><button class="tile" data-tab="geld"><img src="img/ic-geld.png" alt="">Taschen&shy;geld</button><button class="tile" data-tab="woche"><img src="img/ic-woche.png" alt="">Wochen&shy;bericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
+<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><div class="mkopf"><h2 id="moreH" aria-live="polite">Alle Bereiche</h2><button id="moreOrd" aria-pressed="false">Anordnen</button><button id="moreX" aria-label="Schließen">✕</button></div><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile" data-tab="monat"><img src="img/ic-monat.png" alt="">Monats&shy;aktion</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rech&shy;nungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Kranken&shy;akte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-schule.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburts&shy;tage</button><button class="tile" data-tab="haus"><img src="img/ic-aufg.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-doks.png" alt="">Doku&shy;mente</button><button class="tile par" data-tab="assist"><img src="img/ic-assist.png" alt="">Assistent</button><button class="tile" data-tab="pinn"><img src="img/ic-pinn.png" alt="">Pinnwand</button><button class="tile" data-tab="reise"><img src="img/ic-reise.png" alt="">Reisen</button><button class="tile" data-tab="dinge"><img src="img/ic-dinge.png" alt="">Haus &amp; Fahrzeuge</button><button class="tile" data-tab="geld"><img src="img/ic-geld.png" alt="">Taschen&shy;geld</button><button class="tile" data-tab="woche"><img src="img/ic-woche.png" alt="">Wochen&shy;bericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
 <div id="menu" role="menu" hidden></div>
 <button class="fab" id="fab" data-erf aria-label="Erfassen: Foto, PDF, Text oder Diktat">+</button>
 <div class="sheet" id="erf" hidden role="dialog" aria-modal="true" aria-labelledby="erfH"><div class="erfbox">
@@ -602,8 +615,8 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=33"></script>
-<script src="store.js?v=33"></script>
+<script src="config.js?v=34"></script>
+<script src="store.js?v=34"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -645,9 +658,69 @@ const showTab=t=>{if(!TABN[t])t='home';tab=t;document.querySelectorAll('[data-ta
   try{localStorage.setItem('fam_tab',t)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);window.scrollTo(0,0);return}
   const o=e.target.closest('[data-open]');if(o){const d=$(o.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
-const openMore=()=>{$('more').hidden=false};$('moreBtn').onclick=openMore;$('areaBtn').onclick=openMore;$('moreX').onclick=()=>{$('more').hidden=true};
-$('more').onclick=e=>{if(e.target===$('more'))$('more').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('more').hidden=true});
+const openMore=()=>{ordnen(false);$('more').hidden=false;$('more').firstElementChild.scrollTop=0};$('moreBtn').onclick=openMore;$('areaBtn').onclick=openMore;$('moreX').onclick=()=>{$('more').hidden=true};
+$('more').onclick=e=>{if(kZiehtGerade())return;
+  if(ordnenAn){if(!e.target.closest('button'))ordnen(false);return} // wie am iPhone: Tipp ins Leere beendet das Anordnen
+  if(e.target===$('more'))$('more').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ordnenAn)ordnen(false);else $('more').hidden=true});
+/* Kacheln anordnen wie auf dem iPhone-Startbildschirm: lange drücken, ziehen, die anderen rücken nach.
+   Die Reihenfolge steht je Person in einstellungen/cockpit_<person>.kacheln. */
+const kBox=$('more').querySelector('.tiles'),kScroll=$('more').firstElementChild;
+const kAlle=()=>[...kBox.children],kSicht=()=>kAlle().filter(k=>k.offsetWidth),kFolge=()=>kAlle().map(k=>k.dataset.tab);
+const K_STANDARD=kFolge();
+let ordnenAn=false,kSpeichert=0,kEndeZeit=0;
+function ordnen(an){ordnenAn=an;$('more').classList.toggle('ordnen',an);$('moreH').textContent=an?'Kacheln verschieben':'Alle Bereiche';$('moreOrd').textContent=an?'Fertig':'Anordnen';$('moreOrd').setAttribute('aria-pressed',an)}
+$('moreOrd').onclick=()=>ordnen(!ordnenAn);
+// Gespeicherte Folge anwenden; später dazugekommene Bereiche landen hinter ihrem üblichen Vorgänger
+function kSetze(l){const f=[...new Set(Array.isArray(l)?l:[])].filter(t=>K_STANDARD.includes(t));
+  K_STANDARD.forEach((t,i)=>{if(!f.includes(t))f.splice(i?f.indexOf(K_STANDARD[i-1])+1:0,0,t)});
+  if(f.join()!==kFolge().join())f.forEach(t=>kBox.appendChild(kBox.querySelector(`[data-tab="${t}"]`)))}
+function kAnwenden(){if(!kZug&&!kSpeichert)kSetze(COCK().kacheln)}
+async function kSpeichern(){kSpeichert++;try{if(!db||!einDa)throw new Error('Die Daten sind noch nicht geladen.');await cockSetze({kacheln:kFolge()})}catch(err){fehler(err)}finally{kSpeichert--;kAnwenden()}}
+// Kachel an Platz i der sichtbaren Kacheln setzen. Bewegt werden nur die anderen, damit die Berührung an der gezogenen Kachel erhalten bleibt.
+function kNach(el,i){const l=kSicht(),j=l.indexOf(el);if(i===j||i<0||i>=l.length)return false;
+  const mitte=k=>{const r=k.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+  const andere=l.filter(k=>k!==el),alt=andere.map(mitte);
+  const alle=kAlle(),a=alle.indexOf(el),b=alle.indexOf(l[i]);
+  if(b>a)alle.slice(a+1,b+1).forEach(k=>kBox.insertBefore(k,el));else{let n=el.nextSibling;alle.slice(b,a).forEach(k=>kBox.insertBefore(k,n))}
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)andere.forEach((k,n)=>{if(k.kAnim)k.kAnim.cancel();const m=mitte(k),x=alt[n][0]-m[0],y=alt[n][1]-m[1];
+    if(Math.abs(x)+Math.abs(y)>2)k.kAnim=k.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:220,easing:'ease-out'})});
+  return true}
+let kZug=null,kWarte=null; // kZug = laufendes Ziehen, kWarte = Finger liegt auf, noch nicht entschieden
+const kZiehtGerade=()=>!!kZug||Date.now()-kEndeZeit<60;
+function kLos(){const w=kWarte;kWarte=null;clearTimeout(w.uhr);if(!ordnenAn)ordnen(true);
+  const r=kBox.getBoundingClientRect();kZug={el:w.el,x:w.x,y:w.y,gx:w.x-r.left-w.el.offsetLeft,gy:w.y-r.top-w.el.offsetTop,vorher:kFolge().join()};w.el.classList.add('zieh');kZiehe();requestAnimationFrame(kRand)}
+function kZiehe(){const z=kZug,r=kBox.getBoundingClientRect(),el=z.el,px=z.x-r.left,py=z.y-r.top;
+  let best=-1,d=Infinity;kSicht().forEach((k,i)=>{const q=(k.offsetLeft+k.offsetWidth/2-px)**2+(k.offsetTop+k.offsetHeight/2-py)**2;if(q<d){d=q;best=i}});
+  kNach(el,best);el.style.transform=`translate(${px-z.gx-el.offsetLeft}px,${py-z.gy-el.offsetTop}px) scale(1.08)`}
+// Am oberen und unteren Rand rollt das Blatt beim Ziehen mit
+function kRand(){if(!kZug)return;const r=kScroll.getBoundingClientRect(),o=r.top+100-kZug.y,u=kZug.y-(r.bottom-70),v=o>0?-Math.min(10,o/6):u>0?Math.min(10,u/6):0;
+  if(v){const s=kScroll.scrollTop;kScroll.scrollTop+=v;if(kScroll.scrollTop!==s)kZiehe()}requestAnimationFrame(kRand)}
+function kAuf(el,x,y){kWarte={el,x,y,uhr:setTimeout(kLos,ordnenAn?150:450)}}
+// Liefert true, wenn die Bewegung zum Ziehen gehört und der Browser nicht scrollen soll
+function kWeg(x,y,maus){if(kZug){kZug.x=x;kZug.y=y;kZiehe();return true}if(!kWarte)return false;
+  const passt=kScroll.scrollHeight<=kScroll.clientHeight,weit=Math.hypot(x-kWarte.x,y-kWarte.y)>8;
+  if(ordnenAn&&(maus||passt)){if(weit){kLos();kZug.x=x;kZug.y=y;kZiehe()}return true}
+  if(weit){clearTimeout(kWarte.uhr);kWarte=null}return false}
+function kLoslassen(){if(kWarte){clearTimeout(kWarte.uhr);kWarte=null}if(!kZug)return false;
+  const{el,vorher}=kZug,von=el.style.transform;kZug=null;kEndeZeit=Date.now();el.style.transform='';el.classList.remove('zieh');
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{transform:von,zIndex:5},{transform:'none',zIndex:5}],{duration:180,easing:'ease-out'});
+  if(kFolge().join()!==vorher)kSpeichern();else kAnwenden();return true}
+kBox.addEventListener('touchstart',e=>{if(e.touches.length>1){kLoslassen();return}const k=e.target.closest('.tile');if(k)kAuf(k,e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+kBox.addEventListener('touchmove',e=>{if(kWeg(e.touches[0].clientX,e.touches[0].clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+kBox.addEventListener('touchend',e=>{if(kLoslassen()&&e.cancelable)e.preventDefault()});
+kBox.addEventListener('touchcancel',kLoslassen);
+kBox.addEventListener('mousedown',e=>{const k=e.target.closest('.tile');if(k&&e.button===0)kAuf(k,e.clientX,e.clientY)});
+document.addEventListener('mousemove',e=>{if(kZug||kWarte)kWeg(e.clientX,e.clientY,true)});
+document.addEventListener('mouseup',kLoslassen);
+kBox.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+kBox.addEventListener('dragstart',e=>e.preventDefault());
+// Beim Anordnen öffnet ein Tipp auf eine Kachel den Bereich nicht
+kBox.addEventListener('click',e=>{if((ordnenAn||kZiehtGerade())&&e.target.closest('.tile')){e.preventDefault();e.stopPropagation()}},true);
+// Tastatur: beim Anordnen mit den Pfeiltasten verschieben
+kBox.addEventListener('keydown',e=>{const k=e.target.closest('.tile');if(!ordnenAn||!k||!e.key.startsWith('Arrow'))return;e.preventDefault();
+  const sp=getComputedStyle(kBox).gridTemplateColumns.split(' ').length,s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-sp,ArrowDown:sp}[e.key];
+  if(kNach(k,kSicht().indexOf(k)+s)){k.focus();kSpeichern()}});
 showTab(tab);
 let db=null,assets=null,sample=null,downloads=null;
 let T=[],G=[],PL={},R=[];
@@ -1509,7 +1582,7 @@ $('sInhalt').onchange=e=>{if(e.target.id==='sNArt')$('sNG').value=NOTART[e.targe
 /* ---------- Cockpit: Regeln, Hinweise, Wochenvorschau ---------- */
 // Jede Regel liefert Hinweise mit stabilem Schlüssel. Aktionen legen Datensätze mit festen IDs an
 // (auto_<regel>_<quelle>), deshalb entstehen auch bei mehrfachem Auslösen keine Doppelungen.
-let EIN=[];
+let EIN=[],einDa=false; // einDa: Einstellungen sind geladen, erst dann darf gespeichert werden
 const COCK=()=>EIN.find(x=>x.id==='cockpit_'+LOGIN)||{};
 const KINDER=['finn','kjell'];
 const tageBis=d=>Math.round((dateOf(d)-dateOf(today))/864e5);
@@ -2604,7 +2677,7 @@ bereit=true;showTab(tab);rAll();
   $('aboList').onclick=async e=>{const t=e.target.closest('[data-abotest]');if(t){const q=ABOQ.find(x=>x.id===t.dataset.abotest);if(!q)return;t.disabled=true;msg('aboMsg','Prüfe „'+(q.name||'Kalender')+'“ …');const p=await FZ.belegtPruefen(q.url,q.details).catch(()=>null);t.disabled=false;msg('aboMsg',(q.name||'Kalender')+': '+aboText(p));return}
     const b=e.target.closest('[data-abodel]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}await FZ.sb.from('kalender_quellen').delete().eq('id',b.dataset.abodel);rAbo();ladeBelegt()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ladeBelegt()});
-  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('schule',v=>SCH=v);sub('noten',v=>NO=v);sub('reisen',v=>RS=v);sub('gegenstaende',v=>GG=v);sub('taschengeld',v=>TG=v);sub('pinnwand',v=>PW=v);sub('aktionsideen',v=>MI=v);sub('monatsaktionen',v=>MA=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;URL_=v.find(x=>x.id==='urlaub')||{}});
+  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('schule',v=>SCH=v);sub('noten',v=>NO=v);sub('reisen',v=>RS=v);sub('gegenstaende',v=>GG=v);sub('taschengeld',v=>TG=v);sub('pinnwand',v=>PW=v);sub('aktionsideen',v=>MI=v);sub('monatsaktionen',v=>MA=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;einDa=true;kAnwenden();URL_=v.find(x=>x.id==='urlaub')||{}});
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
   db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=d.data()||1);rAuf();rHome()},()=>{});sub('gerichte',v=>G=v);sub('wuensche',v=>WU=v);if(canFix){sub('rechnungen',v=>R=v);sub('gesundheit',v=>GD=v)}
@@ -2613,5 +2686,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=33').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=34').catch(()=>{})</script>
 </body></html>
