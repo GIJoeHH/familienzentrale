@@ -114,7 +114,12 @@ try {
     ({ ctx, page } = await neueSeite(browser, { device: { viewport: { width, height: 844 } } }));
     const raus = await page.evaluate(() => { document.getElementById('more').hidden = false; return [...document.querySelectorAll('#more .tile')].filter(t => { const r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(), k = t.getBoundingClientRect(); return a.left < k.left || a.right > k.right; }).map(t => t.textContent); });
     ok(!raus.length, `Kacheln bei ${width} px: Text passt ${raus.join(', ')}`);
-    if (width === 390) ok(new Set(await page.$$eval(['haus', 'assist', 'pinn', 'dinge'].map(t => `#more [data-tab="${t}"] img`).join(), l => l.filter(i => i.naturalWidth).map(i => i.src))).size === 4, 'Aufgaben, Assistent, Pinnwand, Haus & Fahrzeuge haben eigene Icons');
+    if (width === 390) {
+      const bilder = await page.$$eval('#more .tile img', l => l.map(i => i.naturalWidth ? i.src : ''));
+      ok(bilder.every(Boolean) && new Set(bilder).size === bilder.length, 'Alle Bereiche: jedes Icon lädt und kommt nur einmal vor');
+      const falsch = await page.$$eval('#more .tile[data-tab]', l => l.filter(k => { const n = document.querySelector(`.side [data-tab="${k.dataset.tab}"] .ni`); return !n || !n.getAttribute('style').includes(k.querySelector('img').getAttribute('src')); }).map(k => k.dataset.tab));
+      ok(!falsch.length, `Seitenleiste nutzt dieselben Icons ${falsch.join(', ')}`);
+    }
     await ctx.close();
   }
 
