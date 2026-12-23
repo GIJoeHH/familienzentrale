@@ -109,6 +109,15 @@ try {
   ok(await page.textContent('#heute') === 'Samstag, 19. Dezember 2026', 'Datum folgt Europe/Berlin auch bei anderer Gerätezeitzone');
   await ctx.close();
 
+  // 2b) „Alle Bereiche“: Beschriftung bleibt in der Kachel, eigene Icons
+  for (const width of [320, 375, 390]) {
+    ({ ctx, page } = await neueSeite(browser, { device: { viewport: { width, height: 844 } } }));
+    const raus = await page.evaluate(() => { document.getElementById('more').hidden = false; return [...document.querySelectorAll('#more .tile')].filter(t => { const r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(), k = t.getBoundingClientRect(); return a.left < k.left || a.right > k.right; }).map(t => t.textContent); });
+    ok(!raus.length, `Kacheln bei ${width} px: Text passt ${raus.join(', ')}`);
+    if (width === 390) ok(new Set(await page.$$eval(['haus', 'assist', 'pinn', 'dinge'].map(t => `#more [data-tab="${t}"] img`).join(), l => l.filter(i => i.naturalWidth).map(i => i.src))).size === 4, 'Aufgaben, Assistent, Pinnwand, Haus & Fahrzeuge haben eigene Icons');
+    await ctx.close();
+  }
+
   // 3) Finn (Kind)
   ({ ctx, page } = await neueSeite(browser, { person: 'finn', rolle: 'kind' }));
   ok(!(await page.isVisible('.tabbar [data-tab="rg"]')) && !(await page.evaluate(() => [...document.querySelectorAll('#more .tile.par')].some(t => t.offsetParent))), 'Finn sieht keine Eltern-Bereiche');
