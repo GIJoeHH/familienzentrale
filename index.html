@@ -106,7 +106,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color
 .likes button{min-height:40px;padding:4px 10px;font-size:13px;border-radius:999px}
 .wk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
 .wk:last-child{border-bottom:0}
-#wPlan{background:var(--card);border-radius:var(--r);padding:4px 14px;border:1px solid var(--line);box-shadow:var(--sh);margin-top:10px}
+.wk .tzb{width:100%;justify-content:space-between;white-space:normal;text-align:left}.tzb.neu{border-color:var(--pri2);background:var(--soft)}.tzb.neu:disabled{opacity:.85}.tzb.hand{border:2px dashed var(--pri2)}.tzb i{font-style:normal;font-size:12px;font-weight:600;color:var(--pri2);flex:none}
+#tzBar{position:sticky;top:0;z-index:12;margin:10px 0 0}#tzBar[hidden]{display:none}
+.mo{padding:12px 0;border-bottom:1px solid var(--line)}.mo:last-child{border-bottom:0}.mo.jetzt>.row b{color:var(--pri2)}.mo .wahl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}@media (min-width:500px){.mo .wahl{grid-template-columns:minmax(0,1fr) 170px}}
+.mi .row select{width:auto;max-width:100%;flex:1 1 170px}
+#wPlan,#mPlan{background:var(--card);border-radius:var(--r);padding:4px 14px;border:1px solid var(--line);box-shadow:var(--sh);margin-top:10px}
 details>summary{cursor:pointer;font-weight:600;margin:12px 0;color:var(--pri2);min-height:32px;display:flex;align-items:center}
 /* Personen-Farben an Filtern */
 :is([data-f],[data-p],[data-lf],[data-k],[data-ich]){--pc:var(--p-alle)}
@@ -275,9 +279,9 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 .wxl .wxs{margin:4px 0 2px}.wxs.warn{--wc:var(--amb)}.wxs.drin{--wc:var(--red);background:var(--wc);color:#fff}
 </style>
 <div class="app">
-<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Dokumente</button><button data-tab="assist" class=par><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Assistent</button><button data-tab="pinn"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Pinnwand</button><button data-tab="reise"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Reisen</button><button data-tab="dinge"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haus &amp; Fahrzeuge</button><button data-tab="geld"><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Taschengeld</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
+<aside class="side"><button class="logo" data-tab="home" style="font-size:20px;font-weight:800;padding:0;background:none"><img src="img/app-180.png" alt="">Familie Häusler</button><nav id="nav" aria-label="Bereiche" style="display:contents"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button data-tab="monat"><span class="ni" style="--ic:url(img/ic-monat.png)" aria-hidden="true"></span>Monatsaktion</button><button data-tab="rg" class=par><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Rechnungen</button><button data-tab="akte" class=par><span class="ni" style="--ic:url(img/ic-akte.png)" aria-hidden="true"></span>Krankenakte</button><button data-tab="lern"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Lernen</button><button data-tab="schule"><span class="ni" style="--ic:url(img/ic-lern.png)" aria-hidden="true"></span>Schule</button><button data-tab="geb"><span class="ni" style="--ic:url(img/ic-geb.png)" aria-hidden="true"></span>Geburtstage</button><button data-tab="haus"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Aufgaben</button><button data-tab="doks"><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Dokumente</button><button data-tab="assist" class=par><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Assistent</button><button data-tab="pinn"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Pinnwand</button><button data-tab="reise"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Reisen</button><button data-tab="dinge"><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Haus &amp; Fahrzeuge</button><button data-tab="geld"><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Taschengeld</button><button data-tab="woche"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Wochenbericht</button><button data-tab="fix" id=fixTab class=par><span class="ni" style="--ic:url(img/ic-fix.png)" aria-hidden="true"></span>Fixkosten</button></nav><button class="pri" data-erf style="margin:10px 0 4px">+ Erfassen</button><button data-tab="verlauf" class="abm">Zuletzt gelöscht</button><div class="sub angem" style="padding:4px 14px"></div><button data-logout>Abmelden</button></aside>
 <div class="main">
-<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v30</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
+<header class="top"><button class="logo" data-tab="home" aria-label="Zur Übersicht"><img src="img/app-180.png" alt=""><span><span style="display:block">Familie Häusler</span></span></button><div class="when"><span id="heute"></span><span class="sub" id="stat">verbinde …</span><span class="sub" style="opacity:.5">v31</span></div><label class="ichw" style="margin:0 0 0 auto" title="Filtert die Anzeige. Wer angemeldet ist, steht unter „Mehr“."><span class="lbl">Ansicht</span> <select id="ich" aria-label="Ansicht"></select></label></header>
 <div class="banner" id="offline" hidden role="status">Keine Verbindung. Angezeigte Daten sind vielleicht nicht aktuell, Änderungen werden nicht gespeichert.</div>
 <button class="area" id="areaBtn" aria-haspopup="dialog"><span><span class="ni" id="areaIc" aria-hidden="true"></span><b id="areaName">Übersicht</b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
@@ -291,6 +295,7 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="hgrid" style="margin-top:14px">
 <div class="card hcard" data-karte="kal"><h2><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Als Nächstes<button data-tab="kal">Kalender</button></h2><div id="hKal"></div></div>
 <div class="card hcard" data-karte="essen"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen<button data-tab="essen">Wochenplan</button></h2><div id="hEssen"></div></div>
+<div class="card hcard" data-karte="monat"><h2><span class="ni" style="--ic:url(img/ic-monat.png)" aria-hidden="true"></span>Monatsaktion<button data-tab="monat">Alle Monate</button></h2><div id="hMonat"></div></div>
 <div class="card hcard" data-karte="haus"><h2><span class="ni" style="--ic:url(img/ic-haus.png)" aria-hidden="true"></span>Rest der Woche<button data-tab="haus">Alle Aufgaben</button></h2><div id="hHaus"></div></div>
 <div class="card hcard par" style="flex-direction:column" data-karte="wun"><h2><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essenwünsche<button data-tab="essen">Ansehen</button></h2><div id="hWun"></div></div>
 <div class="card hcard par" style="flex-direction:column" data-karte="rg"><h2><span class="ni" style="--ic:url(img/ic-rg.png)" aria-hidden="true"></span>Zu bezahlen<button data-tab="rg">Rechnungen</button></h2><div id="hRg"></div></div>
@@ -354,7 +359,8 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div id="wuList" style="margin-top:8px"></div></div>
 <div class="cols2"><div>
 <h2>Wochenplan</h2>
-<div class="row"><button id="wPrev">‹ Woche</button><b id="wLabel"></b><button id="wNext">Woche ›</button><button id="wAuto">Leere Tage füllen</button></div>
+<div class="row"><button id="wPrev">‹ Woche</button><b id="wLabel"></b><button id="wNext">Woche ›</button><button id="wAuto">Leere Tage füllen</button><button id="wTausch" aria-pressed="false">Tage tauschen</button></div>
+<div class="card" id="tzBar" hidden><div id="tzTxt" aria-live="polite"></div><div class="row" id="tzAkt" style="margin-top:8px"></div></div>
 <div id="wPlan"></div>
 </div><div>
 <h2>Einkaufsliste</h2>
@@ -371,6 +377,22 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <label style="margin-top:8px">Zutaten (durch Komma getrennt)</label><textarea id="gZut"></textarea>
 <div class="row" style="margin-top:8px"><button class="pri" id="gSave">Speichern</button><span class="sub" id="gMsg"></span></div></div>
 </details>
+</section>
+
+<section id="t-monat" hidden>
+<div class="sh"><h1><span class="ni" style="--ic:url(img/ic-monat.png)" aria-hidden="true"></span>Monatsaktion</h1></div>
+<div class="sub" style="margin-top:8px">Jeden Monat etwas Besonderes, alle zusammen. Alle schlagen vor und stimmen mit ♥ ab, Daniel und Swantje tragen den Monat ein.</div>
+<div class="cols2"><div>
+<h2>Unsere Monate</h2>
+<div class="row"><button id="mPrev" aria-label="Frühere Monate">‹</button><b id="mLabel" style="flex:1;text-align:center"></b><button id="mNext" aria-label="Spätere Monate">›</button></div>
+<div id="mPlan"></div>
+</div><div>
+<h2>Vorschläge <span class="sub" id="miN"></span></h2>
+<div class="card" id="miForm"><label for="miText" id="miLbl">Was wollen wir mal machen?</label><input id="miText" maxlength="100" placeholder="z. B. Kletterpark, Kanutour, Escape Room">
+<label for="miNotiz" style="margin-top:8px">Details (optional)</label><input id="miNotiz" maxlength="300" placeholder="z. B. Ort, Kosten, was man braucht">
+<div class="row" style="margin-top:8px"><button class="pri" id="miAdd">Vorschlagen</button><button id="miAbbr" hidden>Abbrechen</button><span class="sub" id="miMsg" aria-live="polite"></span></div></div>
+<div id="miList"></div>
+</div></div>
 </section>
 
 <section id="t-rg" hidden>
@@ -557,7 +579,7 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 </section>
 </div></div>
 <nav class="tabbar" aria-label="Schnellzugriff"><button data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Übersicht</button><button data-tab="kal"><span class="ni" style="--ic:url(img/ic-kal.png)" aria-hidden="true"></span>Kalender</button><button data-tab="essen"><span class="ni" style="--ic:url(img/ic-essen.png)" aria-hidden="true"></span>Essen</button><button id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mehr</button></nav>
-<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-lern.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Dokumente</button><button class="tile par" data-tab="assist"><img src="img/ic-haus.png" alt="">Assistent</button><button class="tile" data-tab="pinn"><img src="img/ic-haus.png" alt="">Pinnwand</button><button class="tile" data-tab="reise"><img src="img/ic-kal.png" alt="">Reisen</button><button class="tile" data-tab="dinge"><img src="img/ic-haus.png" alt="">Haus &amp; Fahrzeuge</button><button class="tile" data-tab="geld"><img src="img/ic-fix.png" alt="">Taschengeld</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
+<div class="sheet" id="more" hidden role="dialog" aria-label="Alle Bereiche"><div><h2>Alle Bereiche</h2><div class="tiles"><button class="tile" data-tab="kal"><img src="img/ic-kal.png" alt="">Kalender</button><button class="tile" data-tab="essen"><img src="img/ic-essen.png" alt="">Essen</button><button class="tile" data-tab="monat"><img src="img/ic-monat.png" alt="">Monatsaktion</button><button class="tile par" data-tab="rg"><img src="img/ic-rg.png" alt="">Rechnungen</button><button class="tile par" data-tab="akte"><img src="img/ic-akte.png" alt="">Krankenakte</button><button class="tile" data-tab="lern"><img src="img/ic-lern.png" alt="">Lernen</button><button class="tile" data-tab="schule"><img src="img/ic-lern.png" alt="">Schule</button><button class="tile" data-tab="geb"><img src="img/ic-geb.png" alt="">Geburtstage</button><button class="tile" data-tab="haus"><img src="img/ic-haus.png" alt="">Aufgaben</button><button class="tile" data-tab="doks"><img src="img/ic-rg.png" alt="">Dokumente</button><button class="tile par" data-tab="assist"><img src="img/ic-haus.png" alt="">Assistent</button><button class="tile" data-tab="pinn"><img src="img/ic-haus.png" alt="">Pinnwand</button><button class="tile" data-tab="reise"><img src="img/ic-kal.png" alt="">Reisen</button><button class="tile" data-tab="dinge"><img src="img/ic-haus.png" alt="">Haus &amp; Fahrzeuge</button><button class="tile" data-tab="geld"><img src="img/ic-fix.png" alt="">Taschengeld</button><button class="tile" data-tab="woche"><img src="img/ic-kal.png" alt="">Wochenbericht</button><button class="tile par" data-tab="fix"><img src="img/ic-fix.png" alt="">Fixkosten</button></div><button data-tab="verlauf" style="width:100%;margin-top:14px">Zuletzt gelöscht</button><button id="moreX" style="width:100%;margin-top:8px">Schließen</button><div class="sub angem" style="text-align:center;margin-top:12px"></div><button data-logout style="width:100%;margin-top:8px">Abmelden</button></div></div>
 <div id="menu" role="menu" hidden></div>
 <button class="fab" id="fab" data-erf aria-label="Erfassen: Foto, PDF, Text oder Diktat">+</button>
 <div class="sheet" id="erf" hidden role="dialog" aria-modal="true" aria-labelledby="erfH"><div class="erfbox">
@@ -579,8 +601,8 @@ ul.mp{margin:4px 0 0;padding-left:18px}ul.mp li{margin:3px 0}
 <div class="welcome" id="welcome" hidden><img src="img/app-512.png" alt=""><h1>Familienzentrale</h1><p id="lgTxt">Moin! Bitte anmelden.</p><form class="login" id="loginF"><input id="lgMail" type="email" autocomplete="username" placeholder="E-Mail" required><input id="lgPw" type="password" autocomplete="current-password" placeholder="Passwort" required><button class="pri" id="lgGo">Anmelden</button><button type="button" class="lk" id="lgReset">Passwort vergessen?</button><div class="sub" id="lgMsg" aria-live="polite"></div></form><div class="pers" id="wPers" hidden><button data-ich="daniel" aria-pressed="false">Daniel</button><button data-ich="swantje" aria-pressed="false">Swantje</button><button data-ich="finn" aria-pressed="false">Finn</button><button data-ich="kjell" aria-pressed="false">Kjell</button><button data-ich="alle" aria-pressed="false">Nur schauen</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=30"></script>
-<script src="store.js?v=30"></script>
+<script src="config.js?v=31"></script>
+<script src="store.js?v=31"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -614,10 +636,11 @@ const setHeute=()=>{$('heute').textContent=dateOf(today).toLocaleDateString('de-
 $('ich').innerHTML='<option value="alle">Alle</option>'+P.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');$('ich').value=ich;
 $('ich').onchange=()=>{ich=$('ich').value;try{localStorage.setItem('fam_ich',ich)}catch(e){};kFilt=new Set(ich==='alle'?[]:[ich]);rKal();rHome()};
 // Tabs
-const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Dokumente',assist:'Assistent',reise:'Reisen',dinge:'Haus & Fahrzeuge',geld:'Taschengeld',pinn:'Pinnwand',woche:'Wochenbericht',schule:'Schule',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
+const TABN={home:'Übersicht',kal:'Kalender',essen:'Essen',monat:'Monatsaktion',rg:'Rechnungen',akte:'Krankenakte',lern:'Lernen',geb:'Geburtstage',haus:'Aufgaben',doks:'Dokumente',assist:'Assistent',reise:'Reisen',dinge:'Haus & Fahrzeuge',geld:'Taschengeld',pinn:'Pinnwand',woche:'Wochenbericht',schule:'Schule',fix:'Fixkosten',verlauf:'Zuletzt gelöscht'};
+let bereit=false; // erst am Ende des Skripts true: vorher sind die Daten der Bereiche noch nicht angelegt
 let tab='home';try{tab=localStorage.getItem('fam_tab')||'home'}catch(e){}
 const showTab=t=>{if(!TABN[t])t='home';tab=t;document.querySelectorAll('[data-tab]').forEach(b=>{if(!b.classList.contains('logo'))b.setAttribute('aria-current',b.dataset.tab===t?'page':'false')});Object.keys(TABN).forEach(x=>$('t-'+x).hidden=x!==t);
-  $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t==='woche'?'kal':t==='schule'?'lern':t==='assist'||t==='dinge'||t==='pinn'?'haus':t==='reise'?'kal':t==='geld'?'fix':t}.png)`);if(t==='reise'&&typeof rReisen==='function')rReisen();if(t==='dinge'&&typeof rDinge==='function')rDinge();if(t==='geld'&&typeof rGeld==='function')rGeld();if(t==='pinn'&&typeof rPinn==='function')rPinn();if(t==='assist'&&typeof rAssist==='function')rAssist();if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();if(t==='woche'&&typeof rWoche==='function')rWoche();if(t==='schule'&&typeof rSchule==='function')rSchule();$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
+  $('areaName').textContent=TABN[t];$('areaIc').style.setProperty('--ic',`url(img/ic-${t==='home'||t==='verlauf'?'kal':t==='doks'?'rg':t==='woche'?'kal':t==='schule'?'lern':t==='assist'||t==='dinge'||t==='pinn'?'haus':t==='reise'?'kal':t==='geld'?'fix':t}.png)`);if(bereit){if(t==='monat')rMonat();if(t==='reise'&&typeof rReisen==='function')rReisen();if(t==='dinge'&&typeof rDinge==='function')rDinge();if(t==='geld'&&typeof rGeld==='function')rGeld();if(t==='pinn'&&typeof rPinn==='function')rPinn();if(t==='assist'&&typeof rAssist==='function')rAssist();if(t==='verlauf')rVerlauf();if(t==='doks'&&typeof rDok==='function')rDok();if(t==='woche'&&typeof rWoche==='function')rWoche();if(t==='schule'&&typeof rSchule==='function')rSchule()}$('moreBtn').setAttribute('aria-current',['home','kal','essen'].includes(t)?'false':'page');$('more').hidden=true;$('areaBtn').hidden=t==='home';
   try{localStorage.setItem('fam_tab',t)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);window.scrollTo(0,0);return}
   const o=e.target.closest('[data-open]');if(o){const d=$(o.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
@@ -646,7 +669,7 @@ $('kArt').onchange=()=>{$('kFachW').hidden=$('kArt').value!=='Klassenarbeit'};
 $('kDatum').value=today;
 $('kWer').innerHTML=P.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${p.n}</button>`).join('');
 $('kWer').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
-const QUELLE={ics:'importiert',erfassen:'aus Erfassen',regel:'vorgeschlagen'};
+const QUELLE={monat:'Monatsaktion',ics:'importiert',erfassen:'aus Erfassen',regel:'vorgeschlagen'};
 const tMin=s=>{const m=/^(\d\d):(\d\d)$/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
 const tUhr=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
 const tSpanne=t=>{const a=tMin(t.von);if(a===null)return null;const b=tMin(t.bis);return[a,b!==null&&b>a?b:a+60]};
@@ -720,11 +743,40 @@ const wocheStart=s=>{const d=dateOf(s);d.setDate(d.getDate()-wdIdx(s));return d}
 let wStart=wocheStart(today);
 const wDays=()=>[...Array(7)].map((_,i)=>{const d=new Date(wStart);d.setDate(d.getDate()+i);return ymd(d)});
 const gById=id=>G.find(g=>g.id===id);
+// Tage tauschen: Essen "in die Hand nehmen" und reihum ablegen (Mo → Di → Do → Mo). Gespeichert wird erst, wenn die Runde
+// geschlossen ist oder das Essen auf einem leeren Tag landet, und dann alles in einem Schritt. Geht auch über Wochen hinweg.
+const TZ_={an:false,kette:[],alt:null,busy:false};
+const plName=d=>gById(PL[d]?.gericht)?.name||PL[d]?.frei||'';
+const wTag=(d,o={weekday:'long'})=>dateOf(d).toLocaleDateString('de-DE',o);
+function rTausch(days){const k=TZ_.kette;$('wTausch').setAttribute('aria-pressed',TZ_.an);$('wAuto').disabled=TZ_.an;$('tzBar').hidden=!TZ_.an&&!TZ_.alt;
+  if(!TZ_.an){if(TZ_.alt){$('tzTxt').innerHTML='<b>Getauscht.</b> '+esc(TZ_.alt.text);$('tzAkt').innerHTML='<button data-tza="undo">Rückgängig</button><button data-tza="ok">Passt</button>'}return}
+  const hand=k.at(-1);
+  $('tzTxt').innerHTML=!k.length?'Tippe auf das Essen, das umziehen soll.':`<b>${esc(plName(hand))}</b> (${esc(wTag(hand))}) kommt auf …? Tippe auf den neuen Tag.`;
+  $('tzAkt').innerHTML=(k.length>1?`<button class="pri" data-tza="fertig">Auf ${esc(wTag(k[0]))} legen, fertig</button>`:'')+(k.length?'<button data-tza="zurueck">Schritt zurück</button>':'')+'<button data-tza="ab">Abbrechen</button>';
+  $('wPlan').innerHTML=days.map(d=>{const i=k.indexOf(d),name=i>0?plName(k[i-1]):i===0?'':plName(d),mitte=i>0&&i<k.length-1;
+    return `<div class="wk"><b>${esc(wTag(d,{weekday:'short',day:'numeric',month:'numeric'}))}</b><button class="tzb${i>0?' neu':i===0?' hand':''}" data-tz="${d}"${mitte||(!k.length&&!name)?' disabled':''}><span>${esc(name||(i===0?'wird frei':'noch leer'))}</span>${i>0?'<i>neu</i>':''}</button></div>`}).join('')}
+async function tzSpeichern(ziel){const k=[...TZ_.kette];if(ziel)k.push(ziel);if(k.length<2||TZ_.busy)return;TZ_.busy=true;
+  const wert=d=>({gericht:'',frei:'',...(PL[d]||{})}),alt=k.map(d=>[d,wert(d)]),neu=k.map((d,i)=>[d,i?wert(k[i-1]):ziel?{gericht:'',frei:''}:wert(k.at(-1))]);
+  const text=k.map((d,i)=>i<k.length-1||!ziel?plName(d)+' → '+wTag(k[(i+1)%k.length],{weekday:'short'}):'').filter(Boolean).join(', ');
+  try{await db.setAlle('plan',neu);TZ_.an=false;TZ_.kette=[];TZ_.alt={alt,neu,text}}catch(err){fehler(err)}TZ_.busy=false;rEssen()}
+$('wTausch').onclick=()=>{TZ_.an=!TZ_.an;TZ_.kette=[];TZ_.alt=null;rEssen()};
+$('tzAkt').onclick=async e=>{const a=e.target.closest('[data-tza]')?.dataset.tza;if(!a||!db||TZ_.busy)return;
+  if(a==='fertig')return tzSpeichern();
+  if(a==='zurueck')TZ_.kette.pop();if(a==='ab'){TZ_.an=false;TZ_.kette=[]}if(a==='ok')TZ_.alt=null;
+  if(a==='undo'){const{alt,neu}=TZ_.alt;if(neu.some(([d,w])=>(PL[d]?.gericht||'')!==w.gericht||(PL[d]?.frei||'')!==w.frei)){TZ_.alt=null;rEssen();fehler('Der Plan wurde inzwischen geändert, bitte von Hand anpassen.',true);return}
+    TZ_.busy=true;try{await db.setAlle('plan',alt);TZ_.alt=null;fehler('Tausch zurückgenommen.',true)}catch(err){fehler(err)}TZ_.busy=false}
+  rEssen()};
+$('wPlan').onclick=e=>{const b=e.target.closest('[data-tz]');if(!b||!db||TZ_.busy)return;const d=b.dataset.tz,k=TZ_.kette;
+  if(!k.length)k.push(d);
+  else if(d===k.at(-1))k.pop();
+  else if(d===k[0])return tzSpeichern();
+  else if(!k.includes(d)){if(!plName(d))return tzSpeichern(d);k.push(d)}
+  rEssen()};
 function rEssen(){
   const days=wDays();$('wLabel').textContent=dKurz(days[0]).slice(0,6)+' – '+dKurz(days[6]);
   const opts='<option value="">–</option>'+[...G].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
-  $('wPlan').innerHTML=days.map(d=>{const p=PL[d]||{};return `<div class="wk"><b>${esc(new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'}))}</b><div class="row" style="flex-wrap:nowrap"><select data-d="${d}">${opts}${p.frei?`<option value="__frei" selected>${esc(p.frei)}</option>`:''}</select>${p.gericht&&gById(p.gericht)?.link?.startsWith('https://')?`<a class="btn" href="${esc(gById(p.gericht).link)}" target="_blank" rel="noopener">Rezept</a>`:''}</div></div>`}).join('');
-  days.forEach(d=>{const s=$('wPlan').querySelector(`select[data-d="${d}"]`);if(PL[d]?.gericht)s.value=PL[d].gericht});
+  rTausch(days);if(!TZ_.an)$('wPlan').innerHTML=days.map(d=>{const p=PL[d]||{};return `<div class="wk"><b>${esc(new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'}))}</b><div class="row" style="flex-wrap:nowrap"><select data-d="${d}">${opts}${p.frei?`<option value="__frei" selected>${esc(p.frei)}</option>`:''}</select>${p.gericht&&gById(p.gericht)?.link?.startsWith('https://')?`<a class="btn" href="${esc(gById(p.gericht).link)}" target="_blank" rel="noopener">Rezept</a>`:''}</div></div>`}).join('');
+  if(!TZ_.an)days.forEach(d=>{const s=$('wPlan').querySelector(`select[data-d="${d}"]`);if(PL[d]?.gericht)s.value=PL[d].gericht});
   const zut={};days.forEach(d=>{const g=gById(PL[d]?.gericht);if(g)(g.zutaten||'').split(',').map(z=>z.trim()).filter(Boolean).forEach(z=>{zut[z.toLowerCase()]=(zut[z.toLowerCase()]||{n:z,c:0});zut[z.toLowerCase()].c++})});
   const zl=Object.values(zut).sort((a,b)=>a.n.localeCompare(b.n,'de'));
   $('einkauf').innerHTML=zl.length?'<ul>'+zl.map(z=>`<li>${esc(z.n)}${z.c>1?' ('+z.c+'×)':''}</li>`).join('')+'</ul>':'<span class="sub">Noch nichts geplant oder bei den Gerichten keine Zutaten hinterlegt.</span>';
@@ -1283,6 +1335,68 @@ $('wuList').onclick=async e=>{const b=e.target.closest('button[data-wact]');if(!
   if(b.dataset.wact==='nein'){try{await db.doc('wuensche/'+id).update({status:'nein'})}catch(err){fehler(err)}return}
   if(b.dataset.wact==='plan'){try{if(!G.some(g=>g.name.toLowerCase()===w.text.toLowerCase()))await addGericht(w.text,'','');await db.doc('wuensche/'+id).update({status:'geplant'});msg('gMsg','„'+w.text+'“ steht jetzt bei den Gerichten und im Wochenplan auswählbar.')}catch(err){fehler(err)}}};
 
+/* ---------- Monatsaktion: jeden Monat etwas Besonderes ----------
+   aktionsideen {text, notiz, von, mag[]}, monatsaktionen/<JJJJ-MM> {idee, titel}. Der Tag steht nur im Termin
+   termine/aktion_<JJJJ-MM>: Verschieben oder Löschen im Kalender wirkt dadurch auch hier. */
+let MI=[],MA=[],mOff=0,mNeu='';
+const mPlus=(m,n)=>{const[j,x]=m.split('-').map(Number),i=j*12+x-1+n;return Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0')};
+const mName=(m,o={month:'long',year:'numeric'})=>dateOf(m+'-01').toLocaleDateString('de-DE',o);
+const mAkt=m=>{const a=MA.find(x=>x.id===m);return a&&(a.titel||a.idee)?{...a,titel:MI.find(i=>i.id===a.idee)?.text||a.titel}:null};
+const mTermin=m=>T.find(t=>t.id==='aktion_'+m);
+const mStimmen=i=>(i.mag||[]).length;
+function rMonat(){const jetzt=today.slice(0,7),ms=[...Array(6)].map((_,i)=>mPlus(jetzt,mOff+i));
+  $('mLabel').textContent=mName(ms[0],{month:'short',year:'numeric'})+' – '+mName(ms[5],{month:'short',year:'numeric'});
+  const l=[...MI].sort((a,b)=>mStimmen(b)-mStimmen(a)||(b.erstellt||0)-(a.erstellt||0));
+  const belegt=new Map();MA.forEach(a=>{if(a.idee)belegt.set(a.idee,[...(belegt.get(a.idee)||[]),a.id].sort())});
+  // Offene Datums- oder Auswahlfelder nicht unter dem Finger austauschen, wird beim Verlassen nachgeholt
+  if(!$('mPlan').contains(document.activeElement)||!/^(INPUT|SELECT)$/.test(document.activeElement.tagName))
+  $('mPlan').innerHTML=ms.map(m=>{const a=mAkt(m),t=mTermin(m),tag=t?wTag(t.datum,{weekday:'short',day:'numeric',month:'long'}):'';
+    const kopf=`<div class="row" style="justify-content:space-between"><b>${esc(mName(m))}</b>${m===jetzt?'<span class="chip">dieser Monat</span>':m<jetzt&&a?'<span class="chip">gemacht</span>':''}</div>`;
+    if(!canFix)return `<div class="mo${m===jetzt?' jetzt':''}">${kopf}<div>${a?esc(a.titel):'<span class="sub">Noch offen</span>'}${tag?` <span class="sub">· ${esc(tag)}</span>`:''}</div></div>`;
+    const da=a&&MI.some(i=>i.id===a.idee);
+    return `<div class="mo${m===jetzt?' jetzt':''}">${kopf}<div class="wahl"><select data-ma="${m}" aria-label="Aktion im ${esc(mName(m))}"><option value="">– noch offen –</option>${a&&!da?`<option value="__fest" selected>${esc(a.titel)}</option>`:''}${l.map(i=>`<option value="${esc(i.id)}"${da&&a.idee===i.id?' selected':''}>${esc(i.text)}${mStimmen(i)?' ('+mStimmen(i)+' ♥)':''}</option>`).join('')}<option value="__neu">+ Etwas Neues eintragen …</option></select>${a?`<input type="date" data-md="${m}" value="${esc(t?.datum||'')}" min="${m}-01" max="${plusTage(mPlus(m,1)+'-01',-1)}" aria-label="Tag im ${esc(mName(m))}">`:''}</div>${a?`<div class="sub" style="margin-top:4px">${tag?esc(tag)+', steht im Kalender':'Tag wählen, dann steht es im Kalender'}</div>`:''}</div>`}).join('');
+  $('miN').textContent=MI.length?`(${MI.length})`:'';
+  $('miLbl').textContent=mNeu?'Aktion für '+mName(mNeu):'Was wollen wir mal machen?';$('miAdd').textContent=mNeu?'Eintragen':'Vorschlagen';$('miAbbr').hidden=!mNeu;
+  const frei=[...Array(12)].map((_,i)=>mPlus(jetzt,i)).filter(m=>!mAkt(m));
+  const karte=i=>{const b=belegt.get(i.id)||[],mein=(i.mag||[]).includes(LOGIN),darf=canFix||i.von===LOGIN;
+    return `<div class="card mi" data-mi="${esc(i.id)}"${darf?` data-swipe="aktionsideen/${esc(i.id)}"`:''}><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="flex:1"><h3>${esc(i.text)}</h3>${i.notiz?`<div class="meta">${esc(i.notiz)}</div>`:''}${b.length?`<div class="meta">${b.map(m=>(m<jetzt?'gemacht im ':'geplant für ')+esc(mName(m))).join(', ')}</div>`:''}</div>${i.von?pchip(i.von):''}</div>
+    <div class="row" style="margin-top:8px"><button data-mia="mag" aria-pressed="${mein}">♥ ${mein?'Will ich':'Will ich auch'}</button>${(i.mag||[]).map(pchip).join('')}${darf?`<button data-mia="del" style="margin-left:auto" aria-label="Vorschlag löschen: ${esc(i.text)}">✕</button>`:''}</div>${canFix&&!b.some(m=>m>=jetzt)&&frei.length?`<div class="row" style="margin-top:8px"><select data-mip aria-label="${esc(i.text)} einplanen"><option value="">Einplanen für …</option>${frei.map(m=>`<option value="${m}">${esc(mName(m))}</option>`).join('')}</select></div>`:''}</div>`};
+  const fertig=i=>{const b=belegt.get(i.id)||[];return b.length>0&&b.every(m=>m<jetzt)},off=l.filter(i=>!fertig(i)),alt=l.filter(fertig);
+  if(!$('miList').contains(document.activeElement)||document.activeElement.tagName!=='SELECT')
+  $('miList').innerHTML=(off.length?off.map(karte).join(''):'<div class="empty">Noch keine offenen Vorschläge. Was wolltest du schon immer mal machen?</div>')+(alt.length?`<details class="done-l"><summary>${alt.length} schon gemacht</summary>${alt.map(karte).join('')}</details>`:'');
+  // Karte auf der Übersicht: dieser und nächster Monat
+  const nm=mPlus(jetzt,1),zeile=m=>{const a=mAkt(m),t=mTermin(m);return `<div class="hev"><span class="t">${esc(mName(m,{month:'long'}))}</span><b style="flex:1">${a?esc(a.titel):'<span class="sub" style="font-weight:400">Noch offen</span>'}</b>${a&&t?`<span class="sub">${esc(wTag(t.datum,{weekday:'short',day:'numeric',month:'numeric'}))}</span>`:''}</div>`};
+  const neu=off.filter(i=>!(belegt.get(i.id)||[]).length).length;
+  $('hMonat').innerHTML=zeile(jetzt)+zeile(nm)+`<div class="sub" style="margin-top:8px">${neu?neu+(neu===1?' offener Vorschlag':' offene Vorschläge'):'Keine offenen Vorschläge'}</div>`}
+// Monat belegen (idee = Datensatz aus MI oder null zum Leeren); ein vorhandener Termin wandert mit
+async function mSetze(m,idee){const t=mTermin(m);
+  if(idee){await db.doc('monatsaktionen/'+m).set({idee:idee.id,titel:idee.text,erstellt:Date.now()});if(t)await db.doc('termine/aktion_'+m).update({titel:idee.text,notiz:idee.notiz||''})}
+  else{if(MA.some(a=>a.id===m))await db.doc('monatsaktionen/'+m).delete();if(t)await db.doc('termine/aktion_'+m).delete()}}
+$('mPrev').onclick=()=>{mOff-=6;rMonat()};$('mNext').onclick=()=>{mOff+=6;rMonat()};
+$('mPlan').addEventListener('focusout',()=>setTimeout(rMonat,0));$('miList').addEventListener('focusout',e=>{if(e.target.tagName==='SELECT')setTimeout(rMonat,0)});
+$('mPlan').onchange=async e=>{if(!db||!canFix)return;const s=e.target;
+  try{if(s.dataset.ma){const m=s.dataset.ma,v=s.value;s.blur();if(v==='__fest')return;
+      if(v==='__neu'){mNeu=m;rMonat();$('miForm').scrollIntoView({behavior:'smooth',block:'center'});$('miText').focus({preventScroll:true});return}
+      await mSetze(m,v?MI.find(i=>i.id===v):null);return}
+    if(s.dataset.md){const m=s.dataset.md,d=s.value,a=mAkt(m),t=mTermin(m);if(!a)return;
+      if(!d){if(t)await db.doc('termine/aktion_'+m).delete();return}
+      if(d.slice(0,7)!==m){if(/^20/.test(d))fehler('Bitte einen Tag im '+mName(m)+' wählen.',true);return}
+      if(t)await db.doc('termine/aktion_'+m).update({datum:d});
+      else await db.doc('termine/aktion_'+m).set({titel:a.titel,datum:d,art:'Familie',von:'',bis:'',ort:'',fahrt:'',notiz:MI.find(i=>i.id===a.idee)?.notiz||'',wer:[...PK],fach:'',quelle:'monat',erstellt:Date.now()})}
+  }catch(err){fehler(err)}};
+$('miAbbr').onclick=()=>{mNeu='';rMonat()};
+$('miAdd').onclick=async()=>{const text=$('miText').value.trim();if(!text||!db){msg('miMsg',text?'':'Bitte erst etwas eintragen.');return}const m=mNeu,d={text:text.slice(0,100),notiz:$('miNotiz').value.trim().slice(0,300),von:LOGIN,mag:LOGIN?[LOGIN]:[],erstellt:Date.now()};
+  $('miAdd').disabled=true;try{const ref=await db.collection('aktionsideen').add(d);$('miText').value='';$('miNotiz').value='';mNeu='';if(m)await mSetze(m,{id:ref.id,...d});msg('miMsg',m?'Steht im '+mName(m)+'.':'Vorgeschlagen.')}catch(err){msg('miMsg',fehlerText(err))}$('miAdd').disabled=false;rMonat()};
+$('miText').onkeydown=e=>{if(e.key==='Enter')$('miAdd').click()};
+$('miList').onclick=async e=>{const b=e.target.closest('button[data-mia]');if(!b||!db)return;const i=MI.find(x=>x.id===b.closest('[data-mi]').dataset.mi);if(!i)return;
+  try{if(b.dataset.mia==='mag'){const s=new Set(i.mag||[]);s.has(LOGIN)?s.delete(LOGIN):s.add(LOGIN);await db.doc('aktionsideen/'+i.id).update({mag:[...s]})}
+    if(b.dataset.mia==='del'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}await db.doc('aktionsideen/'+i.id).delete()}}catch(err){fehler(err)}};
+$('miList').onchange=async e=>{const s=e.target;if(s.dataset.mip===undefined||!s.value||!db||!canFix)return;const i=MI.find(x=>x.id===s.closest('[data-mi]').dataset.mi),m=s.value;s.blur();if(!i)return;
+  try{await mSetze(m,i);fehler('„'+i.text+'“ steht im '+mName(m)+'.',true)}catch(err){fehler(err)}};
+// Hinweis für die Eltern: bis zum 20. für diesen Monat, danach für den nächsten
+function hinweisMonat(){if(!canFix)return[];const m=+today.slice(8)<=20?today.slice(0,7):mPlus(today.slice(0,7),1);if(mAkt(m))return[];const n=MI.filter(i=>!MA.some(a=>a.idee===i.id)).length;
+  return[{key:'monat_'+m,prio:3,titel:'Monatsaktion für '+mName(m,{month:'long'})+' noch offen',sub:n?n+(n===1?' Vorschlag wartet':' Vorschläge warten'):'Etwas Besonderes für alle aussuchen',geh:['monat','#mPlan',()=>{mOff=0;rMonat()}]}]}
+
 /* ---------- Schulzentrale (Finn, Kjell) ---------- */
 let SCH=[],NO=[],sKind='';
 const SKINDER=()=>canFix?KINDER:KINDER.filter(k=>k===LOGIN);
@@ -1440,7 +1554,7 @@ function hinweise(){const out=[],mich=w=>ich==='alle'||!w||w===ich,mitMir=l=>ich
     out.push({key:'urlaub_'+URL_.von,prio:2,titel:'Urlaub '+inTagen(tageBis(URL_.von)),sub:da?'Packliste steht':'Packliste und Dokumentencheck vorbereiten',geh:['haus',da?'#aList':'#aUrlD'],
       akt:da||!LOGIN?[]:[{t:'Packliste anlegen',f:()=>autoAufgabe(id,{titel:'Packen für den Urlaub',kategorie:'reise',wer:LOGIN,start:plusTage(URL_.von,-1),teil:PACKLISTE,auto:{regel:'urlaub',quelle:'einstellungen/urlaub',datum:URL_.von,versatz:-1}})}]})}
   // 8) Wochenbericht am Wochenende
-  out.push(...hinweise5(),...hinweise6(),...hinweise8());
+  out.push(...hinweise5(),...hinweise6(),...hinweise8(),...hinweisMonat());
   if(wdIdx(today)>=5&&COCK().wochenbericht!==false)out.push({key:'wb_'+plusTage(today,7-wdIdx(today)),prio:2,titel:'Wochenbericht für nächste Woche',sub:'Termine, Fahrdienste, Fristen, Essen, gemeinsame Zeit',geh:['woche','#wbInhalt']});
   const weg=COCK().weg||{};return out.filter(h=>!(weg[h.key]&&weg[h.key]>=today)).sort((a,b)=>a.prio-b.prio)}
 let HW=[];
@@ -1456,7 +1570,7 @@ function rCockpit(){
   // Karten ein-/ausblenden
   const aus=new Set(COCK().aus||[]);document.querySelectorAll('#t-home [data-karte]').forEach(k=>k.hidden=aus.has(k.dataset.karte)||(k.classList.contains('par')&&!canFix));
   $('hAnpL').innerHTML=KARTEN.filter(k=>canFix||!k.par).map(k=>`<label class="chkl"><input type="checkbox" data-kk="${k.k}" ${aus.has(k.k)?'':'checked'}> ${esc(k.n)}</label>`).join('')+`<label class="chkl" style="margin-top:12px"><input type="checkbox" id="hWbOn" ${COCK().wochenbericht!==false?'checked':''}> Am Wochenende auf den Wochenbericht hinweisen</label><div class="sub">Gilt nur für dich (${esc(PN(LOGIN))}) und wird mit deinem Konto gespeichert.</div>`}
-const KARTEN=[{k:'auf',n:'Deine Aufmerksamkeit ist gefragt'},{k:'woche',n:'Wochenvorschau'},{k:'wetter',n:'Wetter und Tipps für Finn und Kjell'},{k:'kal',n:'Als Nächstes (Termine)'},{k:'essen',n:'Essen und Einkauf'},{k:'haus',n:'Rest der Woche (Aufgaben)'},{k:'wun',n:'Essenwünsche',par:1},{k:'rg',n:'Zu bezahlen',par:1},{k:'fr',n:'Fristen und Geburtstage'}];
+const KARTEN=[{k:'auf',n:'Deine Aufmerksamkeit ist gefragt'},{k:'woche',n:'Wochenvorschau'},{k:'wetter',n:'Wetter und Tipps für Finn und Kjell'},{k:'kal',n:'Als Nächstes (Termine)'},{k:'essen',n:'Essen und Einkauf'},{k:'monat',n:'Monatsaktion'},{k:'haus',n:'Rest der Woche (Aufgaben)'},{k:'wun',n:'Essenwünsche',par:1},{k:'rg',n:'Zu bezahlen',par:1},{k:'fr',n:'Fristen und Geburtstage'}];
 async function cockSetze(p){if(!db||!LOGIN)return;const c=COCK();const weg={...(c.weg||{})};Object.keys(weg).forEach(k=>{if(weg[k]<today)delete weg[k]});
   await db.doc('einstellungen/cockpit_'+LOGIN).set({aus:c.aus||[],wochenbericht:c.wochenbericht!==false,...c,weg,...p,_sicht:'privat'})}
 function geh(tab,sel,vor){if(vor)vor();showTab(tab);if(tab==='kal'&&kFilt.size){kFilt.clear();rKal()}
@@ -2422,7 +2536,7 @@ function hinweise8(){const out=[];
   return out}
 
 /* ---------- Zuletzt gelöscht (Änderungsverlauf, 90 Tage) ---------- */
-const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',gesundheit:'Diagnose',noten:'Note',schule:'Schul-Eintrag',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten',reisen:'Reise',gegenstaende:'Haus & Fahrzeuge',taschengeld:'Taschengeld',pinnwand:'Pinnwand'};
+const VN={termine:'Termin',einkauf:'Einkauf',wuensche:'Essenwunsch',gerichte:'Gericht',geburtstage:'Geburtstag',geschenke:'Geschenk',haushalt:'Haushaltsamt',fristen:'Frist',aufgaben:'Aufgabe',gesundheit:'Diagnose',noten:'Note',schule:'Schul-Eintrag',dokumente:'Dokument',einstellungen:'Einstellung',rechnungen:'Rechnung',lernsets:'Lernkarten',fixkosten:'Fixkosten',reisen:'Reise',gegenstaende:'Haus & Fahrzeuge',taschengeld:'Taschengeld',pinnwand:'Pinnwand',aktionsideen:'Monatsidee',monatsaktionen:'Monatsaktion'};
 const VT=(c,d)=>c==='rechnungen'?(d.absender||'Rechnung')+(d.betrag?' · '+eur(d.betrag):''):c==='lernsets'?(d.fach||'')+': '+(d.titel||''):(d.titel||d.text||d.name||d.was||d.empfaenger||d.idee||'(ohne Titel)');
 async function rVerlauf(){if(!db||!window.FZ)return;$('vList').innerHTML='<div class="sub">Lade …</div>';
   const{data,error}=await FZ.sb.from('docs_verlauf').select('nr,coll,id,data_alt,von,zeit').eq('aktion','delete').in('coll',Object.keys(VN)).order('zeit',{ascending:false}).limit(80);
@@ -2442,8 +2556,8 @@ function tagCheck(){const t=berlinYmd();if(t===today)return;const alt=today;toda
 setInterval(tagCheck,30e3);['focus','pageshow'].forEach(ev=>window.addEventListener(ev,tagCheck));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tagCheck()});
 setInterval(()=>{if(tab==='home'&&db)rHome()},60e3);
-function rAll(){rWun();rHome();rKal();rEssen();rEk();rRg();rAkte();rLern();rGeb();rAuf();rDok();rFix();if(tab==='woche')rWoche();if(tab==='schule')rSchule();if(tab==='assist'&&!AS.verlauf.length)rAssist();if(tab==='reise')rReisen();if(tab==='dinge')rDinge();if(tab==='geld')rGeld();if(tab==='pinn')rPinn();autoSync()}
-rAll();
+function rAll(){rWun();rMonat();rHome();rKal();rEssen();rEk();rRg();rAkte();rLern();rGeb();rAuf();rDok();rFix();if(tab==='woche')rWoche();if(tab==='schule')rSchule();if(tab==='assist'&&!AS.verlauf.length)rAssist();if(tab==='reise')rReisen();if(tab==='dinge')rDinge();if(tab==='geld')rGeld();if(tab==='pinn')rPinn();autoSync()}
+bereit=true;showTab(tab);rAll();
 (async()=>{
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-blob]');if(b&&assets){const w=window.open('','_blank');try{const u=await assets.url(b.dataset.blob);if(w)w.location=u;else location.href=u}catch(err){if(w)w.close();fehler('Original nicht ladbar: '+(err.message||err))}}
     if(e.target.closest('[data-logout]'))FZ.logout()});
@@ -2489,14 +2603,14 @@ rAll();
   $('aboList').onclick=async e=>{const t=e.target.closest('[data-abotest]');if(t){const q=ABOQ.find(x=>x.id===t.dataset.abotest);if(!q)return;t.disabled=true;msg('aboMsg','Prüfe „'+(q.name||'Kalender')+'“ …');const p=await FZ.belegtPruefen(q.url,q.details).catch(()=>null);t.disabled=false;msg('aboMsg',(q.name||'Kalender')+': '+aboText(p));return}
     const b=e.target.closest('[data-abodel]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Löschen?';return}await FZ.sb.from('kalender_quellen').delete().eq('id',b.dataset.abodel);rAbo();ladeBelegt()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ladeBelegt()});
-  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('schule',v=>SCH=v);sub('noten',v=>NO=v);sub('reisen',v=>RS=v);sub('gegenstaende',v=>GG=v);sub('taschengeld',v=>TG=v);sub('pinnwand',v=>PW=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;URL_=v.find(x=>x.id==='urlaub')||{}});
+  sub('einkauf',v=>EK=v);sub('geschenke',v=>GS=v);sub('fristen',v=>FR=v);sub('lernsets',v=>LS=v);sub('geburtstage',v=>B=v);sub('haushalt',v=>H=v);sub('aufgaben',v=>A=v);sub('schule',v=>SCH=v);sub('noten',v=>NO=v);sub('reisen',v=>RS=v);sub('gegenstaende',v=>GG=v);sub('taschengeld',v=>TG=v);sub('pinnwand',v=>PW=v);sub('aktionsideen',v=>MI=v);sub('monatsaktionen',v=>MA=v);sub('dokumente',v=>DK=v);sub('einstellungen',v=>{EIN=v;URL_=v.find(x=>x.id==='urlaub')||{}});
   document.body.classList.toggle('eltern',canFix);rHome();if(canFix){$('fixTab').hidden=false;db.collection('fixkosten').onSnapshot(s=>{FX=s.docs.map(d=>({id:d.id,...d.data()}));rFix()},()=>{})}
   if(!canFix&&['fix','rg','akte'].includes(tab))showTab('home');
   db.collection('erledigt').onSnapshot(s=>{HD={};s.docs.forEach(d=>HD[d.id]=d.data()||1);rAuf();rHome()},()=>{});sub('gerichte',v=>G=v);sub('wuensche',v=>WU=v);if(canFix){sub('rechnungen',v=>R=v);sub('gesundheit',v=>GD=v)}
-  db.collection('plan').onSnapshot(s=>{PL={};s.docs.forEach(d=>PL[d.id]=d.data());rEssen()},()=>{});
+  db.collection('plan').onSnapshot(s=>{PL={};s.docs.forEach(d=>PL[d.id]=d.data());rEssen();rHome()},()=>{});
 })();
 })();
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=30').catch(()=>{})</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=31').catch(()=>{})</script>
 </body></html>
