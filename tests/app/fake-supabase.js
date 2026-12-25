@@ -62,6 +62,9 @@
             m[a.p_id] = { ...m[a.p_id], ...a.p_patch }; const v = ver[a.p_coll + '/' + a.p_id] = V(a.p_coll, a.p_id) + 1; window.FAKE_CTL.writes.push([a.p_coll, a.p_id, m[a.p_id]]);
             setTimeout(() => emit('UPDATE', { coll: a.p_coll, id: a.p_id, data: m[a.p_id], version: v }), 10); return { data: v, error: null };
           }
+          const T = window.FAKE_CTL;
+          if (name === 'tv_status') return T.tv ? { data: { ...T.tv }, error: null } : { data: null, error: { message: 'Could not find the function', code: 'PGRST202' } };
+          if (name === 'tv_koppeln_start') { T.tvCodes = (T.tvCodes || 0) + 1; return { data: '0123456789', error: null }; }
           return { error: { message: 'unbekannt' } };
         },
         channel() { const ch = { on(_e, _f, cb) { subs.push(cb); return ch; }, subscribe(cb) { setTimeout(() => cb('SUBSCRIBED'), 30); return ch; } }; return ch; },
